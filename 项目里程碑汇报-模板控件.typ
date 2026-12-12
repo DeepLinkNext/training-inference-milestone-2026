@@ -337,17 +337,9 @@
 ]
 
 
-// 生物序列表征模型推理数据来自课题四第 22 页。下方预留蛋白质素材位置。
-#brief.slide([科学领域应用])[
-  #opening[Bio-vLLM 验证了 #result-number[101 项]任务，三款生物序列模型的推理耗时降低 #result-number[72.7%–94.8%]。]
-  #v(7pt)
-  #grid(columns: (1fr, 1fr), column-gutter: 12pt, align: center + horizon,
-    block(width: 100%, height: 146pt, radius: 4pt, fill: rgb("#F6F8FB"),
-      stroke: (paint: rgb("#9CAFC3"), thickness: 0.7pt, dash: "dashed"),
-      align(center + horizon, text(size: 11pt, fill: rgb("#586C82"))[蛋白质素材（待补充）])),
-    evidence("Bio-vLLM结构预测公开参考样例.png", 146pt, "原图右栏：1CRN、1UBQ 蛋白质结构参考样例及原图说明。"))
-  #v(7pt)
-  #text(size: 10.8pt)[单张昇腾 910B2 上，与原生 PyTorch 实现相比，Caduceus 单次推理由 1,766.1 降至 #result-number[91.8 毫秒]。三个模型输出表征的最大绝对误差均小于 0.0003。]
+// scientist-lightweight-vllm ab105ee：ESMFold 接入验收和 1CRN / 1UBQ 公开参考坐标。三款表征模型的同机对照由课题四里程碑汇报第 22 页核对。
+#brief.slide([科学领域应用｜生命科学计算])[
+  #image("插图/生信推理应用.svg", width: 100%, alt: "DLEngine 搭配 Bio 插件。ESMFold 验收和两组公开参考结构；三款生物序列表征模型在单张昇腾 910B2 上与作者 PyTorch 实现的单请求耗时对照。")
 ]
 
 // 科学应用按研究场景汇总。三个场景的应用与实测指标均取自课题三第 21 页。
