@@ -1,23 +1,59 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="325" viewBox="0 0 500 325">
-  <text x="1" y="24" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="start">(b)  DiffSpec  ·  长上下文推测解码</text>
-  <line x1="1" y1="36" x2="494" y2="36" stroke="#A7B7C3" stroke-width="1" />
-  <text x="1" y="61" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16.6" font-weight="400" fill="#45586A" text-anchor="start">Llama-3.1-8B，单卡昇腾 910B2，BF16</text>
-  <text x="1" y="84" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16.6" font-weight="400" fill="#45586A" text-anchor="start">输入 128K、输出 4K 词元，批大小 1，贪心解码</text>
-  <text x="1" y="116" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#18354D" text-anchor="start">解码吞吐（词元/秒）</text>
-  <line x1="39" y1="261.0" x2="491" y2="261.0" stroke="#8D9EAC" stroke-width="1.15" />
-  <text x="31" y="266.0" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#45586A" text-anchor="end">0</text>
-  <line x1="39" y1="220.0" x2="491" y2="220.0" stroke="#DEE4E9" stroke-width="1.15" />
-  <text x="31" y="225.0" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#45586A" text-anchor="end">20</text>
-  <line x1="39" y1="179.0" x2="491" y2="179.0" stroke="#DEE4E9" stroke-width="1.15" />
-  <text x="31" y="184.0" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#45586A" text-anchor="end">40</text>
-  <line x1="39" y1="138.0" x2="491" y2="138.0" stroke="#DEE4E9" stroke-width="1.15" />
-  <text x="31" y="143.0" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#45586A" text-anchor="end">60</text>
-  <rect x="129" y="235.949" width="52" height="25.051000000000002" fill="#B9C6D1" stroke="#657A8A" stroke-width="0.9" />
-  <text x="155" y="228.949" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#18354D" text-anchor="middle">12.22</text>
-  <rect x="339" y="154.236" width="52" height="106.764" fill="#176586" stroke="#105772" stroke-width="0.9" />
-  <text x="365" y="147.236" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#18354D" text-anchor="middle">52.08</text>
-  <text x="155" y="284" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16.5" font-weight="400" fill="#18354D" text-anchor="middle">直接解码</text>
-  <text x="365" y="284" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16.5" font-weight="400" fill="#18354D" text-anchor="middle">DiffSpec</text>
-  <text x="1" y="316" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15.6" font-weight="400" fill="#45586A" text-anchor="start">直接解码仅用目标模型，DiffSpec 增加一层 EAGLE-3 草稿模型。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="351" viewBox="0 0 500 351">
+  <text x="1" y="21" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#16364F" text-anchor="start">(b)  DiffSpec  ·  一次验证多个候选词元</text>
+  <text x="1" y="48" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#485C6B" text-anchor="start">示例：根据相关历史 KV，为“湖北省的省会是”续写。</text>
+  <text x="1" y="76" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="start">历史上下文</text>
+  <text x="172" y="76" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="start">草稿候选分支</text>
+  <text x="385" y="76" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="start">目标模型验证</text>
+  <rect x="1" y="103" width="109" height="26" fill="#EBEFF3" stroke="#627F90" stroke-width="1" />
+  <text x="55.5" y="122" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="middle">湖北 · 省会</text>
+  <line x1="111" y1="115" x2="163" y2="97" stroke="#627F90" stroke-width="1.8" />
+  <line x1="163" y1="97" x2="158.18998498083567" y2="102.08564209470283" stroke="#627F90" stroke-width="1.6" />
+  <line x1="163" y1="97" x2="156.07524512982337" y2="95.97639363622288" stroke="#627F90" stroke-width="1.6" />
+  <rect x="165" y="84" width="47" height="26" fill="#DCECF0" stroke="#176680" stroke-width="1" />
+  <text x="188.5" y="103" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="middle">武</text>
+  <line x1="214" y1="97" x2="250" y2="97" stroke="#627F90" stroke-width="1.8" />
+  <line x1="250" y1="97" x2="243.791035540545" y2="100.23245422879037" stroke="#627F90" stroke-width="1.6" />
+  <line x1="250" y1="97" x2="243.791035540545" y2="93.76754577120963" stroke="#627F90" stroke-width="1.6" />
+  <rect x="253" y="84" width="47" height="26" fill="#DCECF0" stroke="#176680" stroke-width="1" />
+  <text x="276.5" y="103" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="middle">汉</text>
+  <line x1="302" y1="97" x2="369" y2="97" stroke="#627F90" stroke-width="1.8" />
+  <line x1="369" y1="97" x2="362.791035540545" y2="100.23245422879037" stroke="#627F90" stroke-width="1.6" />
+  <line x1="369" y1="97" x2="362.791035540545" y2="93.76754577120963" stroke="#627F90" stroke-width="1.6" />
+  <rect x="374" y="84" width="118" height="26" fill="#DCECF0" stroke="#176680" stroke-width="1" />
+  <text x="433.0" y="103" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="middle">接受“武汉”</text>
+  <line x1="111" y1="115" x2="163" y2="135" stroke="#627F90" stroke-width="1.8" />
+  <line x1="163" y1="135" x2="156.0445068597375" y2="135.78810860657737" stroke="#627F90" stroke-width="1.6" />
+  <line x1="163" y1="135" x2="158.36527374565597" y2="129.75411470318934" stroke="#627F90" stroke-width="1.6" />
+  <rect x="165" y="122" width="47" height="26" fill="#EBEFF3" stroke="#627F90" stroke-width="1" />
+  <text x="188.5" y="141" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="middle">长</text>
+  <line x1="214" y1="135" x2="250" y2="135" stroke="#627F90" stroke-width="1.8" />
+  <line x1="250" y1="135" x2="243.791035540545" y2="138.23245422879037" stroke="#627F90" stroke-width="1.6" />
+  <line x1="250" y1="135" x2="243.791035540545" y2="131.76754577120963" stroke="#627F90" stroke-width="1.6" />
+  <rect x="253" y="122" width="47" height="26" fill="#EBEFF3" stroke="#627F90" stroke-width="1" />
+  <text x="276.5" y="141" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="middle">沙</text>
+  <line x1="302" y1="135" x2="369" y2="135" stroke="#627F90" stroke-width="1.8" />
+  <line x1="369" y1="135" x2="362.791035540545" y2="138.23245422879037" stroke="#627F90" stroke-width="1.6" />
+  <line x1="369" y1="135" x2="362.791035540545" y2="131.76754577120963" stroke="#627F90" stroke-width="1.6" />
+  <rect x="374" y="122" width="118" height="26" fill="#EBEFF3" stroke="#627F90" stroke-width="1" />
+  <text x="433.0" y="141" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="middle">舍弃“长沙”</text>
+  <line x1="1" y1="161" x2="494" y2="161" stroke="#B6C4CD" stroke-width="1" />
+  <text x="1" y="186" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#16364F" text-anchor="start">解码吞吐（词元/秒）</text>
+  <text x="1" y="216" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#16364F" text-anchor="start">直接解码</text>
+  <rect x="78" y="201" width="84.31800000000001" height="17" fill="#B9C6D1" stroke="#627F90" stroke-width="1" />
+  <text x="169.318" y="216" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="start">12.22</text>
+  <text x="1" y="258" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#16364F" text-anchor="start">DiffSpec</text>
+  <rect x="78" y="243" width="359.35200000000003" height="17" fill="#176680" stroke="#627F90" stroke-width="1" />
+  <text x="444.35200000000003" y="258" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="start">52.08</text>
+  <line x1="78.0" y1="277" x2="78.0" y2="281" stroke="#627F90" stroke-width="1" />
+  <text x="78.0" y="296" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="500" fill="#485C6B" text-anchor="middle">0</text>
+  <line x1="216.0" y1="277" x2="216.0" y2="281" stroke="#627F90" stroke-width="1" />
+  <text x="216.0" y="296" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="500" fill="#485C6B" text-anchor="middle">20</text>
+  <line x1="354.0" y1="277" x2="354.0" y2="281" stroke="#627F90" stroke-width="1" />
+  <text x="354.0" y="296" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="500" fill="#485C6B" text-anchor="middle">40</text>
+  <line x1="492.0" y1="277" x2="492.0" y2="281" stroke="#627F90" stroke-width="1" />
+  <text x="492.0" y="296" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="500" fill="#485C6B" text-anchor="middle">60</text>
+  <line x1="78" y1="277" x2="492" y2="277" stroke="#627F90" stroke-width="1" />
+  <text x="1" y="320" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="500" fill="#485C6B" text-anchor="start">Llama-3.1-8B，单卡昇腾 910B2，BF16，批大小 1。</text>
+  <text x="1" y="341" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="500" fill="#485C6B" text-anchor="start">输入 128K、输出 4K 词元，贪心解码。草稿模型为一层 EAGLE-3。</text>
 </svg>

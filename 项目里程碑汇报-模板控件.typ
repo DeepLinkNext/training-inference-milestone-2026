@@ -318,8 +318,8 @@
     [BidKV 四卡输出吞吐比原生抢占提高 #result-number[13.83%]。DiffSpec 单卡解码吞吐达到直接解码的 #result-number[4.26 倍]。])
   #v(4pt)
   #grid(columns: (1fr, 1fr), column-gutter: 12pt,
-    image("插图/BidKV-四卡输出吞吐.svg", width: 100%, alt: "BidKV 两轮四卡输出吞吐分别由 35.37 提至 41.42、由 35.97 提至 39.80 词元/秒。"),
-    image("插图/DiffSpec-单卡解码吞吐.svg", width: 100%, alt: "DiffSpec 在单张昇腾 910B2 上的解码吞吐为 52.08 词元/秒，直接解码为 12.22 词元/秒。"))
+    image("插图/BidKV-四卡输出吞吐.svg", width: 100%, alt: "示意图比较请求可释放的缓存和恢复时的重算量，优先暂停请求 A。BidKV 两轮四卡输出吞吐分别由 35.37 提至 41.42、由 35.97 提至 39.80 词元/秒。"),
+    image("插图/DiffSpec-单卡解码吞吐.svg", width: 100%, alt: "候选树示意目标模型验证续写分支，接受连续词元。DiffSpec 在单张昇腾 910B2 上的解码吞吐为 52.08 词元/秒，直接解码为 12.22 词元/秒。"))
 ]
 
 #nav.chapter(3)
