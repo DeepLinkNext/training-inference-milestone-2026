@@ -182,7 +182,7 @@
   #text(size: 11.4pt, weight: "bold", fill: colors.navy)[采用主责单位建议的 Qwen3.5-35B-A3B，DLEngine 单卡效率下界为 96.47%，达到里程碑门槛。]
   #v(8pt)
   #milestone-table(3pt,
-    outcome(4, inference), [4.1 有效算力], [#result-number[至少 1 类]国产芯片、#result-number[1 个]代表性 #result-number[7B–13B] 模型，单芯片有效算力达理论峰值的 #result-number[≥50%]。], [每卡算力（TFLOP/s/卡）\ 有效算力下界：vLLM 0.18.0 为 #result-number[6.331]，DLEngine 为 #result-number[18.657]。\ DLEngine 同工况参考上界为 #result-number[19.340]。],
+    outcome(4, inference), [4.1 有效算力], [#result-number[至少 1 类]国产芯片、#result-number[1 个]代表性 #result-number[7B–13B] 模型，单芯片有效算力达理论峰值的 #result-number[≥50%]。], [每卡算力（TFLOP/s/卡）\ 有效算力下界：vLLM 0.18.0 为 #result-number[6.331]，DLEngine 为 #result-number[18.657]。\ DLEngine 同工况参考上界为 #result-number[19.340]，有效算力占该上界的比例至少为 #result-number[96.47%]。],
     [4.2 吞吐与时延], [在认可场景较基准引擎吞吐提升 #result-number[≥10%]，首词、逐词时延优化 #result-number[5%–8%]，形成可复现大纲及脚本。], [五项任务完成同机对照。MMLU-Pro 吞吐提升 #result-number[177.61%]，首词时延降 #result-number[72.1%]、逐词时延降 #result-number[47.3%]。],
     [4.3 长上下文], [#result-number[16K] 稳定推理，吞吐与 #result-number[4K] 同量级，首词和逐词时延 #result-number[P95/P99] 无异常陡升。], [16K 吞吐为 4K 的 #result-number[60.45%]，首词和逐词 P99 分别为 4K 的 2.589、1.584 倍，两档请求均完成。],
     [4.4 单位成本], [代表性场景单位词元成本降低 #result-number[≥10%]，高负载芯片利用率优于基线。], [MMLU-Pro 每百万输出词元成本降低 #result-number[63.98%]，双卡利用率提高 #result-number[42.27 个百分点]。],
