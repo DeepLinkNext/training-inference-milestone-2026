@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="325" viewBox="0 0 500 325">
+  <text x="1" y="24" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="start">(b)  DiffSpec  ·  长上下文推测解码</text>
+  <line x1="1" y1="36" x2="494" y2="36" stroke="#A7B7C3" stroke-width="1" />
+  <text x="1" y="61" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16.6" font-weight="400" fill="#45586A" text-anchor="start">Llama-3.1-8B，单卡昇腾 910B2，BF16</text>
+  <text x="1" y="84" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16.6" font-weight="400" fill="#45586A" text-anchor="start">输入 128K、输出 4K 词元，批大小 1，贪心解码</text>
+  <text x="1" y="116" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#18354D" text-anchor="start">解码吞吐（词元/秒）</text>
+  <line x1="39" y1="261.0" x2="491" y2="261.0" stroke="#8D9EAC" stroke-width="1.15" />
+  <text x="31" y="266.0" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#45586A" text-anchor="end">0</text>
+  <line x1="39" y1="220.0" x2="491" y2="220.0" stroke="#DEE4E9" stroke-width="1.15" />
+  <text x="31" y="225.0" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#45586A" text-anchor="end">20</text>
+  <line x1="39" y1="179.0" x2="491" y2="179.0" stroke="#DEE4E9" stroke-width="1.15" />
+  <text x="31" y="184.0" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#45586A" text-anchor="end">40</text>
+  <line x1="39" y1="138.0" x2="491" y2="138.0" stroke="#DEE4E9" stroke-width="1.15" />
+  <text x="31" y="143.0" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#45586A" text-anchor="end">60</text>
+  <rect x="129" y="235.949" width="52" height="25.051000000000002" fill="#B9C6D1" stroke="#657A8A" stroke-width="0.9" />
+  <text x="155" y="228.949" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#18354D" text-anchor="middle">12.22</text>
+  <rect x="339" y="154.236" width="52" height="106.764" fill="#176586" stroke="#105772" stroke-width="0.9" />
+  <text x="365" y="147.236" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#18354D" text-anchor="middle">52.08</text>
+  <text x="155" y="284" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16.5" font-weight="400" fill="#18354D" text-anchor="middle">直接解码</text>
+  <text x="365" y="284" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16.5" font-weight="400" fill="#18354D" text-anchor="middle">DiffSpec</text>
+  <text x="1" y="316" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15.6" font-weight="400" fill="#45586A" text-anchor="start">直接解码仅用目标模型，DiffSpec 增加一层 EAGLE-3 草稿模型。</text>
+</svg>

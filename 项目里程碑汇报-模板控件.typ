@@ -311,14 +311,15 @@
 ]
 
 // 课题四第 17–18 页。两项实验使用不同硬件配置、负载及基线。
-#brief.slide([技术成果（五）：面向国产硬件的极致推理性能优化 @ shuhao])[
+#brief.slide([技术成果（五）：面向国产硬件的极致推理性能优化])[
   #reserve-summary(
-    [显存受限时，暂停和恢复请求会损失吞吐。长上下文逐词解码耗时长。],
-    [BidKV 优先暂停恢复代价低的请求。DiffSpec 从历史上下文选择候选词并验证。],
-    [四卡缓存受限时，BidKV 吞吐提高 #result-number[13.83%]。单卡 128K 输入时，DiffSpec 解码吞吐达基线的 #result-number[4.26 倍]。])
-  #brief.columns((1fr, 1fr), gap: 12pt,
-    reserve-figure([BidKV · 四卡，每卡 KV 缓存限为 512 MiB], "BidKV缓存受限四卡吞吐.png", 128pt, "并发 12，比较两轮输出吞吐，报告增幅的几何平均。"),
-    reserve-figure([DiffSpec · 单卡，128K 输入、4K 输出], "DiffSpec单卡长序列解码实验.png", 128pt, "昇腾 910B2 上解码吞吐从 12.22 升至 52.08 词元/秒。"))
+    [KV 缓存不足时，恢复请求需要重算。长上下文逐词解码需要反复运行目标模型。],
+    [BidKV 优先暂停恢复代价低的请求。DiffSpec 利用历史上下文调整候选分支，再由目标模型验证。],
+    [BidKV 四卡输出吞吐比原生抢占提高 #result-number[13.83%]。DiffSpec 单卡解码吞吐达到直接解码的 #result-number[4.26 倍]。])
+  #v(4pt)
+  #grid(columns: (1fr, 1fr), column-gutter: 12pt,
+    image("插图/BidKV-四卡输出吞吐.svg", width: 100%, alt: "BidKV 两轮四卡输出吞吐分别由 35.37 提至 41.42、由 35.97 提至 39.80 词元/秒。"),
+    image("插图/DiffSpec-单卡解码吞吐.svg", width: 100%, alt: "DiffSpec 在单张昇腾 910B2 上的解码吞吐为 52.08 词元/秒，直接解码为 12.22 词元/秒。"))
 ]
 
 #nav.chapter(3)
