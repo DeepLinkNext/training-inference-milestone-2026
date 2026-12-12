@@ -1,57 +1,81 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="351" viewBox="0 0 500 351">
-  <text x="1" y="21" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#16364F" text-anchor="start">(a)  BidKV  ·  选择要暂停的请求</text>
-  <text x="1" y="48" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#485C6B" text-anchor="start">示例：暂停任一请求都能腾出足够的缓存。</text>
-  <text x="1" y="76" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="start">请求</text>
-  <text x="75" y="76" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="start">可释放的缓存</text>
-  <text x="217" y="76" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="start">恢复时重算</text>
-  <text x="385" y="76" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="start">调度决定</text>
-  <text x="19" y="103" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#16364F" text-anchor="middle">A</text>
-  <rect x="78" y="89" width="14" height="15" fill="#DCECF0" stroke="#176680" stroke-width="1" />
-  <rect x="96" y="89" width="14" height="15" fill="#DCECF0" stroke="#176680" stroke-width="1" />
-  <rect x="114" y="89" width="14" height="15" fill="#DCECF0" stroke="#176680" stroke-width="1" />
-  <rect x="132" y="89" width="14" height="15" fill="#DCECF0" stroke="#176680" stroke-width="1" />
-  <rect x="150" y="89" width="14" height="15" fill="#DCECF0" stroke="#176680" stroke-width="1" />
-  <text x="253" y="103" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="500" fill="#16364F" text-anchor="middle">少</text>
-  <line x1="303" y1="97" x2="363" y2="97" stroke="#627F90" stroke-width="1.8" />
-  <line x1="363" y1="97" x2="356.791035540545" y2="100.23245422879037" stroke="#627F90" stroke-width="1.6" />
-  <line x1="363" y1="97" x2="356.791035540545" y2="93.76754577120963" stroke="#627F90" stroke-width="1.6" />
-  <rect x="374" y="84" width="104" height="26" fill="#DCECF0" stroke="#176680" stroke-width="1" />
-  <text x="426.0" y="103" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="middle">暂停 A</text>
-  <text x="19" y="141" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#16364F" text-anchor="middle">B</text>
-  <rect x="78" y="127" width="14" height="15" fill="#EBEFF3" stroke="#627F90" stroke-width="1" />
-  <rect x="96" y="127" width="14" height="15" fill="#EBEFF3" stroke="#627F90" stroke-width="1" />
-  <text x="253" y="141" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="500" fill="#16364F" text-anchor="middle">多</text>
-  <line x1="303" y1="135" x2="363" y2="135" stroke="#627F90" stroke-width="1.8" />
-  <line x1="363" y1="135" x2="356.791035540545" y2="138.23245422879037" stroke="#627F90" stroke-width="1.6" />
-  <line x1="363" y1="135" x2="356.791035540545" y2="131.76754577120963" stroke="#627F90" stroke-width="1.6" />
-  <rect x="374" y="122" width="104" height="26" fill="#EBEFF3" stroke="#627F90" stroke-width="1" />
-  <text x="426.0" y="141" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#16364F" text-anchor="middle">继续生成</text>
-  <line x1="1" y1="161" x2="494" y2="161" stroke="#B6C4CD" stroke-width="1" />
-  <text x="1" y="186" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#16364F" text-anchor="start">输出吞吐（词元/秒）</text>
-  <rect x="277" y="174" width="13" height="11" fill="#B9C6D1" stroke="#627F90" stroke-width="1" />
-  <text x="295" y="185" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15.3" font-weight="500" fill="#485C6B" text-anchor="start">原生抢占</text>
-  <rect x="397" y="174" width="13" height="11" fill="#176680" stroke="#627F90" stroke-width="1" />
-  <text x="415" y="185" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15.3" font-weight="500" fill="#485C6B" text-anchor="start">BidKV</text>
-  <text x="1" y="219" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#16364F" text-anchor="start">第 1 轮</text>
-  <rect x="78" y="198" width="244.053" height="11" fill="#B9C6D1" stroke="#627F90" stroke-width="1" />
-  <text x="329.053" y="209" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#16364F" text-anchor="start">35.37</text>
-  <rect x="78" y="214" width="285.798" height="11" fill="#176680" stroke="#627F90" stroke-width="1" />
-  <text x="370.798" y="225" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#16364F" text-anchor="start">41.42</text>
-  <text x="1" y="263" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#16364F" text-anchor="start">第 2 轮</text>
-  <rect x="78" y="242" width="248.193" height="11" fill="#B9C6D1" stroke="#627F90" stroke-width="1" />
-  <text x="333.193" y="253" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#16364F" text-anchor="start">35.97</text>
-  <rect x="78" y="258" width="274.62" height="11" fill="#176680" stroke="#627F90" stroke-width="1" />
-  <text x="359.62" y="269" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#16364F" text-anchor="start">39.80</text>
-  <line x1="78.0" y1="277" x2="78.0" y2="281" stroke="#627F90" stroke-width="1" />
-  <text x="78.0" y="296" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="500" fill="#485C6B" text-anchor="middle">0</text>
-  <line x1="216.0" y1="277" x2="216.0" y2="281" stroke="#627F90" stroke-width="1" />
-  <text x="216.0" y="296" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="500" fill="#485C6B" text-anchor="middle">20</text>
-  <line x1="354.0" y1="277" x2="354.0" y2="281" stroke="#627F90" stroke-width="1" />
-  <text x="354.0" y="296" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="500" fill="#485C6B" text-anchor="middle">40</text>
-  <line x1="492.0" y1="277" x2="492.0" y2="281" stroke="#627F90" stroke-width="1" />
-  <text x="492.0" y="296" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="500" fill="#485C6B" text-anchor="middle">60</text>
-  <line x1="78" y1="277" x2="492" y2="277" stroke="#627F90" stroke-width="1" />
-  <text x="1" y="320" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="500" fill="#485C6B" text-anchor="start">Qwen3.5-35B-A3B，四卡张量并行，并发 12。</text>
-  <text x="1" y="341" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="500" fill="#485C6B" text-anchor="start">每卡 KV 缓存上限 512 MiB。增幅取两轮吞吐比的几何平均。</text>
+  <text x="1" y="20" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#173D5A" text-anchor="start">BidKV  ·  缓存压力下的抢占调度</text>
+  <rect x="1" y="32" width="492" height="90" fill="#EFF4F7" stroke="#97ADBA" stroke-width="1" />
+  <text x="11" y="52" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#173D5A" text-anchor="start">推理引擎</text>
+  <text x="277" y="52" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#516A79" text-anchor="middle">运行批次</text>
+  <text x="440" y="52" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#516A79" text-anchor="middle">KV 缓存</text>
+  <rect x="31" y="61" width="52" height="16" fill="#FFFFFF" stroke="#6E8997" stroke-width="1" />
+  <rect x="27" y="64" width="52" height="16" fill="#FFFFFF" stroke="#6E8997" stroke-width="1" />
+  <rect x="23" y="67" width="52" height="16" fill="#FFFFFF" stroke="#6E8997" stroke-width="1" />
+  <text x="51" y="103" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="500" fill="#516A79" text-anchor="middle">等待队列</text>
+  <line x1="86" y1="75" x2="141" y2="75" stroke="#136783" stroke-width="1.6" />
+  <line x1="141" y1="75" x2="135.94412894015807" y2="77.63214130058645" stroke="#136783" stroke-width="1.6" />
+  <line x1="141" y1="75" x2="135.94412894015807" y2="72.36785869941355" stroke="#136783" stroke-width="1.6" />
+  <text x="113" y="67" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="500" fill="#516A79" text-anchor="middle">接纳</text>
+  <text x="77" y="106" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#136783" text-anchor="start">回队</text>
+  <rect x="151" y="73" width="29" height="20" fill="#AAD0DF" stroke="#6E8997" stroke-width="1" />
+  <text x="165.5" y="88" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#234455" text-anchor="middle">R1</text>
+  <rect x="188" y="67" width="29" height="26" fill="#BAD7CB" stroke="#6E8997" stroke-width="1" />
+  <text x="202.5" y="88" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#234455" text-anchor="middle">R2</text>
+  <rect x="225" y="62" width="29" height="31" fill="#F1CEB6" stroke="#A65533" stroke-width="1" />
+  <text x="239.5" y="88" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#234455" text-anchor="middle">R3</text>
+  <rect x="262" y="71" width="29" height="22" fill="#CBD2E4" stroke="#6E8997" stroke-width="1" />
+  <text x="276.5" y="88" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#234455" text-anchor="middle">R4</text>
+  <rect x="299" y="65" width="29" height="28" fill="#BED8DF" stroke="#6E8997" stroke-width="1" />
+  <text x="313.5" y="88" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#234455" text-anchor="middle">R5</text>
+  <text x="239" y="112" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#A65533" text-anchor="middle">R3 被选中暂停</text>
+  <rect x="382" y="69" width="8" height="18" fill="#78A7BD" stroke="#6E8997" stroke-width="1" />
+  <rect x="392" y="69" width="8" height="18" fill="#78A7BD" stroke="#6E8997" stroke-width="1" />
+  <rect x="402" y="69" width="8" height="18" fill="#78A7BD" stroke="#6E8997" stroke-width="1" />
+  <rect x="412" y="69" width="8" height="18" fill="#78A7BD" stroke="#6E8997" stroke-width="1" />
+  <rect x="422" y="69" width="8" height="18" fill="#78A7BD" stroke="#6E8997" stroke-width="1" />
+  <rect x="432" y="69" width="8" height="18" fill="#78A7BD" stroke="#6E8997" stroke-width="1" />
+  <rect x="442" y="69" width="8" height="18" fill="#78A7BD" stroke="#6E8997" stroke-width="1" />
+  <rect x="452" y="69" width="8" height="18" fill="#78A7BD" stroke="#6E8997" stroke-width="1" />
+  <rect x="462" y="69" width="8" height="18" fill="#FFFFFF" stroke="#6E8997" stroke-width="1" />
+  <text x="335" y="117" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#A65533" text-anchor="start">压力触发</text>
+  <rect x="1" y="143" width="492" height="65" fill="#EAF3ED" stroke="#9EB5A5" stroke-width="1" />
+  <text x="12" y="160" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#427760" text-anchor="start">BidKV 调度层</text>
+  <rect x="13" y="170" width="142" height="27" fill="#FFFFFF" stroke="#427760" stroke-width="1" />
+  <text x="84.0" y="187.852" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.6" font-weight="700" fill="#234455" text-anchor="middle">选择效用最高的请求</text>
+  <rect x="188" y="170" width="136" height="27" fill="#FFFFFF" stroke="#427760" stroke-width="1" />
+  <text x="256.0" y="187.564" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.7" font-weight="700" fill="#234455" text-anchor="middle">按效用 r / (δ + ε) 排序</text>
+  <rect x="349" y="160" width="131" height="38" fill="#FFFFFF" stroke="#427760" stroke-width="1" />
+  <text x="414.5" y="183.16" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#234455" text-anchor="middle">估算每个请求的 r、δ</text>
+  <line x1="349" y1="180" x2="326" y2="180" stroke="#427760" stroke-width="1.6" />
+  <line x1="326" y1="180" x2="331.05587105984193" y2="177.36785869941355" stroke="#427760" stroke-width="1.6" />
+  <line x1="326" y1="180" x2="331.05587105984193" y2="182.63214130058645" stroke="#427760" stroke-width="1.6" />
+  <line x1="187" y1="182" x2="158" y2="182" stroke="#427760" stroke-width="1.6" />
+  <line x1="158" y1="182" x2="163.05587105984193" y2="179.36785869941355" stroke="#427760" stroke-width="1.6" />
+  <line x1="158" y1="182" x2="163.05587105984193" y2="184.63214130058645" stroke="#427760" stroke-width="1.6" />
+  <line x1="428" y1="91" x2="428" y2="158" stroke="#A65533" stroke-width="1.6" />
+  <line x1="428" y1="158" x2="425.36785869941355" y2="152.94412894015807" stroke="#A65533" stroke-width="1.6" />
+  <line x1="428" y1="158" x2="430.63214130058645" y2="152.94412894015807" stroke="#A65533" stroke-width="1.6" />
+  <line x1="145" y1="169" x2="145" y2="135" stroke="#A65533" stroke-width="1.6" />
+  <line x1="145" y1="135" x2="220" y2="135" stroke="#A65533" stroke-width="1.6" />
+  <line x1="220" y1="135" x2="220" y2="119" stroke="#A65533" stroke-width="1.6" />
+  <line x1="220" y1="119" x2="222.63214130058645" y2="124.05587105984192" stroke="#A65533" stroke-width="1.6" />
+  <line x1="220" y1="119" x2="217.36785869941355" y2="124.05587105984192" stroke="#A65533" stroke-width="1.6" />
+  <line x1="180" y1="109" x2="117" y2="109" stroke="#136783" stroke-width="1.6" />
+  <line x1="117" y1="109" x2="117" y2="90" stroke="#136783" stroke-width="1.6" />
+  <line x1="117" y1="90" x2="53" y2="90" stroke="#136783" stroke-width="1.6" />
+  <line x1="53" y1="90" x2="53" y2="84" stroke="#136783" stroke-width="1.6" />
+  <line x1="53" y1="84" x2="55.632141300586454" y2="89.05587105984192" stroke="#136783" stroke-width="1.6" />
+  <line x1="53" y1="84" x2="50.367858699413546" y2="89.05587105984192" stroke="#136783" stroke-width="1.6" />
+  <text x="151" y="132" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#A65533" text-anchor="start">执行抢占</text>
+  <text x="1" y="226" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="500" fill="#516A79" text-anchor="start">r 为可释放的缓存量，δ 为暂停请求造成的中断代价。</text>
+  <line x1="0" y1="239" x2="493" y2="239" stroke="#A4B6BF" stroke-width="1" />
+  <text x="1" y="258" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#173D5A" text-anchor="start">四卡输出吞吐</text>
+  <text x="115" y="258" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="500" fill="#516A79" text-anchor="start">原生抢占 → BidKV（词元/秒）</text>
+  <text x="1" y="280" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="500" fill="#516A79" text-anchor="start">第 1 轮</text>
+  <rect x="63" y="272" width="153.85949999999997" height="4" fill="#B6C4CB" stroke="#B6C4CB" stroke-width="1" />
+  <rect x="63" y="278" width="180.177" height="4" fill="#136783" stroke="#136783" stroke-width="1" />
+  <text x="267" y="282" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#234455" text-anchor="start">35.37  →  41.42</text>
+  <text x="1" y="304" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="500" fill="#516A79" text-anchor="start">第 2 轮</text>
+  <rect x="63" y="296" width="156.46949999999998" height="4" fill="#B6C4CB" stroke="#B6C4CB" stroke-width="1" />
+  <rect x="63" y="302" width="173.12999999999997" height="4" fill="#136783" stroke="#136783" stroke-width="1" />
+  <text x="267" y="306" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#234455" text-anchor="start">35.97  →  39.80</text>
+  <text x="1" y="329" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="500" fill="#516A79" text-anchor="start">Qwen3.5-35B-A3B，TP4，并发 12，每卡 KV 缓存 512 MiB。</text>
+  <text x="1" y="349" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.7" font-weight="500" fill="#516A79" text-anchor="start">两轮吞吐比取几何平均，增幅为 13.83%。</text>
 </svg>
