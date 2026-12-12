@@ -125,10 +125,10 @@
 
 // “成果”列沿用项目任务书的成果名称。同页相邻指标共享成果单元格。
 // 编稿问题：指标完成表是否只放第三方测试结果？
-#let milestone-table(row-padding, ..cells) = {
-  set text(size: 9.5pt)
+#let milestone-table(row-padding, body-size: 9.5pt, widths: (1.07fr, 0.99fr, 1.76fr, 2.05fr), ..cells) = {
+  set text(size: body-size)
   set par(leading: 0.36em)
-  block(width: 100%, radius: 5pt, clip: true, stroke: 0.4pt + colors.border, table(columns: (1.07fr, 0.99fr, 1.76fr, 2.05fr),
+  block(width: 100%, radius: 5pt, clip: true, stroke: 0.4pt + colors.border, table(columns: widths,
     align: left + horizon, inset: (x: 4pt, y: row-padding),
     stroke: 0.4pt + colors.border,
     fill: (x,y) => if y == 0 { colors.navy } else if x == 0 { colors.pale },
@@ -180,12 +180,14 @@
 // 依据：项目任务书正文第 10–17 页，课题四第 7–11、38 页。
 #brief.slide([项目进展｜国产硬件推理引擎])[
   #text(size: 11.4pt, weight: "bold", fill: colors.navy)[采用主责单位建议的 Qwen3.5-35B-A3B，DLEngine 单卡效率下界为 96.47%，达到里程碑门槛。]
-  #v(8pt)
-  #milestone-table(3pt,
-    outcome(4, inference), [4.1 有效算力], [#result-number[至少 1 类]国产芯片、#result-number[1 个]代表性 #result-number[7B–13B] 模型，单芯片有效算力达理论峰值的 #result-number[≥50%]。], [每卡算力（TFLOP/s/卡）\ 有效算力下界：vLLM 0.18.0 为 #result-number[6.331]，DLEngine 为 #result-number[18.657]。\ DLEngine 同工况参考上界为 #result-number[19.340]，有效算力占该上界的比例至少为 #result-number[96.47%]。],
-    [4.2 吞吐与时延], [在认可场景较基准引擎吞吐提升 #result-number[≥10%]，首词、逐词时延优化 #result-number[5%–8%]，形成可复现大纲及脚本。], [五项任务完成同机对照。MMLU-Pro 吞吐提升 #result-number[177.61%]，首词时延降 #result-number[72.1%]、逐词时延降 #result-number[47.3%]。],
-    [4.3 长上下文], [#result-number[16K] 稳定推理，吞吐与 #result-number[4K] 同量级，首词和逐词时延 #result-number[P95/P99] 无异常陡升。], [16K 吞吐为 4K 的 #result-number[60.45%]，首词和逐词 P99 分别为 4K 的 2.589、1.584 倍，两档请求均完成。],
-    [4.4 单位成本], [代表性场景单位词元成本降低 #result-number[≥10%]，高负载芯片利用率优于基线。], [MMLU-Pro 每百万输出词元成本降低 #result-number[63.98%]，双卡利用率提高 #result-number[42.27 个百分点]。],
+  #v(3pt)
+  #text(size: 9.2pt)[同机对照：vLLM 0.18.0 → DLEngine（双卡昇腾 910B2）。4.3 为 DLEngine 不同输入长度的对照。]
+  #v(4pt)
+  #milestone-table(3.2pt, body-size: 9.2pt, widths: (0.82fr, 0.9fr, 1.65fr, 2.66fr),
+    outcome(4, inference), [4.1 有效算力], [#result-number[至少 1 类]国产芯片、#result-number[1 个]代表性 #result-number[7B–13B] 模型，单芯片有效算力达理论峰值的 #result-number[≥50%]。], [每卡有效算力下界：vLLM 0.18.0 为 #result-number[6.331]，DLEngine 为 #result-number[18.657] #box[TFLOP/s/卡]。DLEngine 同工况参考上界为 #result-number[19.340] #box[TFLOP/s/卡]，实测下界占该上界的 #result-number[96.47%]。],
+    [4.2 吞吐与时延], [在认可场景较基准引擎吞吐提升 #result-number[≥10%]，首词、逐词时延优化 #result-number[5%–8%]，形成可复现大纲及脚本。], [五项任务均达标。MMLU-Pro 输出吞吐由 538.82 增至 1,495.80 词元/秒（#result-number[+177.61%]）。平均首词时延 516.99 → 144.20 秒（−72.1%），逐词时延 40.23 → 21.22 毫秒（−47.3%）。],
+    [4.3 长上下文], [#result-number[16K] 稳定推理，吞吐与 #result-number[4K] 同量级，首词和逐词时延 #result-number[P95/P99] 无异常陡升。], [输入由 4K 增至 16K，吞吐由 263.566 降至 159.316 词元/秒，保持率 #result-number[60.45%]（门槛 50%）。首词、逐词 P99 时延分别为 4K 的 2.589、1.584 倍，均在 3 倍、2 倍上限内。],
+    [4.4 单位成本], [代表性场景单位词元成本降低 #result-number[≥10%]，高负载芯片利用率优于基线。], [MMLU-Pro 每百万输出词元成本由 2.685 降至 0.967 元（#result-number[−63.98%]）。双卡 AI Core 利用率由 35.71% 升至 77.98%（#result-number[+42.27 个百分点]）。],
   )
 ]
 
@@ -201,18 +203,40 @@
 
 #nav.chapter(2)
 
-// 左图为课题四第 13 页科研问答实测原表。右图为课题五第 16 页图 5(a)。
-#brief.slide([集成成果（一）：深度优化书生 A1.5智能体模型推理])[
-  #opening[双卡昇腾上，A1.5 回放 113 条软件任务轨迹的用时从 9.60 降至 #result-number[4.78 分钟]。]
-  #v(7pt)
-  TODO: 先介绍下书生A1.5模型的特点和应用场景，再说明优化前后的性能对比。
-  
-  TODO：说明官方基线是vllm，然后优化组合指明是DLEngine。
-  #brief.columns((0.96fr, 1.14fr), gap: 13pt,
-    exhibit([科研问答 · 38 道长回答题], "A1.5科研问答双卡对照.png", 127pt, "官方版与优化版在并发 4 时的输出吞吐。8K 长回答平均提高 27.08%，16K 第一次对照提高 24.92%。"),
-    exhibit([DeepSWE · 并发 1 至 8 的输出吞吐], "A1.5-DeepSWE多并发吞吐.png", 127pt, "两轮配对均值。并发 8 时从 102.8 增至 205.9 词元/秒。"))
-  #v(7pt)
-  #text(size: 10.6pt)[DeepSWE 每条轨迹回放 6 轮。并发 8 时，输出吞吐由 102.8 增至 #result-number[205.9 词元/秒]，后续轮次首词时延中位数由 1,381 降至 #result-number[475 毫秒]。]
+// 模型特点与应用见上海人工智能实验室：https://www.shlab.org.cn/news/5444309
+// 科研问答据课题四第 13 页；DeepSWE 轨迹吞吐据课题五第 16 页图 5(a)。
+#brief.slide([集成成果（一）：书生 A1.5 智能体模型推理])[
+  #set par(spacing: 4pt)
+  #text(size: 12pt, weight: "bold", fill: colors.navy)[书生 A1.5 能将科研问题拆成子任务，调度多个智能体并行调研，再核验结果。]
+  #v(3pt)
+  #text(size: 10.8pt)[面向文献调研、科学问答等多步任务，本次用长回答和软件任务轨迹回放测试推理性能。]
+  #v(6pt)
+  #text(size: 10pt, fill: colors.navy)[同机对照：vLLM 0.30.0 与 DLEngine，双卡昇腾 910B2，BF16，双卡张量并行。]
+  #v(8pt)
+  #grid(columns: (1fr, 1fr), column-gutter: 13pt,
+    [
+      #text(size: 11pt, weight: "bold", fill: colors.navy)[科研问答｜38 道题，并发 4]
+      #v(5pt)
+      #text(size: 9.5pt)[不同回答长度下的输出吞吐（词元/秒）]
+      #v(4pt)
+      #tbl((1.04fr, 1.12fr, 1.04fr), size: 10pt, row-height: (25pt, 25pt, 25pt),
+        ([输出词元], [vLLM 0.30.0], [DLEngine]),
+        ([8,192], [124.58], [#result-number[158.28]]),
+        ([16,384], [117.54], [#result-number[146.84]]))
+      #v(4pt)
+      #text(size: 9pt)[8K 两次对照平均提高 27.08%，16K 首次对照提高 24.92%。]
+    ],
+    [
+      #text(size: 11pt, weight: "bold", fill: colors.navy)[软件任务｜DeepSWE 多轮轨迹回放]
+      #v(4pt)
+      #evidence("DeepSWE-双引擎对照.png", 125pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
+    ])
+  #v(5pt)
+  #block(width: 100%, height: 33pt, fill: rgb("#EEF4F7"), inset: (x: 9pt, y: 5pt),
+    grid(columns: (1fr, 1.22fr, 1.45fr), column-gutter: 7pt,
+      [#text(size: 8.8pt, fill: colors.navy)[DeepSWE 回放规模] \ #text(size: 10.5pt, weight: "bold")[113 条轨迹 · 并发 8]],
+      [#text(size: 8.8pt, fill: colors.navy)[全部轨迹回放用时（分钟）] \ #text(size: 13pt, weight: "bold")[9.60 → #result-number[4.78]]],
+      [#text(size: 8.8pt, fill: colors.navy)[后续轮次首词时延中位数（毫秒）] \ #text(size: 13pt, weight: "bold")[1,381 → #result-number[475]]]))
 ]
 
 // 依据：书生联合研发、架构图、评测与仓库贡献取自课题二第 20–23 页。
