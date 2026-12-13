@@ -56,10 +56,18 @@
     #for x in (64,250,436) { arrow-up(x,167,154) }
     #box-at(0,167,500,29,rgb("#E9EEF5"))
     #label(8,167,61,29,[国产算力],size:10,weight:"bold",color:navy,a:left)
-    #for (i,name) in ([华为昇腾（课题XX参与）],[沐曦 曦云],[百度昆仑芯],[海光 DCU], [派欧云]).enumerate() {
+    // 参与关系据项目里程碑执行报告（整合版 4）的分课题预算说明。
+    #for (i,entry) in (
+      ([华为昇腾], [参与课题一]),
+      ([沐曦 曦云], [参与课题二、三]),
+      ([百度昆仑芯], [参与课题五]),
+      ([海光 DCU], [参与课题一、三]),
+      ([派欧云], [参与课题四]),
+    ).enumerate() {
       let x=71+i*85
-      xput(x,175,line(end:(0pt,13*u),stroke:0.65*u+rgb("#B8C5D5")))
-      label(x,167,106,29,name,size:10,color:ink,weight:"medium")
+      xput(x,172,line(end:(0pt,19*u),stroke:0.65*u+rgb("#B8C5D5")))
+      label(x,168,85,15,entry.at(0),size:10,color:ink,weight:"semibold")
+      label(x,183,85,11,entry.at(1),size:7.8,color:slate)
     }
   ])
 })

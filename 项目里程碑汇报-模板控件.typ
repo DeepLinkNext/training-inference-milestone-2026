@@ -77,23 +77,48 @@
     date([26年 9 月公开 Lean 证明]), date([26年 11 月公开人机协作的推导过程。]), date([2026 年 10 月公布，已形式化验证。]))
 ]
 
-// 左、中、右的图分别取自实施方案评审 PPT 第 9、10、11 页。
+// 左栏两张架构图来自上海人工智能实验室新闻稿 https://www.shlab.org.cn/news/5444288 和 https://www.shlab.org.cn/news/5444298 。
+// 中栏上图取自 3 月 20 日实施方案评审稿第 10 页，下图取自 9 月 13 日端砚发布稿 https://www.shlab.org.cn/news/5444294 。右图取自实施方案评审稿第 11 页。
 #brief.slide([科学智能训推系统面临三项挑战])[
-  #v(21pt)
+  #v(14pt)
   #let heading(s) = align(center, brief.key-term(text(size: 12.8pt, s)))
-  #let chip(name, file) = stack(dir: ttb, spacing: 1pt,
-    evidence(file, 35pt, "国产芯片示例"), align(center, text(size: 8pt, name)))
+  #let chip(name, file) = stack(dir: ttb, spacing: 2pt,
+    evidence(file, 34pt, "实施方案中的厂商芯片示意图"), align(center, text(size: 8pt, name)))
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 10pt, row-gutter: 8pt,
     heading([科学基座模型结构新要求]), heading([科学发现研究新范式]), heading([国产架构落地新挑战]),
-    align(horizon, box(width: 100%, height: 59pt, clip: true,
-      image("佐证/实施方案-MoE专家路由.png", width: 100%, alt: "MoE 架构中不同词元路由到不同专家。"))),
-    evidence("实施方案-科学发现流程.png", 105pt, "科学发现智能体在文献调研、提出假设、实验和反馈之间迭代。"),
-    grid(columns: (1fr, 1fr), column-gutter: 4pt, row-gutter: 4pt,
-      chip([昇腾 910B/910C], "实施方案-昇腾.jpeg"), chip([昆仑芯 P800], "实施方案-昆仑芯.png"),
-      chip([海光 BW1000], "实施方案-海光.jpeg"), chip([沐曦 C500/C550], "实施方案-沐曦.png")),
-    [MoE 按词元选择专家，训练系统要平衡各设备的计算与通信负载。TODO: 加上实验室的mobius和NCP架构],
-    [智能体提出假设、调用工具，并根据仿真或实验结果修正方案。TODO：体现下实验室端砚平台],
-    [不同芯片需要分别适配算子库和通信库，共用上层训推框架。])
+    grid.cell(rowspan: 2, align: top)[
+      #text(size: 9.4pt, weight: "semibold", fill: colors.navy)[Mobius｜各推理层共用一个记忆池]
+      #align(center, image("插图/Mobius架构-上海AI实验室新闻原图.png", width: 100%, height: 61pt, fit: "contain",
+        alt: "左为各层分别存储知识的 Transformer，右为各推理层共享记忆池的 Mobius。"))
+      #v(4pt)
+      #text(size: 9.4pt, weight: "semibold", fill: colors.navy)[NCP｜先预测概念，再生成词元]
+      #image("插图/NCP架构-上海AI实验室新闻原图.png", width: 100%, height: 56pt, fit: "contain",
+        alt: "NCP 架构中，概念模块位于词元编码器和解码器之间，预测跨词元的概念来指导生成。")
+      #v(2pt)
+      #text(size: 9.6pt)[共享记忆增加访存与通信压力，概念预测则改变了词元的生成流程。]
+    ],
+    grid.cell(rowspan: 2, align: top)[
+      #text(size: 9.4pt, weight: "semibold", fill: colors.navy)[3 月｜项目提出科学发现流程]
+      #evidence("实施方案-科学发现流程.png", 61pt, "3 月实施方案评审原图，智能体参与文献调研、提出假设和实验验证，并根据结果迭代。")
+      #v(4pt)
+      #link("https://discovery.intern-ai.org.cn/chat",
+        text(size: 9.4pt, weight: "semibold", fill: colors.navy)[9 月｜书生·端砚全面开放])
+      #image("插图/书生端砚-科研工作台官方截图.png", width: 100%, height: 56pt, fit: "contain",
+        alt: "上海人工智能实验室公开发布的书生·端砚科研工作台首页。")
+      #v(2pt)
+      #text(size: 9.6pt)[在蛋白质进化研究中，端砚用实验结果指导下一轮计算设计。]
+    ],
+    grid.cell(rowspan: 2, align: top)[
+      #text(size: 9.4pt, weight: "semibold", fill: colors.navy)[通用 GPU 架构（GPGPU）]
+      #block(width: 100%, height: 61pt, align(horizon, grid(columns: (1fr, 1fr), column-gutter: 4pt,
+        chip([海光 BW1000], "实施方案-海光.jpeg"), chip([沐曦 C500/C550], "实施方案-沐曦.png"))))
+      #v(4pt)
+      #text(size: 9.4pt, weight: "semibold", fill: colors.navy)[AI 加速架构（NPU / XPU）]
+      #block(width: 100%, height: 56pt, align(horizon, grid(columns: (1fr, 1fr), column-gutter: 4pt,
+        chip([昇腾 910B/910C], "实施方案-昇腾.jpeg"), chip([昆仑芯 P800], "实施方案-昆仑芯.png"))))
+      #v(2pt)
+      #text(size: 9.6pt)[上层共用训推框架，底层按芯片架构适配算子库和通信库。]
+    ])
 ]
 
 
@@ -109,7 +134,7 @@
 // 左图：《项目实施方案》评审稿第 21 页。右图：课题五第 12 页联调流程。
 // 作业记录见课题二第 18 页。
 #brief.slide([集成目标])[
-  #opening[TODO：缺一个帽子，比如支持实验室的高峰]
+  #opening[“高原出高峰”——集成国产算力与科学基础模型，支撑各领域取得科学突破。]
   #v(8pt)
   #brief.columns((1fr, 1.18fr), gap: 13pt,
     [
@@ -124,7 +149,16 @@
 ]
 
 // “成果”列沿用项目任务书的成果名称。同页相邻指标共享成果单元格。
-// 编稿问题：指标完成表是否只放第三方测试结果？
+// 附图出自 STS426342 V1.0 初审稿。截图仅对应图注指明的测试项。
+#let test-extract(fig, description, visual) = {
+  v(4pt)
+  grid(columns: (0.96fr, 1.36fr), column-gutter: 10pt, align: left + horizon,
+    stack(dir: ttb, spacing: 3pt,
+      text(size: 8pt, fill: colors.navy, weight: "semibold")[第三方测试记录 · STS426342（初审稿）],
+      text(size: 9pt, description),
+      text(size: 7.2pt, fill: colors.navy)[报告附录图 #fig]),
+    visual)
+}
 #let milestone-table(row-padding, ..cells) = {
   set text(size: 9.5pt)
   set par(leading: 0.36em)
@@ -144,26 +178,32 @@
 #let platform = [面向国产芯片环境的统一训推平台设计]
 
 // 依据：项目任务书正文第 6–10 页，课题一第 8、12–15 页。
-#brief.slide([项目进展｜大模型预训练（下方留白部分，方第三方测试的结果截图）])[
+#brief.slide([项目进展｜大模型预训练])[
   #text(size: 11.4pt, weight: "bold", fill: colors.navy)[国产算力支持千亿参数 Intern S2 预训练，万卡 MoE 训练持续超过 2 EFLOPS。]
   #v(8pt)
   #milestone-table(7pt,
-    outcome(3, pretrain), [1.1 模型支持能力], [在国产算力上支持 #result-number[1 款千亿参数]大语言模型预训练。], [曙光 8000 已支持#result-number[千亿参数] Intern S2 系列预训练。],
-    [1.2 集群规模与算力效率], [完成 MoE 模型关键技术验证。], [万亿参数 MoE 在 #result-number[12,288] 张国产卡上持续超过 #result-number[2 EFLOPS]，模型算力利用率（MFU）为 #result-number[35%]。],
+    outcome(3, pretrain), [1.1 模型支持能力], [在国产算力上支持 #result-number[1 款千亿参数]大语言模型预训练。], [Intern S2-173B 在 #result-number[128 张]海光卡上完成 #result-number[500 步]预训练，无跳步。],
+    [1.2 集群规模与算力效率], [完成 MoE 模型关键技术验证。], [第三方 128 卡对照：吞吐提升 #result-number[26.1%]。项目组另测万亿参数 MoE：#result-number[12,288 卡]持续超过 #result-number[2 EFLOPS]，MFU #result-number[35%]。],
     [1.3 稳定性与可靠性], [完成快速检查点关键技术研究。], [128 卡千亿参数试验中，检查点写出时间缩短 #result-number[30.89%]。],
   )
+  #test-extract([A.1.1.1-13、A.1.1.1-31], [左图为 173B 模型训练损失。右图为 188B 模型检查点写入对照，平均耗时由 32.434 秒降至 22.416 秒。],
+    grid(columns: (1fr, 1.22fr), column-gutter: 5pt, align: horizon,
+      evidence("STS426342-预训练损失.png", 61pt, "Intern S2-173B 在海光平台训练 500 步的损失曲线"),
+      evidence("STS426342-检查点写入.png", 50pt, "两组平均检查点保存耗时和降幅的日志节选")))
 ]
 
 // 依据：项目任务书正文第 6–14 页，课题二第 5–14 页。
 #brief.slide([项目进展｜强化学习后训练])[
   #text(size: 11.4pt, weight: "bold", fill: colors.navy)[后训练框架已适配 4 种算法、6 款模型，并在国产千卡集群上运行了数学和代码任务。]
   #v(8pt)
-  #milestone-table(4.2pt,
+  #milestone-table(2pt,
     outcome(4, rl), [2.1 后训练算法国产适配], [适配 #result-number[≥4 种]主流强化学习算法和 #result-number[≥6 款]基础模型，选型须经主责单位认可。], [#result-number[4 种]算法和 #result-number[6 款]模型已在 3 种硬件配置上完成 #result-number[72 组]测试。],
     [2.2 训练效果与开源], [在认可任务上达到业界公开可复现最高水平，核心功能在国家级人工智能开源社区开源。], [数学答对 #result-number[22/30] 题、代码答对 #result-number[18/100] 题，均超过三种对照框架的最佳值。DLRL 核心功能已在 DeepLink 开源。],
-    [2.3 国产芯片强化学习训推加速], [支持 #result-number[>2 类]认可国产芯片。典型任务训练成本较 H100 降低 #result-number[≥30%]，MFU #result-number[>20%]，成本按认可场景的日志核算。], [8B 模型典型任务同精度成本降低 #result-number[42.1%]，MFU 为 #result-number[21.81%]。],
-    [2.4 国产千卡规模典型强化学习后训练验证], [在主责单位真实场景中#result-number[千卡]稳定运行，有效训练时长达到同期同类框架最高水平，验证 #result-number[≥2 类]任务。], [昇腾 910C 千卡运行数学、代码两类任务，报告正常训练 #result-number[10 小时]。],
+    [2.3 国产芯片强化学习训推加速], [支持 #result-number[>2 类]认可国产芯片。典型任务训练成本较 H100 降低 #result-number[≥30%]，MFU #result-number[>20%]，成本按认可场景的日志核算。], [同精度训练算力预算（FLOPs）较 H100 降低 #result-number[42.1%]，MFU 为 #result-number[21.81%]。],
+    [2.4 国产千卡规模典型强化学习后训练验证], [在主责单位真实场景中#result-number[千卡]稳定运行，有效训练时长达到同期同类框架最高水平，验证 #result-number[≥2 类]任务。], [昇腾 910C 千卡数学、代码作业分别运行 #result-number[10 小时 18 分]、#result-number[10 小时 51 分]。],
   )
+  #test-extract([A.1.1.2-5], [DLRL 训前与训后对照：左为数学（AIME），右为代码（TACO）。],
+    evidence("STS426342-后训练评测.png", 31pt, "DLRL 评测行，数学从 5/30 到 22/30，代码从 13/100 到 18/100"))
 ]
 
 // 依据：项目任务书正文第 10–14 页，课题三第 8–10 页。
@@ -175,18 +215,24 @@
     [3.2 智能体任务支持能力], [单智能体完成阅读理解、表格理解、代码生成、测试生成和数学求解 #result-number[5 项]基准验证。], [#result-number[5 项]任务全部完成，所测样本的判分和轨迹格式与原生环境一致。],
     [3.3 运行稳定性], [#result-number[百卡]规模下仿真环境服务稳定运行，量化指标与主责单位协商确定。], [128 卡连续运行 #result-number[25.34 小时]，完成 #result-number[15 万条]任务，系统原因失败率为 #result-number[0%]。],
   )
+  #test-extract([A.1.1.3-28], [128 卡持续负载测试记录：运行 91,228.642 秒，完成 150,000 条任务。],
+    evidence("STS426342-仿真运行.png", 49pt, "成熟性测试日志节选，列出运行秒数和完成任务数"))
 ]
 
 // 依据：项目任务书正文第 10–17 页，课题四第 7–11、38 页。
 #brief.slide([项目进展｜国产硬件推理引擎])[
   #text(size: 11.4pt, weight: "bold", fill: colors.navy)[国产卡推理在典型任务上提高了吞吐、缩短了时延，也降低了单位输出成本。]
   #v(8pt)
-  #milestone-table(4.2pt,
+  #milestone-table(2pt,
     outcome(4, inference), [4.1 有效算力], [#result-number[至少 1 类]国产芯片、#result-number[1 个]代表性 #result-number[7B–13B] 模型，单芯片有效算力达理论峰值的 #result-number[≥50%]。], [35B 模型实测为同工况参考上界的 #result-number[96.47%]。本次测试的模型规模和参照基准与任务书口径不同。],
     [4.2 吞吐与时延], [在认可场景较基准引擎吞吐提升 #result-number[≥10%]，首词、逐词时延优化 #result-number[5%–8%]，形成可复现大纲及脚本。], [五项任务完成同机对照。MMLU-Pro 吞吐提升 #result-number[177.61%]，首词时延降 #result-number[72.1%]、逐词时延降 #result-number[47.3%]。],
     [4.3 长上下文], [#result-number[16K] 稳定推理，吞吐与 #result-number[4K] 同量级，首词和逐词时延 #result-number[P95/P99] 无异常陡升。], [16K 吞吐为 4K 的 #result-number[60.45%]，首词和逐词 P99 分别为 4K 的 2.589、1.584 倍，两档请求均完成。],
     [4.4 单位成本], [代表性场景单位词元成本降低 #result-number[≥10%]，高负载芯片利用率优于基线。], [MMLU-Pro 每百万输出词元成本降低 #result-number[63.98%]，双卡利用率提高 #result-number[42.27 个百分点]。],
   )
+  #test-extract([A.1.1.4-6], [MMLU-Pro 实测：基线为 538.82 词元/秒，送测引擎达到 1,495.80 词元/秒。],
+    grid(columns: (auto, 1fr), column-gutter: 4pt, row-gutter: 3pt, align: horizon,
+      text(size: 8pt)[基线 B0], evidence("STS426342-推理基线吞吐.png", 14pt, "B0 输出吞吐原始记录"),
+      text(size: 8pt)[引擎 B1], evidence("STS426342-推理吞吐.png", 14pt, "B1 输出吞吐原始记录")))
 ]
 
 // 依据：项目任务书正文第 14–17 页，课题五第 5、18 页。
@@ -197,6 +243,8 @@
     outcome(2, platform), [5.1 开源与生态建设], [核心模块完成 Alpha 版本内测，并在内部开源。], [#result-number[3 个]核心模块通过 Alpha 内测及内部开源核验。],
     [5.2 行业落地示范], [启动 #result-number[1 个]典型场景的试点验证。], [已出具\ #result-number[1 份]应用证明。],
   )
+  #test-extract([A.1.1.5-1], [Pulsing、Persisting、probing 三个模块均完成安装，并通过 Alpha 功能测试。],
+    evidence("STS426342-平台内测.png", 60pt, "三个模块安装与功能测试 PASS 汇总的报告截图"))
 ]
 
 #nav.chapter(2)
