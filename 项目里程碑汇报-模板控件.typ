@@ -4,6 +4,7 @@
 #import "theme/lib.typ" as brief
 #import "theme/课题一/导航页.typ" as nav
 #import "插图/项目研究方案与课题设置.typ" as scheme
+#import "插图/技术成果布局.typ" as tech
 
 #let colors = brief.color-scheme("pvisor")
 #let config = brief.preset(colors: "pvisor", style: "pvisor", control-shape: "rounded", takeaway-position: "inline")
@@ -131,33 +132,32 @@
   #scheme.diagram()
 ]
 
-// 左图：《项目实施方案》评审稿第 21 页。右图：课题五第 12 页联调流程。
-// 作业记录见课题二第 18 页。
+// 左图为项目组提供的超智融合平台（4.0）总体设计图。右图为课题五第 12 页的联调流程原图。
 #brief.slide([集成目标])[
   #opening[“高原出高峰”——集成国产算力与科学基础模型，支撑各领域取得科学突破。]
   #v(8pt)
   #brief.columns((1fr, 1.18fr), gap: 13pt,
     [
-      #exhibit([总体设计 · 科学算力底座（TODO：换最新图）], "实施方案-科学算力底座.png", 106pt, "实施方案中的持续学习与池化执行系统，共用下层科学算力服务。")
+      #exhibit([算力平台总体设计], "超智融合平台总体设计.png", 106pt, "训推系统、科学仿真平台与外部协同项目群支撑超智融合平台（4.0），上接端砚平台及算网融合、算电协同。")
       #v(7pt)
-      持续学习与池化执行共用算力、存储和调度服务。
+      下一阶段，计划将预训练、后训练、推理和环境服务接入超智融合平台（4.0），支撑端砚科学发现任务。
     ], [
-      #exhibit([平台集成设计 · 项目联调], "统一平台联调流程.png", 106pt, "目标接口设计：DLRL 发起采样，DLEnv 回传轨迹与奖励，推理引擎加载更新后的权重。")
+      #exhibit([项目内部集成], "统一平台联调流程.png", 106pt, "项目内部各课题与统一训推平台的联调流程。")
       #v(7pt)
-      本次实测由 DLEnv 回传奖励，veRL 更新参数。训前训后均在双卡上评测同一组 Astropy 题目。
+      先完成项目内部集成，再按实验室算力总体布局，推进训推系统与算力平台集成。
     ])
 ]
 
 // “成果”列沿用项目任务书的成果名称。同页相邻指标共享成果单元格。
-// 附图出自 STS426342 V1.0 初审稿。截图仅对应图注指明的测试项。
-#let test-extract(fig, description, visual) = {
-  v(4pt)
-  grid(columns: (0.96fr, 1.36fr), column-gutter: 10pt, align: left + horizon,
-    stack(dir: ttb, spacing: 3pt,
-      text(size: 8pt, fill: colors.navy, weight: "semibold")[第三方测试记录 · STS426342（初审稿）],
-      text(size: 9pt, description),
-      text(size: 7.2pt, fill: colors.navy)[报告附录图 #fig]),
-    visual)
+#let test-extract(conclusion, first-label, second-label, first, second) = {
+  v(6pt)
+  grid(columns: (1.04fr, 2fr), column-gutter: 13pt, align: left + horizon,
+    grid(columns: (1fr,), row-gutter: 4pt, align: left + top,
+      text(size: 10pt, weight: "semibold", fill: colors.navy)[第三方测试结果],
+      text(size: 9.2pt, conclusion)),
+    grid(columns: (1fr, 1fr), column-gutter: 10pt, row-gutter: 3pt, align: center + horizon,
+      first, second,
+      ..(first-label, second-label).map(label => text(size: 8.5pt, fill: rgb("#41536B"), label))))
 }
 #let milestone-table(row-padding, body-size: 9.5pt, widths: (1.07fr, 0.99fr, 1.76fr, 2.05fr), ..cells) = {
   set text(size: body-size)
@@ -182,14 +182,14 @@
   #text(size: 11.4pt, weight: "bold", fill: colors.navy)[国产算力支持千亿参数 Intern S2 预训练，万卡 MoE 训练持续超过 2 EFLOPS。]
   #v(8pt)
   #milestone-table(7pt,
-    outcome(3, pretrain), [1.1 模型支持能力], [在国产算力上支持 #result-number[1 款千亿参数]大语言模型预训练。], [Intern S2-173B 在 #result-number[128 张]海光卡上完成 #result-number[500 步]预训练，无跳步。],
-    [1.2 集群规模与算力效率], [完成 MoE 模型关键技术验证。], [第三方 128 卡对照：吞吐提升 #result-number[26.1%]。项目组另测万亿参数 MoE：#result-number[12,288 卡]持续超过 #result-number[2 EFLOPS]，MFU #result-number[35%]。],
+    outcome(3, pretrain), [1.1 模型支持能力], [在国产算力上支持 #result-number[1 款千亿参数]大语言模型预训练。], [曙光 8000 已支持#result-number[千亿参数] Intern S2 系列预训练。],
+    [1.2 集群规模与算力效率], [完成 MoE 模型关键技术验证。], [万亿参数 MoE 在 #result-number[12,288] 张国产卡上持续超过 #result-number[2 EFLOPS]，模型算力利用率（MFU）为 #result-number[35%]。],
     [1.3 稳定性与可靠性], [完成快速检查点关键技术研究。], [128 卡千亿参数试验中，检查点写出时间缩短 #result-number[30.89%]。],
   )
-  #test-extract([A.1.1.1-13、A.1.1.1-31], [左图为 173B 模型训练损失。右图为 188B 模型检查点写入对照，平均耗时由 32.434 秒降至 22.416 秒。],
-    grid(columns: (1fr, 1.22fr), column-gutter: 5pt, align: horizon,
-      evidence("STS426342-预训练损失.png", 61pt, "Intern S2-173B 在海光平台训练 500 步的损失曲线"),
-      evidence("STS426342-检查点写入.png", 50pt, "两组平均检查点保存耗时和降幅的日志节选")))
+  #test-extract([128 张海光卡上，Intern S2-173B 连续训练 500 步无跳步。188B 模型检查点写入耗时缩短 #result-number[30.89%]。],
+    [Intern S2-173B 训练损失曲线], [检查点写入 · 32.434 秒 → 22.416 秒],
+    evidence("测试记录-预训练损失.png", 49pt, "Intern S2-173B 连续训练 500 步的损失曲线"),
+    evidence("测试记录-检查点写入.png", 49pt, "检查点平均写入耗时由 32.434 秒降至 22.416 秒"))
 ]
 
 // 依据：项目任务书正文第 6–14 页，课题二第 5–14 页。
@@ -202,39 +202,27 @@
     [2.3 国产芯片强化学习训推加速], [支持 #result-number[>2 类]认可国产芯片。典型任务训练成本较 H100 降低 #result-number[≥30%]，MFU #result-number[>20%]，成本按认可场景的日志核算。], [同精度训练算力预算（FLOPs）较 H100 降低 #result-number[42.1%]，MFU 为 #result-number[21.81%]。],
     [2.4 国产千卡规模典型强化学习后训练验证], [在主责单位真实场景中#result-number[千卡]稳定运行，有效训练时长达到同期同类框架最高水平，验证 #result-number[≥2 类]任务。], [昇腾 910C 千卡数学、代码作业分别运行 #result-number[10 小时 18 分]、#result-number[10 小时 51 分]。],
   )
-  #test-extract([A.1.1.2-5], [DLRL 训前与训后对照：左为数学（AIME），右为代码（TACO）。],
-    evidence("STS426342-后训练评测.png", 31pt, "DLRL 评测行，数学从 5/30 到 22/30，代码从 13/100 到 18/100"))
+  #test-extract([昇腾 910C 上，DLRL 在数学和代码两项评测中均提高了答对题数。],
+    [数学 AIME · 训前与训后答对题数], [代码 TACO · 训前与训后答对题数],
+    text(size: 13pt)[5/30 → #result-number[22/30]],
+    text(size: 13pt)[13/100 → #result-number[18/100]])
 ]
 
-// 依据：项目任务书正文第 10–14 页，课题三第 8–10 页。
-#brief.slide([项目进展｜智能体仿真环境])[
-  #text(size: 11.4pt, weight: "bold", fill: colors.navy)[仿真环境支持 5 类任务的轨迹生产，128 卡连续运行 25.34 小时，完成 15 万条任务。]
-  #v(8pt)
-  #milestone-table(7pt,
-    outcome(3, env), [3.1 多模态感知与交互能力], [支持文本与结构化数据#result-number[两种]模态的感知和交互。], [文本、表格及切回文本共 #result-number[30/30] 次测试成功。],
-    [3.2 智能体任务支持能力], [单智能体完成阅读理解、表格理解、代码生成、测试生成和数学求解 #result-number[5 项]基准验证。], [#result-number[5 项]任务全部完成，所测样本的判分和轨迹格式与原生环境一致。],
-    [3.3 运行稳定性], [#result-number[百卡]规模下仿真环境服务稳定运行，量化指标与主责单位协商确定。], [128 卡连续运行 #result-number[25.34 小时]，完成 #result-number[15 万条]任务，系统原因失败率为 #result-number[0%]。],
-  )
-  #test-extract([A.1.1.3-28], [128 卡持续负载测试记录：运行 91,228.642 秒，完成 150,000 条任务。],
-    evidence("STS426342-仿真运行.png", 49pt, "成熟性测试日志节选，列出运行秒数和完成任务数"))
-]
+// 项目进展｜智能体仿真环境。采用协作者修订页，保留原表格、实证截图及图注。
+#nav.shell(image("佐证/智能体仿真环境与科学应用-三页修订.pdf", page: 1, width: 100%))
 
 // 依据：项目任务书正文第 10–17 页，课题四第 7–11、38 页。
 #brief.slide([项目进展｜国产硬件推理引擎])[
-  #text(size: 10.5pt, weight: "bold", fill: colors.navy)[采用主责单位建议的 Qwen3.5-35B-A3B，DLEngine 单卡效率下界为 96.47%，达到里程碑门槛。]
+  #text(size: 11.4pt, weight: "bold", fill: colors.navy)[采用主责单位建议的 Qwen3.5-35B-A3B，DLEngine 单卡效率下界为 96.47%，达到里程碑门槛。]
   #v(3pt)
   #text(size: 9.2pt)[同机对照：vLLM 0.18.0 → DLEngine（双卡昇腾 910B2）。4.3 为 DLEngine 不同输入长度的对照。]
   #v(4pt)
-  #milestone-table(1.4pt, body-size: 8.8pt, widths: (0.82fr, 0.9fr, 1.65fr, 2.66fr),
+  #milestone-table(3.2pt, body-size: 9.2pt, widths: (0.82fr, 0.9fr, 1.65fr, 2.66fr),
     outcome(4, inference), [4.1 有效算力], [#result-number[至少 1 类]国产芯片、#result-number[1 个]代表性 #result-number[7B–13B] 模型，单芯片有效算力达理论峰值的 #result-number[≥50%]。], [每卡有效算力下界：vLLM 0.18.0 为 #result-number[6.331]，DLEngine 为 #result-number[18.657] #box[TFLOP/s/卡]。DLEngine 同工况参考上界为 #result-number[19.340] #box[TFLOP/s/卡]，实测下界占该上界的 #result-number[96.47%]。],
     [4.2 吞吐与时延], [在认可场景较基准引擎吞吐提升 #result-number[≥10%]，首词、逐词时延优化 #result-number[5%–8%]，形成可复现大纲及脚本。], [五项任务均达标。MMLU-Pro 输出吞吐由 538.82 增至 1,495.80 词元/秒（#result-number[+177.61%]）。平均首词时延 516.99 → 144.20 秒（−72.1%），逐词时延 40.23 → 21.22 毫秒（−47.3%）。],
     [4.3 长上下文], [#result-number[16K] 稳定推理，吞吐与 #result-number[4K] 同量级，首词和逐词时延 #result-number[P95/P99] 无异常陡升。], [输入由 4K 增至 16K，吞吐由 263.566 降至 159.316 词元/秒，保持率 #result-number[60.45%]（门槛 50%）。首词、逐词 P99 时延分别为 4K 的 2.589、1.584 倍，均在 3 倍、2 倍上限内。],
     [4.4 单位成本], [代表性场景单位词元成本降低 #result-number[≥10%]，高负载芯片利用率优于基线。], [MMLU-Pro 每百万输出词元成本由 2.685 降至 0.967 元（#result-number[−63.98%]）。双卡 AI Core 利用率由 35.71% 升至 77.98%（#result-number[+42.27 个百分点]）。],
   )
-  #test-extract([A.1.1.4-6], [输出吞吐（词元/秒）：538.82 → 1,495.80。],
-    grid(columns: (auto, 1fr), column-gutter: 4pt, row-gutter: 3pt, align: horizon,
-      text(size: 8pt)[基线 B0], evidence("STS426342-推理基线吞吐.png", 14pt, "B0 输出吞吐原始记录"),
-      text(size: 8pt)[引擎 B1], evidence("STS426342-推理吞吐.png", 14pt, "B1 输出吞吐原始记录")))
 ]
 
 // 依据：项目任务书正文第 14–17 页，课题五第 5、18 页。
@@ -245,8 +233,10 @@
     outcome(2, platform), [5.1 开源与生态建设], [核心模块完成 Alpha 版本内测，并在内部开源。], [#result-number[3 个]核心模块通过 Alpha 内测及内部开源核验。],
     [5.2 行业落地示范], [启动 #result-number[1 个]典型场景的试点验证。], [已出具\ #result-number[1 份]应用证明。],
   )
-  #test-extract([A.1.1.5-1], [Pulsing、Persisting、probing 三个模块均完成安装，并通过 Alpha 功能测试。],
-    evidence("STS426342-平台内测.png", 60pt, "三个模块安装与功能测试 PASS 汇总的报告截图"))
+  #test-extract([Pulsing、Persisting 和 probing 均成功安装，并通过 Alpha 功能测试。],
+    [通过安装测试的核心模块], [三个模块的安装与 Alpha 功能测试记录],
+    text(size: 13pt)[#result-number[3/3] 个模块],
+    evidence("测试记录-平台内测.png", 45pt, "三个模块的安装与功能测试结果均为 PASS"))
 ]
 
 #nav.chapter(2)
@@ -315,76 +305,103 @@
   #evidence(file, height, description)
 ]
 
+#let technical-result(title, summary, columns, split:145) = {
+  let highlight(line) = line.split("|").enumerate().map(((i,t)) =>
+    if calc.odd(i) { result-number(t) } else { t }).join()
+  brief.slide(title)[
+    #reserve-summary(..summary.map(highlight))
+    #v(4pt)
+    #tech.panels(title, summary, columns, split:split)
+  ]
+}
+
 // 两次独立验证。课题一第 8、12–14 页，课题五第 8 页。
-#brief.slide([技术成果（一）：国产万卡MoE模型性能优化])[
-  #reserve-summary(
-    [万卡训练既要应对专家负载波动造成的显存峰值，也要防止慢卡拖长同步等待。],
-    [按负载动态重算或卸载激活值。在万卡训练场按设备拓扑调度，并诊断慢卡。],
-    [两次独立验证中，12,288 卡 MoE 训练持续超过 #result-number[2 EFLOPS]。万卡训练场通过稳定性验收。])
-  #brief.columns((1fr, 1fr), gap: 12pt,
-    [#reserve-figure([曙光 8000 · 万亿参数 MoE 训练实测], "万卡MoE训练效率曲线.png", 110pt, "专家负载波动时的训练性能曲线。")
-     #align(center)[模型算力利用率为 #result-number[35%]。]],
-    [#reserve-figure([万卡训练场 · 稳定性验收], "万卡训练场验收指标.png", 110pt, "训练场线性加速比、有效训练时长占比和稳定性机制成功率。")
-     #align(center)[线性加速比 #result-number[92%]，验收期间有效训练时长占比 #result-number[100%]。]])
-]
+#technical-result("技术成果（一）：国产万卡MoE模型性能优化", (
+  "万卡训练中，专家负载波动推高显存峰值，慢卡延长同步等待。",
+  "按专家负载动态重算或卸载激活值，按设备拓扑调度万卡作业并诊断慢卡。",
+  "两次独立验证：12,288 卡 MoE 训练持续超过 |2 EFLOPS|，万卡训练场通过稳定性验收。",
+), (
+  ("曙光 8000 · 万亿参数 MoE 训练",
+    ("效果","12,288 卡实测 · 模型算力利用率 |35%|",
+      ("../佐证/万卡MoE训练效率曲线.png","不同专家负载下的 MoE 训练效率曲线"))),
+  ("万卡训练场 · 稳定性验收",
+    ("效果","线性加速比 |92%|，有效训练时长占比 |100%|",
+      ("../佐证/万卡训练场验收指标.png","万卡训练场三项稳定性验收指标"))),
+))
 
 // SDC 架构及检测曲线取自课题一第 17–18 页，LOOP 取自课题五第 9 页。
-#brief.slide([技术成果（二）：国产万卡静默错误与慢节点诊断])[
-  #reserve-summary(
-    [万卡训练中，计算出错可能没有告警，一个慢进程就能拖慢整组训练。],
-    [比对前向计算与重计算的校验值以发现静默错误。跨进程比对运行记录以定位慢进程。],
-    [70B、268B MoE 平均校验开销 #result-number[2.35%]。慢进程诊断检出 #result-number[14/14] 例减速，#result-number[12 例]定位到进程或主机。])
-  #brief.columns((1fr, 1fr), gap: 14pt,
-    stack(dir: ttb, spacing: 3pt,
-      align(center, brief.key-term(text(size: 10.3pt)[静默数据损坏 · 双路径校验])),
-      evidence("静默错误双路径校验.png", 56pt, "前向计算和激活重计算分别记录校验值并逐位比对。"),
-      align(center, text(size: 8.8pt, fill: colors.navy)[生产实测 · 累计检出的静默错误]),
-      evidence("静默数据损坏生产检测曲线.png", 75pt, "横轴为百万 GPU 小时，纵轴为累计事件数。移除故障节点后曲线趋缓。")),
-    stack(dir: ttb, spacing: 3pt,
-      align(center, brief.key-term(text(size: 10.3pt)[慢进程诊断 · 分布式采集与查询])),
-      evidence("LOOP在线分布式诊断架构.png", 146pt, "各进程保留近期记录，支持跨进程查询和按需调整采样频率。")))
-]
+#technical-result("技术成果（二）：国产万卡静默错误与慢节点诊断", (
+  "万卡训练中，计算出错可能没有告警，一个慢进程就能拖慢整组训练。",
+  "比对前向计算与重计算的校验值发现静默错误，跨进程查询运行记录定位慢节点。",
+  "70B、268B MoE 平均校验开销 |2.35%|；|14/14| 例减速均检出，|12 例|定位到进程或主机。",
+), (
+  ("静默数据损坏检测",
+    ("方法","前向计算与激活重计算双路径校验",
+      ("../佐证/静默错误双路径校验.png","前向与重计算路径分别记录校验值并逐位对比")),
+    ("效果","生产运行中累计检出的静默错误",
+      ("../佐证/静默数据损坏生产检测曲线.png","生产运行中的累计静默错误检出曲线"))),
+  ("慢进程诊断",
+    ("方法","分布式采集运行记录，跨进程查询",
+      ("../佐证/LOOP在线分布式诊断架构.png","训练进程记录、采集与查询的系统架构")),
+    ("效果","14 例减速案例的诊断深度对照",
+      ("../佐证/慢进程诊断案例对照.png","课题五原图：每个案例定位到的诊断层级"))),
+), split: 126)
 
 // 课题二第 16–17 页。采样热图与注意力转换来自两组独立实验。
-#brief.slide([技术成果（三）：国产芯片的后训练加速技术（@ jitao）])[
-  #reserve-summary(
-    [采样并发变化会使推测解码变慢，训练时的注意力计算也难以用足国产卡算力。],
-    [采样时按并发选择草稿模型配置。训练时用逐层蒸馏将 GQA 注意力结构转为 MLA。],
-    [已适配 #result-number[4 种算法、6 款模型]。采样实测中，同一配置在并发 2 时达到基线的 #result-number[1.46 倍]，在并发 64 时降至基线的 0.45 倍。])
-  #brief.columns((1fr, 1fr), gap: 12pt,
-    reserve-figure([采样实验 · 不同并发下的加速比], "Rollout推测解码参数实验.png", 130pt, "实测热图中，同一配置在并发 2 和 64 时分别加速和减速。"),
-    reserve-figure([昇腾 910C · 结构转换后 MFU 从 21% 升至 25%], "后训练注意力结构转换.png", 130pt, "逐层蒸馏和转换后的注意力计算。"))
-]
+#technical-result("技术成果（三）：国产芯片的后训练加速技术（@ jitao）", (
+  "采样并发变化会使推测解码变慢，训练阶段的注意力计算也难以用足国产卡算力。",
+  "采样时按并发选择草稿模型配置，训练时用逐层蒸馏将 GQA 注意力结构转为 MLA。",
+  "适配 |4 种算法、6 款模型|。并发 2 时采样达基线的 |1.46 倍|，训练 MFU 从 |21% 升至 25%|。",
+), (
+  ("采样加速 · 推测解码配置",
+    ("方法","依据运行时并发量选择草稿模型配置",
+      ("../佐证/后训练采样并发波动.png","强化学习采样过程中并发量随时间变化")),
+    ("效果","同一配置：并发 2 为 |1.46 倍|，并发 64 为 0.45 倍",
+      ("../佐证/Rollout推测解码参数实验.png","不同并发和草稿模型配置下的采样性能热图"))),
+  ("训练优化 · 注意力结构转换",
+    ("方法","通过逐层蒸馏将 GQA 转换为 MLA",
+      ("../佐证/后训练注意力结构转换.png","GQA、MLA 预填充与解码的注意力结构对照")),
+    ("效果","昇腾 910C · 训练模型算力利用率（MFU）",
+      (names: ("转换前","转换后"), values: (21,25), unit: "%"))),
+), split: 142)
 
-// 课题三里程碑汇报第 13–14 页为组件化构造，第 16–17 页为两组独立调度实验。
-#brief.slide([技术成果（四）：大规模智能体仿真环境服务系统])[
-  #reserve-summary(
-    [新任务需要反复搭建环境，多轮工具调用又让短任务等长任务，拖慢后训练。],
-    [复用数据、工具和评分组件自动构造任务，按轨迹长度安排推理，按动作需求分配算力。],
-    [后训练轨迹生成吞吐达到 veRL 的 #result-number[1.4–2.3 倍]、Slime 的 #result-number[1.2–2.5 倍]。])
-  #brief.columns((1fr, 1fr), gap: 12pt,
-    [#reserve-figure([仿真环境的组件化模型与自动构造], "仿真环境自动构造-空间任务.png", 108pt, "空间智能原型从真实软件的运行状态和对象关系生成任务与验证数据。")
-     #align(center)[#text(size: 9.4pt)[空间任务实例：从软件运行状态生成任务与验证数据。]]],
-    [#reserve-figure([仿真环境服务的细粒度资源调度], "轨迹生成吞吐-后训练框架对照.png", 108pt, "原始实验比较代码、搜索和数学三类任务在不同模型规模下的轨迹生成吞吐。")
-     #align(center)[#text(size: 9.4pt)[独立的动作级调度实验中，端到端训练步最高加速 #result-number[1.5 倍]。]]])
-]
+// 沿用协作者修订稿第 2 页的六张原图及各组实验口径。
+#technical-result("技术成果（四）：大规模智能体仿真环境服务系统", (
+  "新任务的仿真环境开发效率低，智能体多轮调用工具时交互效率低。",
+  "复用数据、工具和评分组件构造任务，按轨迹长度安排推理，按动作需求分配算力。",
+  "构建环境的代码工作量节省约 |88%|，训练步最高加速 |1.5 倍|。",
+), (
+  ("仿真环境的组件化模型与自动构造",
+    ("方法","基于逆向工程自动构造仿真环境",("../佐证/仿真环境逆向构造.png","基于逆向工程自动构造仿真环境")),
+    ("效果","环境版本化拆解管理使代码工作量节省约 |88%|",("../佐证/仿真环境构造工作量.png","不同环境构造方式的代码工作量对照"))),
+  ("仿真环境服务的细粒度资源调度",
+    ("方法","动作级弹性分配与轨迹级调度",(pairs:(
+      ("../佐证/动作级资源复用.png","ARL-Tangram · 动作级资源复用"),
+      ("../佐证/轨迹级资源管理.png","Paddle · 轨迹级调度与资源管理")))),
+    ("效果","训练步最高加速 |1.5 倍|，放置吞吐达 |1.2–1.5 倍|",(pairs:(
+      ("../佐证/轨迹耗时分解.png","ARL-Tangram · 轨迹耗时分解"),
+      ("../佐证/轨迹放置吞吐.png","Paddle · Qwen3-14B 轨迹放置"))))),
+), split:135)
 
 // 课题五第 10–11 页：两组不同负载的独立回放。架构原图沿用论文名 RoostVM。
-#brief.slide([技术成果（四）：大规模智能体仿真环境服务系统])[
-  #reserve-summary(
-    [智能体等待模型回复时，沙箱仍占用内存，限制了同一台机器可并发运行的任务数。],
-    [pVisor 由宿主机代收模型回复，内存紧张时卸载空闲沙箱，回复到达后恢复执行。],
-    [80 条轨迹并发回放时，平均内存降低 #result-number[43.9%]。另在 32 GiB 下回放 60 个任务，吞吐提高 #result-number[16.0%]。])
-  #brief.columns((1.5fr, 1fr), gap: 10pt,
-    reserve-figure([pVisor 架构 · 论文名 RoostVM], "pVisor微虚拟机架构.png", 135pt, "宿主机代理 I/O，等待协调器在内存压力下卸载虚拟机，收到模型回复后唤醒原实例。"),
-    [#reserve-figure([内存实验 · 96–128 个并发沙箱], "pVisor并发内存实验.png", 100pt, "并发执行时 pVisor 与基线的内存占用对比。")
-     #v(3pt)
-     #text(size: 9.8pt)[图中为 96–128 个沙箱的独立对照实验。]])
-]
+#technical-result("技术成果（五）：智能体沙箱内存优化技术", (
+  "智能体等待模型回复时，沙箱仍占用内存，限制单机可并发执行的任务数。",
+  "宿主机代收模型回复，内存紧张时卸载空闲沙箱，回复到达后恢复执行。",
+  "80 条轨迹并发回放时平均内存降低 |43.9%|；另在 32 GiB 下回放 60 个任务，吞吐提高 |16.0%|。",
+), (
+  ("pVisor · 沙箱卸载与恢复",
+    ("方法","宿主机代理 I/O，协调虚拟机暂停与恢复",
+      ("../佐证/pVisor微虚拟机架构.png","pVisor（论文名 RoostVM）完整架构图"))),
+  ("并发沙箱 · 内存与吞吐实测",
+    ("内存","独立实验：96–128 个并发沙箱的内存占用",
+      ("../佐证/pVisor并发内存实验.png","多个并发规模下的内存用量与 128 个沙箱的内存变化曲线")),
+    ("吞吐","32 GiB · 60 个任务全部通过校验",
+      (names: ("基线耗时","主动调度"), values: (54.51,47.01), unit: " 分钟"))),
+), split: 190)
 
 // 机制图参考 BidKV 原稿图 2 及 DiffSpec SC26 作者报告第 6–8 页。两图下方使用课题四国产算力实测数据。
 // 课题四第 17–18 页。两项实验使用不同硬件配置、负载及基线。
-#brief.slide([技术成果（五）：面向国产硬件的极致推理性能优化])[
+#brief.slide([技术成果（六）：面向国产硬件的极致推理性能优化])[
   #reserve-summary(
     [KV 缓存不足时，恢复请求需要重算。长上下文逐词解码需要反复运行目标模型。],
     [BidKV 按释放空间和中断代价选择请求。DiffSpec 筛选相关 KV，在易拒绝处增加分支。],
@@ -414,18 +431,8 @@
   #image("插图/生信推理应用.svg", width: 100%, alt: "DLEngine 搭配 Bio 插件。ESMFold 验收和两组公开参考结构；三款生物序列表征模型在单张昇腾 910B2 上与作者 PyTorch 实现的单请求耗时对照。")
 ]
 
-// 科学应用按研究场景汇总。三个场景的应用与实测指标均取自课题三第 21 页。
-#brief.slide([科学领域应用])[
-  #opening[洪水推演吞吐达到每秒 500 Ep 以上，材料实验每秒可创建至少 1,000 个环境实例。]
-  #v(8pt)
-  #brief.columns((1fr, 1fr, 1fr), gap: 10pt,
-    [#exhibit([防洪减灾 · 洪水推演], "防洪减灾模型应用界面.png", 107pt, "中国水利水电科学研究院的防洪减灾模型应用界面。")
-     中国水利水电科学研究院已贯通模型后训练与评测。推演吞吐 #result-number[≥500 Ep/s]，系统失败率 #result-number[≤0.1%]。],
-    [#exhibit([材料科学 · 高能电池实验], "高能电池材料智能实验界面.png", 107pt, "防化研究院的高能电池材料智能实验大模型界面。")
-     防化研究院以仿真实验生成物性数据。环境创建速度 #result-number[≥1,000 实例/秒]，预热命中率 #result-number[>90%]。],
-    [#exhibit([空间科学 · “浑天”平台], "浑天数字孪生平台界面.png", 107pt, "浑天太空智算数字孪生平台界面。")
-     “浑天”太空智算数字孪生平台用于模拟复杂太空环境，支撑天基大模型验证与加固。])
-]
+// 科学领域应用。采用协作者修订页，保留原表格、实证截图及图注。
+#nav.shell(image("佐证/智能体仿真环境与科学应用-三页修订.pdf", page: 3, width: 100%))
 
 // 执行报告（第 4 版）“与小米合作、字节跳动开展合作”，报告图及课题一生产检测曲线。
 #brief.slide([企业落地与应用])[
