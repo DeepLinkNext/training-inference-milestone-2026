@@ -7,7 +7,7 @@
 
 #let colors = brief.color-scheme("pvisor")
 #let config = brief.preset(colors: "pvisor", style: "pvisor", control-shape: "rounded", takeaway-position: "inline")
-#let config = config + (typography: config.typography + (body-fonts: ("Source Han Sans SC", "PingFang SC"),),)
+#let config = config + (typography: config.typography + (body-fonts: ("Source Han Sans SC", "PingFang SC", "Noto Sans SC"),),)
 #let info = brief.metadata(
   title: [面向国产硬件的软硬协同\ 训推关键技术与系统],
   subtitle: [2026 年度里程碑检查暨第四季度项目推进会],
@@ -159,10 +159,10 @@
       text(size: 7.2pt, fill: colors.navy)[报告附录图 #fig]),
     visual)
 }
-#let milestone-table(row-padding, ..cells) = {
-  set text(size: 9.5pt)
+#let milestone-table(row-padding, body-size: 9.5pt, widths: (1.07fr, 0.99fr, 1.76fr, 2.05fr), ..cells) = {
+  set text(size: body-size)
   set par(leading: 0.36em)
-  block(width: 100%, radius: 5pt, clip: true, stroke: 0.4pt + colors.border, table(columns: (1.07fr, 0.99fr, 1.76fr, 2.05fr),
+  block(width: 100%, radius: 5pt, clip: true, stroke: 0.4pt + colors.border, table(columns: widths,
     align: left + horizon, inset: (x: 4pt, y: row-padding),
     stroke: 0.4pt + colors.border,
     fill: (x,y) => if y == 0 { colors.navy } else if x == 0 { colors.pale },
@@ -221,15 +221,17 @@
 
 // 依据：项目任务书正文第 10–17 页，课题四第 7–11、38 页。
 #brief.slide([项目进展｜国产硬件推理引擎])[
-  #text(size: 11.4pt, weight: "bold", fill: colors.navy)[国产卡推理在典型任务上提高了吞吐、缩短了时延，也降低了单位输出成本。]
-  #v(8pt)
-  #milestone-table(2pt,
-    outcome(4, inference), [4.1 有效算力], [#result-number[至少 1 类]国产芯片、#result-number[1 个]代表性 #result-number[7B–13B] 模型，单芯片有效算力达理论峰值的 #result-number[≥50%]。], [35B 模型实测为同工况参考上界的 #result-number[96.47%]。本次测试的模型规模和参照基准与任务书口径不同。],
-    [4.2 吞吐与时延], [在认可场景较基准引擎吞吐提升 #result-number[≥10%]，首词、逐词时延优化 #result-number[5%–8%]，形成可复现大纲及脚本。], [五项任务完成同机对照。MMLU-Pro 吞吐提升 #result-number[177.61%]，首词时延降 #result-number[72.1%]、逐词时延降 #result-number[47.3%]。],
-    [4.3 长上下文], [#result-number[16K] 稳定推理，吞吐与 #result-number[4K] 同量级，首词和逐词时延 #result-number[P95/P99] 无异常陡升。], [16K 吞吐为 4K 的 #result-number[60.45%]，首词和逐词 P99 分别为 4K 的 2.589、1.584 倍，两档请求均完成。],
-    [4.4 单位成本], [代表性场景单位词元成本降低 #result-number[≥10%]，高负载芯片利用率优于基线。], [MMLU-Pro 每百万输出词元成本降低 #result-number[63.98%]，双卡利用率提高 #result-number[42.27 个百分点]。],
+  #text(size: 11.4pt, weight: "bold", fill: colors.navy)[Qwen3.5-35B-A3B 实测：DLEngine 单卡有效算力达到同工况参考上界的 96.47%。]
+  #v(3pt)
+  #text(size: 9.2pt)[采用主责单位建议模型，双卡昇腾 910B2 同机对照：vLLM 0.18.0 → DLEngine。4.3 比较 DLEngine 的两档输入。]
+  #v(4pt)
+  #milestone-table(1.5pt, body-size: 9.2pt, widths: (0.82fr, 0.9fr, 1.65fr, 2.66fr),
+    outcome(4, inference), [4.1 有效算力], [#result-number[至少 1 类]国产芯片、#result-number[1 个]代表性 #result-number[7B–13B] 模型，单芯片有效算力达理论峰值的 #result-number[≥50%]。], [有效算力下界 #result-number[6.331] → #result-number[18.657] TFLOP/s/卡。DLEngine 同工况参考上界为 #result-number[19.340] TFLOP/s/卡，与任务书理论峰值口径不同。],
+    [4.2 吞吐与时延], [在认可场景较基准引擎吞吐提升 #result-number[≥10%]，首词、逐词时延优化 #result-number[5%–8%]，形成可复现大纲及脚本。], [五项任务均达标。MMLU-Pro 吞吐 #result-number[+177.61%]。首词 516.99 → 144.20 秒（−72.1%），逐词 40.23 → 21.22 毫秒（−47.3%）。],
+    [4.3 长上下文], [#result-number[16K] 稳定推理，吞吐与 #result-number[4K] 同量级，首词和逐词时延 #result-number[P95/P99] 无异常陡升。], [4K → 16K 吞吐 263.566 → 159.316 词元/秒，保持率 #result-number[60.45%]。首词、逐词 P99 比为 2.589、1.584，均在 3 倍、2 倍上限内。],
+    [4.4 单位成本], [代表性场景单位词元成本降低 #result-number[≥10%]，高负载芯片利用率优于基线。], [MMLU-Pro 每百万输出词元成本由 2.685 降至 0.967 元（#result-number[−63.98%]）。双卡 AI Core 利用率由 35.71% 升至 77.98%（#result-number[+42.27 个百分点]）。],
   )
-  #test-extract([A.1.1.4-6], [MMLU-Pro 实测：基线为 538.82 词元/秒，送测引擎达到 1,495.80 词元/秒。],
+  #test-extract([A.1.1.4-6], [输出吞吐（词元/秒）：538.82 → 1,495.80。],
     grid(columns: (auto, 1fr), column-gutter: 4pt, row-gutter: 3pt, align: horizon,
       text(size: 8pt)[基线 B0], evidence("STS426342-推理基线吞吐.png", 14pt, "B0 输出吞吐原始记录"),
       text(size: 8pt)[引擎 B1], evidence("STS426342-推理吞吐.png", 14pt, "B1 输出吞吐原始记录")))
@@ -249,18 +251,40 @@
 
 #nav.chapter(2)
 
-// 左图为课题四第 13 页科研问答实测原表。右图为课题五第 16 页图 5(a)。
-#brief.slide([集成成果（一）：深度优化书生 A1.5智能体模型推理])[
-  #opening[双卡昇腾上，A1.5 回放 113 条软件任务轨迹的用时从 9.60 降至 #result-number[4.78 分钟]。]
-  #v(7pt)
-  TODO: 先介绍下书生A1.5模型的特点和应用场景，再说明优化前后的性能对比。
-  
-  TODO：说明官方基线是vllm，然后优化组合指明是DLEngine。
-  #brief.columns((0.96fr, 1.14fr), gap: 13pt,
-    exhibit([科研问答 · 38 道长回答题], "A1.5科研问答双卡对照.png", 127pt, "官方版与优化版在并发 4 时的输出吞吐。8K 长回答平均提高 27.08%，16K 第一次对照提高 24.92%。"),
-    exhibit([DeepSWE · 并发 1 至 8 的输出吞吐], "A1.5-DeepSWE多并发吞吐.png", 127pt, "两轮配对均值。并发 8 时从 102.8 增至 205.9 词元/秒。"))
-  #v(7pt)
-  #text(size: 10.6pt)[DeepSWE 每条轨迹回放 6 轮。并发 8 时，输出吞吐由 102.8 增至 #result-number[205.9 词元/秒]，后续轮次首词时延中位数由 1,381 降至 #result-number[475 毫秒]。]
+// 模型特点与应用见上海人工智能实验室：https://www.shlab.org.cn/news/5444309
+// 科研问答据课题四第 13 页；DeepSWE 轨迹吞吐据课题五第 16 页图 5(a)。
+#brief.slide([集成成果（一）：书生 A1.5 智能体模型推理])[
+  #set par(spacing: 4pt)
+  #text(size: 12pt, weight: "bold", fill: colors.navy)[书生 A1.5 能将科研问题拆成子任务，调度多个智能体并行调研，再核验结果。]
+  #v(3pt)
+  #text(size: 10.8pt)[面向文献调研、科学问答等多步任务，本次用长回答和软件任务轨迹回放测试推理性能。]
+  #v(6pt)
+  #text(size: 10pt, fill: colors.navy)[同机对照：vLLM 0.30.0 与 DLEngine，双卡昇腾 910B2，BF16，双卡张量并行。]
+  #v(8pt)
+  #grid(columns: (1fr, 1fr), column-gutter: 13pt,
+    [
+      #text(size: 11pt, weight: "bold", fill: colors.navy)[科研问答｜38 道题，并发 4]
+      #v(5pt)
+      #text(size: 9.5pt)[不同回答长度下的输出吞吐（词元/秒）]
+      #v(4pt)
+      #tbl((1.04fr, 1.12fr, 1.04fr), size: 10pt, row-height: (25pt, 25pt, 25pt),
+        ([输出词元], [vLLM 0.30.0], [DLEngine]),
+        ([8,192], [124.58], [#result-number[158.28]]),
+        ([16,384], [117.54], [#result-number[146.84]]))
+      #v(4pt)
+      #text(size: 9pt)[8K 两次对照平均提高 27.08%，16K 首次对照提高 24.92%。]
+    ],
+    [
+      #text(size: 11pt, weight: "bold", fill: colors.navy)[软件任务｜DeepSWE 多轮轨迹回放]
+      #v(4pt)
+      #evidence("DeepSWE-双引擎对照.png", 125pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
+    ])
+  #v(5pt)
+  #block(width: 100%, height: 33pt, fill: rgb("#EEF4F7"), inset: (x: 9pt, y: 5pt),
+    grid(columns: (1fr, 1.22fr, 1.45fr), column-gutter: 7pt,
+      [#text(size: 8.8pt, fill: colors.navy)[DeepSWE 回放规模] \ #text(size: 10.5pt, weight: "bold")[113 条轨迹 · 并发 8]],
+      [#text(size: 8.8pt, fill: colors.navy)[全部轨迹回放用时（分钟）] \ #text(size: 13pt, weight: "bold")[9.60 → #result-number[4.78]]],
+      [#text(size: 8.8pt, fill: colors.navy)[后续轮次首词时延中位数（毫秒）] \ #text(size: 13pt, weight: "bold")[1,381 → #result-number[475]]]))
 ]
 
 // 依据：书生联合研发、架构图、评测与仓库贡献取自课题二第 20–23 页。
@@ -358,15 +382,17 @@
      #text(size: 9.8pt)[图中为 96–128 个沙箱的独立对照实验。]])
 ]
 
+// 机制图参考 BidKV 原稿图 2 及 DiffSpec SC26 作者报告第 6–8 页。两图下方使用课题四国产算力实测数据。
 // 课题四第 17–18 页。两项实验使用不同硬件配置、负载及基线。
-#brief.slide([技术成果（五）：面向国产硬件的极致推理性能优化 @ shuhao])[
+#brief.slide([技术成果（五）：面向国产硬件的极致推理性能优化])[
   #reserve-summary(
-    [显存受限时，暂停和恢复请求会损失吞吐。长上下文逐词解码耗时长。],
-    [BidKV 优先暂停恢复代价低的请求。DiffSpec 从历史上下文选择候选词并验证。],
-    [四卡缓存受限时，BidKV 吞吐提高 #result-number[13.83%]。单卡 128K 输入时，DiffSpec 解码吞吐达基线的 #result-number[4.26 倍]。])
-  #brief.columns((1fr, 1fr), gap: 12pt,
-    reserve-figure([BidKV · 四卡，每卡 KV 缓存限为 512 MiB], "BidKV缓存受限四卡吞吐.png", 128pt, "并发 12，比较两轮输出吞吐，报告增幅的几何平均。"),
-    reserve-figure([DiffSpec · 单卡，128K 输入、4K 输出], "DiffSpec单卡长序列解码实验.png", 128pt, "昇腾 910B2 上解码吞吐从 12.22 升至 52.08 词元/秒。"))
+    [KV 缓存不足时，恢复请求需要重算。长上下文逐词解码需要反复运行目标模型。],
+    [BidKV 按释放空间和中断代价选择请求。DiffSpec 筛选相关 KV，在易拒绝处增加分支。],
+    [BidKV 四卡输出吞吐比原生抢占提高 #result-number[13.83%]。DiffSpec 单卡解码吞吐达到直接解码的 #result-number[4.26 倍]。])
+  #v(4pt)
+  #grid(columns: (1fr, 1fr), column-gutter: 12pt,
+    image("插图/BidKV-四卡输出吞吐.svg", width: 100%, alt: "BidKV 按可释放缓存与中断代价排序，经引擎抢占选中请求并重新入队。BidKV 两轮四卡输出吞吐分别由 35.37 提至 41.42、由 35.97 提至 39.80 词元/秒。"),
+    image("插图/DiffSpec-单卡解码吞吐.svg", width: 100%, alt: "相关 KV 块参与构造草稿，验证器反馈的拒绝深度决定分支位置。DiffSpec 在单张昇腾 910B2 上的解码吞吐为 52.08 词元/秒，直接解码为 12.22 词元/秒。"))
 ]
 
 #nav.chapter(3)
@@ -383,17 +409,9 @@
 ]
 
 
-// 生物序列表征模型推理数据来自课题四第 22 页。下方预留蛋白质素材位置。
-#brief.slide([科学领域应用])[
-  #opening[Bio-vLLM 验证了 #result-number[101 项]任务，三款生物序列模型的推理耗时降低 #result-number[72.7%–94.8%]。]
-  #v(7pt)
-  #grid(columns: (1fr, 1fr), column-gutter: 12pt, align: center + horizon,
-    block(width: 100%, height: 146pt, radius: 4pt, fill: rgb("#F6F8FB"),
-      stroke: (paint: rgb("#9CAFC3"), thickness: 0.7pt, dash: "dashed"),
-      align(center + horizon, text(size: 11pt, fill: rgb("#586C82"))[蛋白质素材（待补充）])),
-    evidence("Bio-vLLM结构预测公开参考样例.png", 146pt, "原图右栏：1CRN、1UBQ 蛋白质结构参考样例及原图说明。"))
-  #v(7pt)
-  #text(size: 10.8pt)[单张昇腾 910B2 上，与原生 PyTorch 实现相比，Caduceus 单次推理由 1,766.1 降至 #result-number[91.8 毫秒]。三个模型输出表征的最大绝对误差均小于 0.0003。]
+// scientist-lightweight-vllm ab105ee：ESMFold 接入验收和 1CRN / 1UBQ 公开参考坐标。三款表征模型的同机对照由课题四里程碑汇报第 22 页核对。
+#brief.slide([科学领域应用｜生命科学计算])[
+  #image("插图/生信推理应用.svg", width: 100%, alt: "DLEngine 搭配 Bio 插件。ESMFold 验收和两组公开参考结构；三款生物序列表征模型在单张昇腾 910B2 上与作者 PyTorch 实现的单请求耗时对照。")
 ]
 
 // 科学应用按研究场景汇总。三个场景的应用与实测指标均取自课题三第 21 页。
