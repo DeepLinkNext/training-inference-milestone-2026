@@ -221,14 +221,14 @@
 
 // 依据：项目任务书正文第 10–17 页，课题四第 7–11、38 页。
 #brief.slide([项目进展｜国产硬件推理引擎])[
-  #text(size: 11.4pt, weight: "bold", fill: colors.navy)[Qwen3.5-35B-A3B 实测：DLEngine 单卡有效算力达到同工况参考上界的 96.47%。]
+  #text(size: 10.5pt, weight: "bold", fill: colors.navy)[采用主责单位建议的 Qwen3.5-35B-A3B，DLEngine 单卡效率下界为 96.47%，达到里程碑门槛。]
   #v(3pt)
-  #text(size: 9.2pt)[采用主责单位建议模型，双卡昇腾 910B2 同机对照：vLLM 0.18.0 → DLEngine。4.3 比较 DLEngine 的两档输入。]
+  #text(size: 9.2pt)[同机对照：vLLM 0.18.0 → DLEngine（双卡昇腾 910B2）。4.3 为 DLEngine 不同输入长度的对照。]
   #v(4pt)
-  #milestone-table(1.5pt, body-size: 9.2pt, widths: (0.82fr, 0.9fr, 1.65fr, 2.66fr),
-    outcome(4, inference), [4.1 有效算力], [#result-number[至少 1 类]国产芯片、#result-number[1 个]代表性 #result-number[7B–13B] 模型，单芯片有效算力达理论峰值的 #result-number[≥50%]。], [有效算力下界 #result-number[6.331] → #result-number[18.657] TFLOP/s/卡。DLEngine 同工况参考上界为 #result-number[19.340] TFLOP/s/卡，与任务书理论峰值口径不同。],
-    [4.2 吞吐与时延], [在认可场景较基准引擎吞吐提升 #result-number[≥10%]，首词、逐词时延优化 #result-number[5%–8%]，形成可复现大纲及脚本。], [五项任务均达标。MMLU-Pro 吞吐 #result-number[+177.61%]。首词 516.99 → 144.20 秒（−72.1%），逐词 40.23 → 21.22 毫秒（−47.3%）。],
-    [4.3 长上下文], [#result-number[16K] 稳定推理，吞吐与 #result-number[4K] 同量级，首词和逐词时延 #result-number[P95/P99] 无异常陡升。], [4K → 16K 吞吐 263.566 → 159.316 词元/秒，保持率 #result-number[60.45%]。首词、逐词 P99 比为 2.589、1.584，均在 3 倍、2 倍上限内。],
+  #milestone-table(1.4pt, body-size: 8.8pt, widths: (0.82fr, 0.9fr, 1.65fr, 2.66fr),
+    outcome(4, inference), [4.1 有效算力], [#result-number[至少 1 类]国产芯片、#result-number[1 个]代表性 #result-number[7B–13B] 模型，单芯片有效算力达理论峰值的 #result-number[≥50%]。], [每卡有效算力下界：vLLM 0.18.0 为 #result-number[6.331]，DLEngine 为 #result-number[18.657] #box[TFLOP/s/卡]。DLEngine 同工况参考上界为 #result-number[19.340] #box[TFLOP/s/卡]，实测下界占该上界的 #result-number[96.47%]。],
+    [4.2 吞吐与时延], [在认可场景较基准引擎吞吐提升 #result-number[≥10%]，首词、逐词时延优化 #result-number[5%–8%]，形成可复现大纲及脚本。], [五项任务均达标。MMLU-Pro 输出吞吐由 538.82 增至 1,495.80 词元/秒（#result-number[+177.61%]）。平均首词时延 516.99 → 144.20 秒（−72.1%），逐词时延 40.23 → 21.22 毫秒（−47.3%）。],
+    [4.3 长上下文], [#result-number[16K] 稳定推理，吞吐与 #result-number[4K] 同量级，首词和逐词时延 #result-number[P95/P99] 无异常陡升。], [输入由 4K 增至 16K，吞吐由 263.566 降至 159.316 词元/秒，保持率 #result-number[60.45%]（门槛 50%）。首词、逐词 P99 时延分别为 4K 的 2.589、1.584 倍，均在 3 倍、2 倍上限内。],
     [4.4 单位成本], [代表性场景单位词元成本降低 #result-number[≥10%]，高负载芯片利用率优于基线。], [MMLU-Pro 每百万输出词元成本由 2.685 降至 0.967 元（#result-number[−63.98%]）。双卡 AI Core 利用率由 35.71% 升至 77.98%（#result-number[+42.27 个百分点]）。],
   )
   #test-extract([A.1.1.4-6], [输出吞吐（词元/秒）：538.82 → 1,495.80。],
