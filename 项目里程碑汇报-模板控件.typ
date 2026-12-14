@@ -438,16 +438,15 @@
 ]
 
 // 左侧集群调度的说明与结果按最新 PPT 第 21 页同步（ARL-Tangram / Paddle）。
-// 课题三动作级调度与课题五沙箱实验分别测量。内存受限时，理论密度比按 65.77 / 36.88 估算。
+// 右栏沿用现有实测内存与理论并发密度口径；AgentENV v0.2.0 发布日期为 2026-09-03。
 #brief.slide([
   技术成果（二）：大规模智能体仿真环境服务系统 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[仿真任务并发执行]
 ])[
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  OpenAI 用#result-number[数千个智能体]并行分析科研数据，Claude Science 让多个智能体协作研读数千篇论文。 \
-  项目研发了#result-number[大规模智能体执行系统]。Kimi K3 采用的 AgentENV v0.2.0（2026 年 9 月 3 日发布）。 \
-  项目的平均内存占用比 AgentENV #result-number[低 43.9%]，同等内存下的理论并发密度为其 #result-number[1.78 倍]。
+  大规模智能体执行与环境系统是支撑 OpenAI 与 Anthropic 推动科学发现的核心技术。 \
+  项目研发了#result-number[大规模智能体执行系统]，从集群调度与单机运行时两方面优化大规模智能体任务。
 
   #v(12pt)
   #set par(leading: 3pt, spacing: 4pt)
@@ -459,13 +458,13 @@
     row-gutter: 4pt,
 
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[仿真环境服务的细粒度资源调度]
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[集群调度｜仿真环境服务的细粒度资源调度]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
       调用工具时分配算力，动作结束后立即归还
     ],
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[内核级优化｜降低智能体执行的内存开销]
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[内核运行时｜降低智能体执行的内存开销]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
       等待模型回复时按需卸载内存页，回复到达后恢复
@@ -504,14 +503,14 @@
     evidence("pVisor微虚拟机架构.png", 116pt, "等待模型回复时按需卸载内存页，回复到达后恢复"),
 
     [
-      #set text(size: 7.4pt)
-      与 K8s 环境服务相比，交互空泡率从 68% 降至 #result-number[31%]，资源最多节省 #result-number[79%]。 \
-      ARL-Tangram 的 DeepSearch 实验中，单步训练最高加速 #result-number[1.5 倍]。
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[交互空泡率从 68% 降至 #result-number[31%]，资源最多节省 #result-number[79%]]
+      #v(3pt)
+      #text(size: 8.2pt)[对比 K8s；ARL-Tangram DeepSearch 单步训练最高加速 #result-number[1.5 倍]。]
     ],
     [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同等并发下，两套沙箱的平均内存占用]
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[内存降低 #result-number[43.9%]，理论并发密度提升 #result-number[1.78 倍]]
       #v(3pt)
-      平均内存占用从 65.77 GiB 降至 #result-number[36.88 GiB]。
+      #text(size: 8.2pt)[对比 AgentENV v0.2.0（2026 年 9 月 3 日发布）。]
     ],
   )
 ]
