@@ -424,18 +424,14 @@
       (names: ("关闭调度","主动调度"), values: (54.51,47.01), unit: " 分钟"))),
 ), split: 190)
 
-// 机制图参考 BidKV 原稿图 2 及 DiffSpec SC26 作者报告第 6–8 页。两图下方使用课题四国产算力实测数据。
-// 课题四第 17–18 页。两项实验使用不同硬件配置、负载及基线。
-#brief.slide([技术成果（六）：面向国产硬件的极致推理性能优化])[
-  #reserve-summary(
-    [KV 缓存不足时，恢复请求需要重算。长上下文逐词解码需要反复运行目标模型。],
-    [BidKV 按释放空间和中断代价选择请求。DiffSpec 筛选相关 KV，在易拒绝处增加分支。],
-    [BidKV 四卡输出吞吐比原生抢占提高 #result-number[13.83%]。DiffSpec 单卡解码吞吐达到直接解码的 #result-number[4.26 倍]。])
-  #v(4pt)
-  #grid(columns: (1fr, 1fr), column-gutter: 12pt,
-    image("插图/BidKV-四卡输出吞吐.svg", width: 100%, alt: "BidKV 按可释放缓存与中断代价排序，经引擎抢占选中请求并重新入队。BidKV 两轮四卡输出吞吐分别由 35.37 提至 41.42、由 35.97 提至 39.80 词元/秒。"),
-    image("插图/DiffSpec-单卡解码吞吐.svg", width: 100%, alt: "相关 KV 块参与构造草稿，验证器反馈的拒绝深度决定分支位置。DiffSpec 在单张昇腾 910B2 上的解码吞吐为 52.08 词元/秒，直接解码为 12.22 词元/秒。"))
-]
+// 技术成果（六）｜课题四 BidKV。PPTX 保留可编辑的机制图、测试表格和论文链接。
+// 双卡数据见《中兴通讯技术》2026 年第 4 期表 3，四卡数据来自课题四独立测试。
+// https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210
+// https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html
+#nav.shell({
+  nav.put(0, 0, image("佐证/BidKV-缓存回收与国产硬件验证.pdf", width: 960*nav.u))
+  nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
+})
 
 #nav.chapter(3)
 
