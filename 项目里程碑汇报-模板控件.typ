@@ -291,7 +291,9 @@
       #text(size: 11pt, weight: "bold", fill: colors.navy)[科研问答｜38 道题，4 路并发]
       #v(6pt)
       #text(size: 9.45pt)[以业界主流开源推理引擎 #text(weight: "bold",fill: colors.navy)[vLLM 0.30.0] 为基线。]
-      #v(9pt)
+      #v(2pt)
+      #text(size: 8.3pt)[昇腾适配版于 #link("https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0")[#text(weight: "bold", fill: colors.navy)[2026 年 10 月 29 日]]发布，距本次测试#text(weight: "bold", fill: colors.navy)[不足三个月]。]
+      #v(6pt)
       #set par(leading: 3.8pt)
       #set text(size: 9.2pt)
       #table(
