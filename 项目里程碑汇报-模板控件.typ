@@ -192,24 +192,20 @@
     evidence("测试记录-检查点写入.png", 49pt, "检查点平均写入耗时由 32.434 秒降至 22.416 秒"))
 ]
 
-// 依据：项目任务书正文第 6–14 页，课题二第 5–14 页。
-#brief.slide([项目进展｜强化学习后训练])[
-  #text(size: 11.4pt, weight: "bold", fill: colors.navy)[后训练框架已适配 4 种算法、6 款模型，并在国产千卡集群上运行了数学和代码任务。]
-  #v(8pt)
-  #milestone-table(2pt,
-    outcome(4, rl), [2.1 后训练算法国产适配], [适配 #result-number[≥4 种]主流强化学习算法和 #result-number[≥6 款]基础模型，选型须经主责单位认可。], [#result-number[4 种]算法和 #result-number[6 款]模型已在 3 种硬件配置上完成 #result-number[72 组]测试。],
-    [2.2 训练效果与开源], [在认可任务上达到业界公开可复现最高水平，核心功能在国家级人工智能开源社区开源。], [数学答对 #result-number[22/30] 题、代码答对 #result-number[18/100] 题，均超过三种对照框架的最佳值。DLRL 核心功能已在 DeepLink 开源。],
-    [2.3 国产芯片强化学习训推加速], [支持 #result-number[>2 类]认可国产芯片。典型任务训练成本较 H100 降低 #result-number[≥30%]，MFU #result-number[>20%]，成本按认可场景的日志核算。], [同精度训练算力预算（FLOPs）较 H100 降低 #result-number[42.1%]，MFU 为 #result-number[21.81%]。],
-    [2.4 国产千卡规模典型强化学习后训练验证], [在主责单位真实场景中#result-number[千卡]稳定运行，有效训练时长达到同期同类框架最高水平，验证 #result-number[≥2 类]任务。], [昇腾 910C 千卡数学、代码作业分别运行 #result-number[10 小时 18 分]、#result-number[10 小时 51 分]。],
-  )
-  #test-extract([昇腾 910C 上，DLRL 在数学和代码两项评测中均提高了答对题数。],
-    [数学 AIME · 训前与训后答对题数], [代码 TACO · 训前与训后答对题数],
-    text(size: 13pt)[5/30 → #result-number[22/30]],
-    text(size: 13pt)[13/100 → #result-number[18/100]])
-]
+// 指标 2.1–2.4 采用课题三的版式。表格和文字在 PowerPoint 第 10、11 页可编辑。
+// 佐证取自 STS426342 课题二 12 月 14 日截图补充稿，成本与 MFU 按三次运行统计。
+#nav.shell(image("佐证/强化学习后训练-指标验证.pdf", page: 1, width: 100%))
+#nav.shell(image("佐证/强化学习后训练-指标验证.pdf", page: 2, width: 100%))
+
+// 课题三的原始 PDF 带有固定页码。保留原稿，用当前页和总页数更新页脚。
+#let collaborator-page(index) = nav.shell({
+  nav.put(0, 0, image("佐证/智能体仿真环境与科学应用-三页修订.pdf", page: index, width: 960*nav.u))
+  nav.panel(868, 508, 55, 20, white)
+  nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
+})
 
 // 项目进展｜智能体仿真环境。采用协作者修订页，保留原表格、实证截图及图注。
-#nav.shell(image("佐证/智能体仿真环境与科学应用-三页修订.pdf", page: 1, width: 100%))
+#collaborator-page(1)
 
 // 依据：项目任务书正文第 10–17 页，课题四第 7–11、38 页。
 #brief.slide([项目进展｜国产硬件推理引擎])[
@@ -277,18 +273,9 @@
       [#text(size: 8.8pt, fill: colors.navy)[后续轮次首词时延中位数（毫秒）] \ #text(size: 13pt, weight: "bold")[1,381 → #result-number[475]]]))
 ]
 
-// 依据：书生联合研发、架构图、评测与仓库贡献取自课题二第 20–23 页。
-#brief.slide([集成成果（二）：支持书生 S2.1 Flash模型研发工作])[
-  #opening[项目组参与书生联合研发，320B 模型已接入端砚，下载超过 #result-number[4,000 次]。]
-  #v(7pt)
-  #brief.columns((1fr, 1fr), gap: 12pt,
-    exhibit([模型如何处理科学数据], "课题二-书生S2.1模型架构.png", 125pt, "Sage S2.1 的科学感知、语言与视觉模块，以及科学预测任务。"),
-    exhibit([两项模型整体评测], "书生S2.1整体评测.png", 125pt, "课题二原图中的 MLE-bench Lite 与 Terminal-Bench 2.1 两个子图，蓝柱为 Sage S2.1 Flash。"))
-  #v(9pt)
-  #text(size: 10.7pt)[模型在 MLE-bench Lite 和 Terminal-Bench 2.1 分别得 #result-number[90.3]、#result-number[87.9] 分。项目组另向三个实验室框架提交 104 次变更，已合并 #result-number[58 次]。]
-]
-
-
+// 课题二汇报第 22、25、26 页及 Sage S2.1 Flash 技术报告图 1、附录 A。
+// PowerPoint 中的头像、署名节选、评测图及框架贡献表可分别编辑。
+#nav.shell(image("佐证/书生S2.1-研发与端砚集成.pdf", width: 100%))
 
 #let reserve-summary(problem, method, finding) = {
   let tag(label) = brief.chip(label, accent: colors.navy, size: 9.5pt)
@@ -432,7 +419,7 @@
 ]
 
 // 科学领域应用。采用协作者修订页，保留原表格、实证截图及图注。
-#nav.shell(image("佐证/智能体仿真环境与科学应用-三页修订.pdf", page: 3, width: 100%))
+#collaborator-page(3)
 
 // 执行报告（第 4 版）“与小米合作、字节跳动开展合作”，报告图及课题一生产检测曲线。
 #brief.slide([企业落地与应用])[
