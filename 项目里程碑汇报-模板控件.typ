@@ -500,8 +500,8 @@
   #badge(207.6, [结论])
   #intro(84, 133, 1088, [数千个智能体并发执行时，等待模型回复会让算力闲置，沙箱仍持续占用内存。])
   #intro(84, 170.3, 1088, [按工具调用分配算力，调用结束即释放。等待模型回复时按需卸载内存页，收到回复后再恢复。])
-  #intro(84, 207.6, 511, [平均内存占用比 AgentENV 低 #result-number[43.9%]])
-  #intro(600, 207.6, 570, [同等内存下，理论并发密度为其 #result-number[1.78 倍]])
+  #intro(84, 207.6, 511, [相比 K8s，交互空泡率从 68% 降至 #result-number[31%]])
+  #intro(600, 207.6, 570, [平均内存占用比 AgentENV 低 #result-number[43.9%]])
   #v(41.72pt)
   #v(8pt)
   #set par(leading: 3pt, spacing: 4pt)
@@ -513,13 +513,13 @@
     row-gutter: 4pt,
 
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[仿真环境服务的细粒度资源调度]
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[集群调度｜仿真环境服务的细粒度资源调度]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
       调用工具时分配算力，动作结束后立即归还
     ],
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[内核级优化｜降低智能体执行的内存开销]
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[内核运行时｜降低智能体执行的内存开销]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
       等待模型回复时按需卸载内存页，回复到达后恢复
@@ -558,18 +558,18 @@
     evidence("pVisor微虚拟机架构.png", 110pt, "等待模型回复时按需卸载内存页，回复到达后恢复"),
 
     [
-      #set text(size: 7.4pt)
-      相比 K8s，交互空泡率从 68% 降至 #result-number[31%]，资源最多节省 #result-number[79%]。 \
-      ARL-Tangram 在 DeepSearch 上的单步训练速度最高为基线的 #result-number[1.5 倍]。
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[交互空泡率从 68% 降至 #result-number[31%]，资源最多节省 #result-number[79%]]
+      #v(3pt)
+      #text(size: 8.2pt)[相比 K8s，DeepSearch 单步训练速度最高为其 #result-number[1.5 倍]。]
     ],
     [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同等并发下，两套沙箱的平均内存占用]
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同等内存下，理论并发密度为原来的 #result-number[1.78 倍]]
       #v(3pt)
-      平均内存占用从 65.77 GiB 降至 #result-number[36.88 GiB]。
+      #text(size: 8.2pt)[对比 AgentENV v0.2.0（2026 年 9 月 3 日发布）。]
     ],
   )
   #v(3pt)
-  #text(size: 6.1pt, weight: "regular", fill: rgb("#465D73"))[OpenAI 用数千个智能体并行分析科研数据，Claude Science 组织智能体协作研读论文。对照采用 Kimi K3 使用的 AgentENV v0.2.0（2026 年 9 月 3 日发布）。]
+  #text(size: 6.1pt, weight: "regular", fill: rgb("#465D73"))[同等并发下，平均内存占用从 65.77 GiB 降至 36.88 GiB。理论并发密度按相同内存容量估算。]
 ]
 
 // 课题二第 16–17 页。左图为固定参数扫描，右图为注意力转换。训练和单卡推理分别测量。
