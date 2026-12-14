@@ -437,6 +437,7 @@
   #evidence(file, height, description)
 ]
 
+// 左侧集群调度的说明与结果按最新 PPT 第 21 页同步（ARL-Tangram / Paddle）。
 // 课题三动作级调度与课题五沙箱实验分别测量。内存受限时，理论密度比按 65.77 / 36.88 估算。
 #brief.slide([
   技术成果（二）：大规模智能体仿真环境服务系统 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[仿真任务并发执行]
@@ -458,10 +459,10 @@
     row-gutter: 4pt,
 
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[集群级调度｜按动作分配算力，减少空转]
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[仿真环境服务的细粒度资源调度]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
-      工具调用结束后，立即将算力分配给其他任务
+      调用工具时分配算力，动作结束后立即归还
     ],
     [
       #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[内核级优化｜降低智能体执行的内存开销]
@@ -470,35 +471,42 @@
       等待模型回复时按需卸载内存页，回复到达后恢复
     ],
 
-    // 图 1 为动作级调度原图。图 7 仅保留以 K8s 为基线的 AI Coding 组。
+    // 上排为 ARL-Tangram / Paddle 的调度与资源管理示意，下排为轨迹耗时和轨迹放置数据。
     grid(
-      columns: 1, rows: (73pt, 39pt), row-gutter: 4pt,
-      grid(
-        columns: (1fr, 68pt), column-gutter: 7pt, align: center + horizon,
-        evidence("动作级资源复用.png", 73pt, "按工具调用分配算力，调用结束后供其他任务使用"),
-        block(width: 44pt, height: 73pt, clip: true)[
-          #place(top + left, dx: -23.5pt, dy: -4.6pt, image("佐证/轨迹耗时分解.png",
-            width: 184pt, alt: "AI Coding 任务耗时分解。Base 为基于 K8s 的环境服务，ARLT 为本项目。"))
-        ],
-      ),
+      columns: (1fr, 1fr),
+      column-gutter: 7pt,
+      row-gutter: 3pt,
       [
-        #set text(size: 7.6pt)
-        #table(
-          columns: (0.92fr, 1fr, 1fr, 1fr, 1.2fr), align: center + horizon,
-          rows: 13pt, inset: 0pt, stroke: none,
-          fill: (_, y) => if y == 0 { rgb("#E3EBF3") } else if y == 2 { rgb("#F0F3F8") },
-          [*方案*], [*模型生成*], [*工具调用*], [*奖励计算*], [*交互空泡率*],
-          [K8s], [100 秒], [108 秒], [103 秒], [*68%*],
-          [本项目], [110 秒], [12 秒], [37 秒], [#result-number[31%]],
-        )
+        #set text(size: 7.2pt)
+        #text(size: 7.0pt)[ARL-Tangram · 动作级资源复用]
+        #v(1pt)
+        #evidence("动作级资源复用.png", 48pt, "ARL-Tangram 按动作分配算力的示意图")
+      ],
+      [
+        #set text(size: 7.2pt)
+        #text(size: 7.0pt)[Paddle · 轨迹级调度与资源管理]
+        #v(1pt)
+        #evidence("轨迹级资源管理.png", 48pt, "Paddle 的轨迹级调度与资源管理示意图")
+      ],
+      [
+        #set text(size: 7.2pt)
+        #text(size: 6.5pt)[ARL-Tangram · 轨迹耗时分解（归一化）]
+        #v(1pt)
+        #evidence("轨迹耗时分解.png", 43pt, "AI Coding 等四类任务的轨迹耗时分解")
+      ],
+      [
+        #set text(size: 7.2pt)
+        #text(size: 7.0pt)[Paddle · Qwen3-14B 轨迹放置]
+        #v(1pt)
+        #evidence("轨迹放置吞吐.png", 43pt, "Qwen3-14B 的轨迹放置吞吐")
       ],
     ),
     evidence("pVisor微虚拟机架构.png", 116pt, "等待模型回复时按需卸载内存页，回复到达后恢复"),
 
     [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[AI Coding｜与 Kubernetes 按轨迹调度相比]
-      #v(3pt)
-      交互空泡率从 68% 降至 #result-number[31%]，单步训练速度为其 #result-number[1.4 倍]。
+      #set text(size: 7.4pt)
+      与 K8s 环境服务相比，交互空泡率从 68% 降至 #result-number[31%]，资源最多节省 #result-number[79%]。 \
+      ARL-Tangram 的 DeepSearch 实验中，单步训练最高加速 #result-number[1.5 倍]。
     ],
     [
       #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同等并发下，两套沙箱的平均内存占用]
