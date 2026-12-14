@@ -292,7 +292,7 @@
       align: (x, y) => (if x == 3 {center} else {left}) + horizon,
       inset: (x, y) => (left: if x == 3 {0pt} else if x == 2 {3.5pt} else {9pt}, top: if y == 0 {2pt} else {0pt}, bottom: if y == 2 {3pt} else {0pt}),
       grid.vline(x: 1, stroke: divider), grid.vline(x: 3, stroke: divider),
-      heading[测试环境], heading[开源基线], heading[发布日期], heading[从基线发布到测试完成],
+      heading[测试环境], heading[开源基线], heading[发布日期], heading[对比测试距基线发布],
       [同一台双卡昇腾 910B2 服务器], [vLLM 0.30.0], link("https://github.com/vllm-project/vllm/releases/tag/v0.30.0")[2026 年 9 月 22 日],
       grid.cell(rowspan: 2, inset: (bottom: 4pt))[#text(weight: "bold", size: 13pt, fill: rgb("#BE2226"))[均不足 3 个月]],
       [BF16 精度，双卡张量并行], [vLLM-Ascend 0.30.0], link("https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0")[2026 年 10 月 29 日],
@@ -301,7 +301,7 @@
   #v(6pt)
   #grid(columns: (1.09fr, 1fr), column-gutter: 16pt,
     [
-      #text(size: 11pt, weight: "bold", fill: colors.navy)[科研问答｜38 道题，4 路并发]
+      #text(size: 10.45pt, weight: "bold", fill: colors.navy)[科研问答｜4 路并发吞吐提升 #result-number[24.92%–27.08%]]
       #v(6pt)
       #set par(leading: 3.8pt)
       #set text(size: 9.2pt)
@@ -316,10 +316,10 @@
         [16,384], [117.54], [146.84], [#result-number[+24.92%]],
       )
       #v(6pt)
-      #text(size: 8.6pt)[8,192 词元取两轮增幅的平均值，16,384 词元取首轮增幅。]
+      #text(size: 7.95pt)[共 38 道题。8,192 词元取两轮增幅的平均值，16,384 词元取首轮增幅。]
     ],
     [
-      #text(size: 11pt, weight: "bold", fill: colors.navy)[软件任务｜DeepSWE 多轮轨迹回放]
+      #text(size: 10.45pt, weight: "bold", fill: colors.navy)[DeepSWE 回放｜8 路并发吞吐提升 #result-number[100.3%]]
       #v(6pt)
       #evidence("DeepSWE-双引擎对照.png", 139pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
     ])
