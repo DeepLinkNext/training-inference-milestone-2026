@@ -197,9 +197,9 @@
 #nav.shell(image("佐证/强化学习后训练-指标验证.pdf", page: 1, width: 100%))
 #nav.shell(image("佐证/强化学习后训练-指标验证.pdf", page: 2, width: 100%))
 
-// 课题三的原始 PDF 带有固定页码。保留原稿，用当前页和总页数更新页脚。
-#let collaborator-page(index) = nav.shell({
-  nav.put(0, 0, image("佐证/智能体仿真环境与科学应用-三页修订.pdf", page: index, width: 960*nav.u))
+// 课题三、四的原始 PDF 带有固定页码。保留原稿，用当前页和总页数更新页脚。
+#let collaborator-page(index, file: "佐证/智能体仿真环境与科学应用-三页修订.pdf") = nav.shell({
+  nav.put(0, 0, image(file, page: index, width: 960*nav.u))
   nav.panel(868, 508, 55, 20, white)
   nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
 })
@@ -207,19 +207,8 @@
 // 项目进展｜智能体仿真环境。采用协作者修订页，保留原表格、实证截图及图注。
 #collaborator-page(1)
 
-// 依据：项目任务书正文第 10–17 页，课题四第 7–11、38 页。
-#brief.slide([项目进展｜国产硬件推理引擎])[
-  #text(size: 11.4pt, weight: "bold", fill: colors.navy)[采用主责单位建议的 Qwen3.5-35B-A3B，DLEngine 单卡效率下界为 96.47%，达到里程碑门槛。]
-  #v(3pt)
-  #text(size: 9.2pt)[同机对照：vLLM 0.18.0 → DLEngine（双卡昇腾 910B2）。4.3 为 DLEngine 不同输入长度的对照。]
-  #v(4pt)
-  #milestone-table(3.2pt, body-size: 9.2pt, widths: (0.82fr, 0.9fr, 1.65fr, 2.66fr),
-    outcome(4, inference), [4.1 有效算力], [#result-number[至少 1 类]国产芯片、#result-number[1 个]代表性 #result-number[7B–13B] 模型，单芯片有效算力达理论峰值的 #result-number[≥50%]。], [每卡有效算力下界：vLLM 0.18.0 为 #result-number[6.331]，DLEngine 为 #result-number[18.657] #box[TFLOP/s/卡]。DLEngine 同工况参考上界为 #result-number[19.340] #box[TFLOP/s/卡]，实测下界占该上界的 #result-number[96.47%]。],
-    [4.2 吞吐与时延], [在认可场景较基准引擎吞吐提升 #result-number[≥10%]，首词、逐词时延优化 #result-number[5%–8%]，形成可复现大纲及脚本。], [五项任务均达标。MMLU-Pro 输出吞吐由 538.82 增至 1,495.80 词元/秒（#result-number[+177.61%]）。平均首词时延 516.99 → 144.20 秒（−72.1%），逐词时延 40.23 → 21.22 毫秒（−47.3%）。],
-    [4.3 长上下文], [#result-number[16K] 稳定推理，吞吐与 #result-number[4K] 同量级，首词和逐词时延 #result-number[P95/P99] 无异常陡升。], [输入由 4K 增至 16K，吞吐由 263.566 降至 159.316 词元/秒，保持率 #result-number[60.45%]（门槛 50%）。首词、逐词 P99 时延分别为 4K 的 2.589、1.584 倍，均在 3 倍、2 倍上限内。],
-    [4.4 单位成本], [代表性场景单位词元成本降低 #result-number[≥10%]，高负载芯片利用率优于基线。], [MMLU-Pro 每百万输出词元成本由 2.685 降至 0.967 元（#result-number[−63.98%]）。双卡 AI Core 利用率由 35.71% 升至 77.98%（#result-number[+42.27 个百分点]）。],
-  )
-]
+// 项目进展｜国产硬件推理引擎。演示稿保留可编辑表格。
+#collaborator-page(1, file: "佐证/课题四-推理引擎里程碑指标.pdf")
 
 // 依据：项目任务书正文第 14–17 页，课题五第 5、18 页。
 #brief.slide([项目进展｜统一训推平台])[
