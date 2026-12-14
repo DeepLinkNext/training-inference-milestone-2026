@@ -438,16 +438,15 @@
 ]
 
 // 左侧集群调度的说明与结果按最新 PPT 第 21 页同步（ARL-Tangram / Paddle）。
-// 课题三动作级调度与课题五沙箱实验分别测量。内存受限时，理论密度比按 65.77 / 36.88 估算。
+// 右栏沿用现有实测内存与理论并发密度口径；AgentENV v0.2.0 发布日期为 2026-09-03。
 #brief.slide([
   技术成果（二）：大规模智能体仿真环境服务系统 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[仿真任务并发执行]
 ])[
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  OpenAI 用#result-number[数千个智能体]并行分析科研数据，Claude Science 让多个智能体协作研读数千篇论文。 \
-  项目研发了#result-number[大规模智能体执行系统]。Kimi K3 采用的 AgentENV v0.2.0（2026 年 9 月 3 日发布）。 \
-  项目的平均内存占用比 AgentENV #result-number[低 43.9%]，同等内存下的理论并发密度为其 #result-number[1.78 倍]。
+  大规模智能体执行与环境系统是支撑 OpenAI 与 Anthropic 推动科学发现的核心技术。 \
+  项目研发了#result-number[大规模智能体执行系统]，从集群调度与单机运行时两方面优化大规模智能体任务。
 
   #v(12pt)
   #set par(leading: 3pt, spacing: 4pt)
@@ -459,13 +458,13 @@
     row-gutter: 4pt,
 
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[仿真环境服务的细粒度资源调度]
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[集群调度｜仿真环境服务的细粒度资源调度]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
       调用工具时分配算力，动作结束后立即归还
     ],
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[内核级优化｜降低智能体执行的内存开销]
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[内核运行时｜降低智能体执行的内存开销]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
       等待模型回复时按需卸载内存页，回复到达后恢复
@@ -504,14 +503,14 @@
     evidence("pVisor微虚拟机架构.png", 116pt, "等待模型回复时按需卸载内存页，回复到达后恢复"),
 
     [
-      #set text(size: 7.4pt)
-      与 K8s 环境服务相比，交互空泡率从 68% 降至 #result-number[31%]，资源最多节省 #result-number[79%]。 \
-      ARL-Tangram 的 DeepSearch 实验中，单步训练最高加速 #result-number[1.5 倍]。
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[交互空泡率从 68% 降至 #result-number[31%]，资源最多节省 #result-number[79%]]
+      #v(3pt)
+      #text(size: 8.2pt)[对比 K8s；ARL-Tangram DeepSearch 单步训练最高加速 #result-number[1.5 倍]。]
     ],
     [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同等并发下，两套沙箱的平均内存占用]
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[内存降低 #result-number[43.9%]，理论并发密度提升 #result-number[1.78 倍]]
       #v(3pt)
-      平均内存占用从 65.77 GiB 降至 #result-number[36.88 GiB]。
+      #text(size: 8.2pt)[对比 AgentENV v0.2.0（2026 年 9 月 3 日发布）。]
     ],
   )
 ]
@@ -564,54 +563,6 @@
 ]
 
 
-
-// 原图取自课题组的生命科学计算页。红框对应 AMix-2 表 1 和 Trion-1 表 4 中的 ProDVa 行。
-#let protein-fig(name, width: 100%, height: auto) = image(
-  "佐证/蛋白质模型评测/" + name + ".png", width: width, height: height, fit: "contain", alt: name)
-#brief.slide([科学领域应用｜蛋白质生成模型与评测基准])[
-  #set par(leading: 4pt, spacing: 0pt)
-  #set block(spacing: 0pt)
-  #text(size: 10.3pt, weight: "bold", fill: rgb("#181F6D"))[浦江国家实验室的 #result-number[AMix-2] 和 #result-number[Trion-1] 均以 ProDVa 为对照模型，并采用 PDFBench 的评测方法。]
-  #v(9pt, weak: false)
-  #set text(size: 9.3pt, fill: rgb("#29374A"))
-  #let caption(t) = align(center, text(size: 8.6pt, weight: "bold", fill: rgb("#181F6D"), t))
-  #let paper(name, data, offset, mark-height) = grid(
-    rows: (auto, auto, auto), row-gutter: 1pt,
-    protein-fig(name + "论文"),
-    protein-fig(data + "表头"),
-    block(width: 100%, height: if name == "AMix-2" { 40.4pt } else { 41.9pt })[
-      #protein-fig(data + "数据")
-      #place(top + center, dy: offset, rect(width: 99%, height: mark-height, stroke: 0.8pt + rgb("#E1181E")))
-    ],
-  )
-  #grid(
-    columns: (181pt, 1fr, 1fr), column-gutter: 12pt, align: horizon,
-    grid(columns: (1fr,), row-gutter: 8pt,
-      [#text(size: 10pt, weight: "bold", fill: rgb("#174995"))[#result-number[PDFBench]　评测基准（ICML 2026）]],
-      [ProteinBench 覆盖多类任务，PDFBench 聚焦功能引导的蛋白质设计。],
-      [团队用 16 项指标评测 8 个模型。AMix-2 借鉴其任务和指标，Trion-1 用其代码评估序列可折叠性。],
-    ),
-    [#protein-fig("关键词引导", height: 88pt)
-     #v(3pt, weak: false)
-     #caption[关键词引导]],
-    [#protein-fig("功能描述引导", height: 88pt)
-     #v(3pt, weak: false)
-     #caption[功能描述引导]],
-  )
-  #v(6pt, weak: false)
-  #line(length: 100%, stroke: 0.55pt + rgb("#B8C8DC"))
-  #v(6pt, weak: false)
-  #grid(
-    columns: (181pt, 1fr, 1fr), column-gutter: 12pt, align: horizon,
-    grid(columns: (1fr,), row-gutter: 8pt,
-      [#text(size: 10pt, weight: "bold", fill: rgb("#174995"))[#result-number[ProDVa]　生成模型（NeurIPS 2025）]],
-      [项目团队提出动态蛋白质词表，让模型根据功能描述生成候选蛋白质序列。],
-      [同类模型包括 ProteinDT 和 Pinal。右图红框标出两项研究中 ProDVa 的序列重复率。],
-    ),
-    paper("AMix-2", "AMix-2表1", 18.4pt, 8.9pt),
-    paper("Trion-1", "Trion-1表4", 26.6pt, 6.4pt),
-  )
-]
 
 // 1CRN 和 1UBQ 为公开参考结构。材料实验保留协作者提供的界面和指标。
 #brief.slide([科学领域应用｜生命科学与材料科学])[
