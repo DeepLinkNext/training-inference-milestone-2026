@@ -384,14 +384,14 @@
   )
 ]
 
-// 左栏为 OSDI 2026 的校验开销对比；右栏为实验室内部关键任务的生产调查（LOOP §6.2）。
+// 左栏为 OSDI 2026 的校验开销对比；右栏为实验室内部国产万卡任务的真实降速定位（LOOP §6.2）。
 #brief.slide([
   技术成果（一）：国产万卡工程实践 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[训练可靠性保障]
 ])[
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  项目已形成低开销#result-number[静默数据损坏检测]与#result-number[慢节点精准诊断]能力，支撑国产万卡级训练；#linebreak()在实验室内部关键科研任务（4,096卡）中完成生产验证。
+  国产万卡训练面临#result-number[静默数据损坏]（模型跑飞）、#result-number[慢节点]（训练降速）两大可靠性挑战，项目研发了低开销静默错误检测和慢节点精准诊断技术。
 
   #v(15pt)
   #set par(leading: 3pt, spacing: 4pt)
@@ -416,8 +416,8 @@
       #evidence("LOOP在线分布式诊断架构.png", 140pt, "比对各进程的运行记录，定位最先变慢的进程")
     ],
 
-    [#text(size: 7.4pt)[本项目平均校验开销约 #result-number[2%]（OSDI 2026）；#linebreak()同类 #box[ATTNChecker（PPoPP 2025）[1] 7%（不同实验）]。]],
-    [#text(size: 7.4pt)[实验室内部关键任务（4,096卡）：定位间歇降速至 host CPU/运行时交互，调整后训练影响可忽略；常驻开销 #result-number[1.28%–1.46%]。]],
+    [#text(size: 7.4pt)[本项目平均校验开销约 #result-number[2%]（OSDI 2026）；#linebreak()同类 #box[ATTNChecker（PPoPP 2025）[1] 7%]。]],
+    [#text(size: 7.4pt)[实验室内部国产万卡任务交付：定位间歇降速至 host CPU/运行时交互，常驻开销 #result-number[1.28%–1.46%]。]],
   )
   #v(4pt)
   #set text(size: 6.2pt, fill: rgb("#465D73"))
