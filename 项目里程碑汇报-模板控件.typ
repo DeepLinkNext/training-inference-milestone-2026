@@ -191,10 +191,17 @@
     evidence("测试记录-检查点写入.png", 49pt, "检查点平均写入耗时由 32.434 秒降至 22.416 秒"))
 ]
 
+// 嵌入式报告使用本稿的页码与总页数。
+#let report-sheet(file, index: 1, footer-x: 895, blank-footer: false) = nav.shell({
+  nav.put(0, 0, image(file, page: index, width: 960*nav.u))
+  if not blank-footer { nav.panel(footer-x - 4, 509, 63, 18, white) }
+  nav.label(footer-x, 509, 46, 18, 10.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
+})
+
 // 指标 2.1–2.4 采用课题三的版式。表格和文字在 PowerPoint 第 10、11 页可编辑。
 // 佐证取自 STS426342 课题二 12 月 14 日截图补充稿，成本与 MFU 按三次运行统计。
-#nav.shell(image("佐证/强化学习后训练-指标验证.pdf", page: 1, width: 100%))
-#nav.shell(image("佐证/强化学习后训练-指标验证.pdf", page: 2, width: 100%))
+#report-sheet("佐证/强化学习后训练-指标验证.pdf", index: 1, footer-x: 867)
+#report-sheet("佐证/强化学习后训练-指标验证.pdf", index: 2, footer-x: 867)
 
 // 课题三、四的原始 PDF 带有固定页码。保留原稿，用当前页和总页数更新页脚。
 #let collaborator-page(index, file: "佐证/智能体仿真环境与科学应用-三页修订.pdf") = nav.shell({
@@ -327,7 +334,7 @@
 
 // 课题二汇报第 22、25、26 页及 Sage S2.1 Flash 技术报告图 1、附录 A。
 // PowerPoint 中的头像、署名节选、评测图及框架贡献表可分别编辑。
-#nav.shell(image("佐证/书生S2.1-研发与端砚集成.pdf", width: 100%))
+#report-sheet("佐证/书生S2.1-研发与端砚集成.pdf", footer-x: 895)
 
 #let reserve-summary(problem, method, finding) = {
   let tag(label) = brief.chip(label, accent: colors.navy, size: 9.5pt)
@@ -393,7 +400,7 @@
 ), split: 126)
 
 // 课题二汇报第 18、19 页及 MLAfication 表 10、11。
-#nav.shell(image("佐证/Rollout加速与训练优化.pdf", width: 100%))
+#report-sheet("佐证/Rollout加速与训练优化.pdf", footer-x: 884)
 
 // 沿用协作者修订稿第 2 页的六张原图及各组实验口径。
 #technical-result("技术成果（四）：大规模智能体仿真环境服务系统", (
@@ -461,7 +468,10 @@
 
 
 // scientist-lightweight-vllm ab105ee：ESMFold 接入验收和 1CRN / 1UBQ 公开参考坐标。三款表征模型的同机对照由课题四里程碑汇报第 22 页核对。
-#nav.shell(image("佐证/生命科学与人才培养.pdf", page: 1, width: 100%))
+#report-sheet("佐证/生命科学与人才培养.pdf", index: 1, blank-footer: true)
+
+// ProDVa 对照结果与 PDFBench 评测基准。
+#report-sheet("佐证/生命科学与人才培养.pdf", index: 2, blank-footer: true)
 
 // 科学领域应用。采用协作者修订页，保留原表格、实证截图及图注。
 #collaborator-page(3)
@@ -478,7 +488,7 @@
 ]
 
 // 执行报告（第 4 版）“人才培养”，复旦超算队材料与课题一第 22 页。
-#nav.shell(image("佐证/生命科学与人才培养.pdf", page: 2, width: 100%))
+#report-sheet("佐证/生命科学与人才培养.pdf", index: 3, blank-footer: true)
 
 #nav.chapter(4)
 
