@@ -26,15 +26,16 @@
     label(x,136,w,12,detail,size:8.3,color:slate)
   }
   block(width:area.width,height:196*u,[
-    // 上层的应用是实施方案中的规划方向。
+    // 上层的应用是实施方案中的规划方向。标签之外等分整行，两项各占一格、文字居中。
     #box-at(0,0,500,22,rgb("#EEF5F5"))
-    #label(6,0,72,22,[示范应用方向],size:9.4,weight:"bold",color:teal,a:left)
-    #for (i,name) in ([在线教育],[绿色能源],[智能工厂],[智慧医疗],[公共安全],[科学计算]).enumerate() {
-      let x=76+i*70
-      if i > 0 { xput(x,6,line(end:(0pt,10*u),stroke:0.55*u+rgb("#B9D1D1"))) }
-      label(x,0,70,22,name,size:9.2,color:ink)
+    #label(8,0,80,22,[示范应用方向],size:9.4,weight:"bold",color:teal,a:left)
+    #let app-cell = (500 - 88) / 2
+    #for (i,name) in ([科学基座大模型],[科学高峰突破]).enumerate() {
+      let x = 88 + i*app-cell
+      xput(x,6,line(end:(0pt,10*u),stroke:0.55*u+rgb("#B9D1D1")))
+      label(x,0,app-cell,22,name,size:9.4,color:ink)
     }
-    #arrow-up(250,34,23)
+    #arrow-up(294,34,23)
     #box-at(0,34,500,35,navy)
     #label(9,35,47,32,[课题五],size:11.5,weight:"bold",color:white)
     #xput(59,41,line(end:(0pt,20*u),stroke:0.7*u+rgb("#6F8CAF")))
@@ -54,20 +55,14 @@
       label(x+2,138,118,12,entry.at(2),size:8,color:teal)
     }
     #for x in (64,250,436) { arrow-up(x,167,154) }
+    // 只列参与单位名称，不再标注各厂商对应的课题。
     #box-at(0,167,500,29,rgb("#E9EEF5"))
-    #label(8,167,61,29,[国产算力],size:10,weight:"bold",color:navy,a:left)
-    // 参与关系据项目里程碑执行报告（整合版 4）的分课题预算说明。
-    #for (i,entry) in (
-      ([华为昇腾], [参与课题一]),
-      ([沐曦 曦云], [参与课题二、三]),
-      ([百度昆仑芯], [参与课题五]),
-      ([海光 DCU], [参与课题一、三]),
-      ([派欧云], [参与课题四]),
-    ).enumerate() {
-      let x=71+i*85
-      xput(x,172,line(end:(0pt,19*u),stroke:0.65*u+rgb("#B8C5D5")))
-      label(x,168,85,15,entry.at(0),size:10,color:ink,weight:"semibold")
-      label(x,183,85,11,entry.at(1),size:7.8,color:slate)
+    #label(8,167,80,29,[国产算力],size:10,weight:"bold",color:navy,a:left)
+    #let vendor-cell = (500 - 88) / 5
+    #for (i,name) in ([华为 昇腾],[沐曦 曦云],[百度],[海光 DCU],[派欧云]).enumerate() {
+      let x = 88 + i*vendor-cell
+      xput(x,174,line(end:(0pt,14*u),stroke:0.65*u+rgb("#B8C5D5")))
+      label(x,172,vendor-cell,19,name,size:10,color:ink,weight:"semibold")
     }
   ])
 })
