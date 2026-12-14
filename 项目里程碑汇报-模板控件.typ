@@ -70,10 +70,14 @@
     fig("OpenAI-Navier-Stokes原图.png", "OpenAI 原图：涡旋向内盘旋并沿轴向拉伸。"),
     fig("OpenAI-标准模型格点原图.png", "OpenAI 原图：三种格距下的费米子相位变化及其修正。"),
     fig("书生S2-Ghys猜想人机协同推演原图.png", "上海人工智能实验室原图，展示多轮人机交互及各轮递归求解结构。"),
-    caption([涡旋向内盘旋并沿轴向拉伸]), caption([三种格距下的费米子相位修正]), caption([#result-number[书生 S2] 的多轮推演与问题分解]),
+    caption([涡旋向内盘旋并沿轴向拉伸]), caption([三种格距下的费米子相位修正]), caption([#result-number[书生 S2] 的多轮推演与问题分解]))
+  #v(3pt)
+  #grid(columns: (1fr, 1fr, 1fr), column-gutter: 12pt, row-gutter: 5pt,
     [OpenAI 内部模型证明，在特定光滑外力作用下，三维不可压缩流体可从静止演化到局部速度无界。],
     [物理学家 Nathaniel Craig 与 GPT-6 Astra 合作，为有限格距上的手征费米子构造了规范不变的测度。连续时空极限仍待研究。],
-    [上海 AI 实验室的#result-number[书生 Intern-S2] 分解命题，大湾区大学许地生教授与张洁松筛选思路并反馈，解决了悬而未决 #result-number[30 余年] 的数学难题。],
+    [上海 AI 实验室的#result-number[书生 Intern-S2] 分解命题，大湾区大学许地生教授与张洁松筛选思路并反馈，解决了悬而未决 #result-number[30 余年] 的数学难题。])
+  #v(1pt)
+  #grid(columns: (1fr, 1fr, 1fr), column-gutter: 12pt, row-gutter: 5pt,
     date([26年 9 月公开 Lean 证明]), date([26年 11 月公开人机协作的推导过程。]), date([2026 年 10 月公布，已形式化验证。]))
 ]
 
@@ -388,43 +392,33 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  国产万卡训练面临两类可靠性挑战：#result-number[静默数据损坏]（错误不触发告警）、#result-number[慢节点]（拖慢整组），#linebreak()直接影响训练稳定性与效率。
+  #text(size: 9.4pt)[国产万卡训练主要困难：#result-number[静默数据损坏]（模型跑飞）、#result-number[慢节点]（训练降速）。]
 
-  #v(8pt)
+  #v(15pt)
   #set par(leading: 3pt, spacing: 4pt)
   #set block(spacing: 4pt)
-  #set text(size: 9pt, fill: rgb("#18263A"))
+  #set text(size: 7.4pt, fill: rgb("#18263A"))
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 12.5pt,
-    row-gutter: 4pt,
+    row-gutter: 6pt,
+
+    [#text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[静默数据损坏检测]],
+    [#text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[慢节点诊断]],
 
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[静默数据损坏检测｜复用训练中已有校验点]
-      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
-      #v(4pt)
-      逐位比对前向与重计算的校验值
+      #text(size: 7.4pt)[复用训练中已有校验点，逐位比对前向与重计算的校验值]
+      #v(2pt)
+      #evidence("静默错误双路径校验.png", 140pt, "逐位比对前向与重计算的校验值")
     ],
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[慢节点诊断｜区分慢进程与等待进程]
-      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
-      #v(4pt)
-      比对各进程的运行记录，定位最先变慢的进程
+      #text(size: 7.4pt)[比对各进程的运行记录，定位最先变慢的进程]
+      #v(2pt)
+      #evidence("LOOP在线分布式诊断架构.png", 140pt, "比对各进程的运行记录，定位最先变慢的进程")
     ],
 
-    evidence("静默错误双路径校验.png", 105pt, "逐位比对前向与重计算的校验值"),
-    evidence("LOOP在线分布式诊断架构.png", 105pt, "比对各进程的运行记录，定位最先变慢的进程"),
-
-    [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[平均校验开销约 2%（OSDI 2026）]
-      #v(3pt)
-      字节跳动生产集群：动态采样 0.86%；#linebreak()3,500 万 GPU 小时检出 #result-number[18 起]静默错误。
-    ],
-    [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同组 14 例减速案例定位 #result-number[12 例]]
-      #v(3pt)
-      本项目 #result-number[85.7%]，Meta Dynolog 35.7%。
-    ],
+    [#text(size: 7.4pt)[平均校验开销约 #result-number[2%]（OSDI 2026）；字节跳动生产集群动态采样 0.86%，3,500 万 GPU 小时检出 #result-number[18 起]静默错误。]],
+    [#text(size: 7.4pt)[同组 14 例减速案例定位 #result-number[12 例]；本项目 #result-number[85.7%]，Meta Dynolog 35.7%。]],
   )
   #v(4pt)
   #set text(size: 6.2pt, fill: rgb("#465D73"))
