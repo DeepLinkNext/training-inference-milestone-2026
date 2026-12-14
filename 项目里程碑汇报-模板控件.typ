@@ -388,7 +388,7 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  国产卡的两类难关：#result-number[静默数据损坏]（算错不报错）、#result-number[慢节点]（拖慢全局），直接影响万卡训练稳定性。
+  国产万卡训练面临两类可靠性挑战：#result-number[静默数据损坏]（错误不触发告警）、#result-number[慢节点]（拖慢整组），#linebreak()直接影响训练稳定性与效率。
 
   #v(8pt)
   #set par(leading: 3pt, spacing: 4pt)
@@ -400,7 +400,7 @@
     row-gutter: 4pt,
 
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[静默数据损坏检测｜复用训练自带校验点]
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[静默数据损坏检测｜复用训练中已有校验点]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
       逐位比对前向与重计算的校验值
@@ -409,11 +409,11 @@
       #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[慢节点诊断｜区分慢进程与等待进程]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
-      比对各进程的运行记录，找出最先变慢的进程
+      比对各进程的运行记录，定位最先变慢的进程
     ],
 
     evidence("静默错误双路径校验.png", 105pt, "逐位比对前向与重计算的校验值"),
-    evidence("LOOP在线分布式诊断架构.png", 105pt, "比对各进程的运行记录，找出最先变慢的进程"),
+    evidence("LOOP在线分布式诊断架构.png", 105pt, "比对各进程的运行记录，定位最先变慢的进程"),
 
     [
       #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[平均校验开销约 2%（OSDI 2026）]
