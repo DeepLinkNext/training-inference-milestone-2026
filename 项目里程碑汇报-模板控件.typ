@@ -366,7 +366,7 @@
       #v(2pt)
       #evidence("曙光8000集群.jpg", 140pt, "曙光 8000 集群")
     ],
-    [#text(size: 7.05pt)[平均训练吞吐量比 Megatron-Kuai #result-number[高 14%]，比 AdaPipe #result-number[高 13%]。]],
+    [#text(size: 7.05pt)[平均训练吞吐量比 Megatron-Kuai（ATC'24）#result-number[高 14%]，#linebreak()比 AdaPipe（ASPLOS'24）#result-number[高 13%]。]],
     [#text(size: 7.4pt)[项目完成#result-number[三次独立万卡实验]，最大训练规模达#result-number[八万卡]。]],
   )
 ]
