@@ -282,34 +282,36 @@
   #set par(spacing: 4pt)
   #text(size: 12pt, weight: "bold", fill: colors.navy)[书生 A1.5 能将科研问题拆成子任务，调度多个智能体并行调研，再核验结果。]
   #v(3pt)
-  #text(size: 10.8pt)[面向文献调研、科学问答等多步任务，本次用长回答和软件任务轨迹回放测试推理性能。]
+  #text(size: 10.8pt)[针对文献调研、科学问答等应用，测试长回答生成和多轮交互时的输出吞吐。]
   #v(6pt)
-  #text(size: 10pt, fill: colors.navy)[同机对照：vLLM 0.30.0 与 DLEngine，双卡昇腾 910B2，BF16，双卡张量并行。]
-  #v(8pt)
-  #grid(columns: (1fr, 1fr), column-gutter: 13pt,
+  #text(size: 10pt, fill: colors.navy)[两套引擎在同一台双卡昇腾 910B2 服务器上运行，均采用 BF16 精度和双卡张量并行。]
+  #v(14pt)
+  #grid(columns: (1.09fr, 1fr), column-gutter: 16pt,
     [
-      #text(size: 11pt, weight: "bold", fill: colors.navy)[科研问答｜38 道题，并发 4]
-      #v(5pt)
-      #text(size: 9.5pt)[不同回答长度下的输出吞吐（词元/秒）]
-      #v(4pt)
-      #tbl((1.04fr, 1.12fr, 1.04fr), size: 10pt, row-height: (25pt, 25pt, 25pt),
-        ([输出词元], [vLLM 0.30.0], [DLEngine]),
-        ([8,192], [124.58], [#result-number[158.28]]),
-        ([16,384], [117.54], [#result-number[146.84]]))
-      #v(4pt)
-      #text(size: 9pt)[8K 两次对照平均提高 27.08%，16K 首次对照提高 24.92%。]
+      #text(size: 11pt, weight: "bold", fill: colors.navy)[科研问答｜38 道题，4 路并发]
+      #v(6pt)
+      #text(size: 9.45pt)[以业界主流开源推理引擎 #text(weight: "bold",fill: colors.navy)[vLLM 0.30.0] 为基线。]
+      #v(9pt)
+      #set par(leading: 3.8pt)
+      #set text(size: 9.2pt)
+      #table(
+        columns: (0.91fr, 1.15fr, 1fr, 1fr),
+        rows: (34pt, 31pt, 31pt),
+        align: center + horizon, inset: 0.5pt,
+        fill: (x,y) => if y == 0 { colors.navy } else if x == 3 { rgb("#EFF4F9") } else { white },
+        stroke: (x,y) => 0.5pt + rgb("#CAD7E5"),
+        ..([输出长度\ （词元）], [vLLM 0.30.0\ （词元/秒）], [DLEngine\ （词元/秒）], [吞吐提升\ （相对 vLLM）]).map(h => text(size:8.6pt,weight:"bold",fill:white,h)),
+        [8,192], [124.58], [158.28], [#result-number[+27.08%]],
+        [16,384], [117.54], [146.84], [#result-number[+24.92%]],
+      )
+      #v(6pt)
+      #text(size: 8.6pt)[8,192 词元取两轮增幅的平均值，16,384 词元取首轮增幅。]
     ],
     [
       #text(size: 11pt, weight: "bold", fill: colors.navy)[软件任务｜DeepSWE 多轮轨迹回放]
-      #v(4pt)
-      #evidence("DeepSWE-双引擎对照.png", 125pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
+      #v(6pt)
+      #evidence("DeepSWE-双引擎对照.png", 149pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
     ])
-  #v(5pt)
-  #block(width: 100%, height: 33pt, fill: rgb("#EEF4F7"), inset: (x: 9pt, y: 5pt),
-    grid(columns: (1fr, 1.22fr, 1.45fr), column-gutter: 7pt,
-      [#text(size: 8.8pt, fill: colors.navy)[DeepSWE 回放规模] \ #text(size: 10.5pt, weight: "bold")[113 条轨迹 · 并发 8]],
-      [#text(size: 8.8pt, fill: colors.navy)[全部轨迹回放用时（分钟）] \ #text(size: 13pt, weight: "bold")[9.60 → #result-number[4.78]]],
-      [#text(size: 8.8pt, fill: colors.navy)[后续轮次首词时延中位数（毫秒）] \ #text(size: 13pt, weight: "bold")[1,381 → #result-number[475]]]))
 ]
 
 // 课题二汇报第 22、25、26 页及 Sage S2.1 Flash 技术报告图 1、附录 A。
