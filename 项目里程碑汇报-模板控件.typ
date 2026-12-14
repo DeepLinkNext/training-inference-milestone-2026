@@ -505,7 +505,7 @@
     [
       #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[交互空泡率从 68% 降至 #result-number[31%]，资源最多节省 #result-number[79%]]
       #v(3pt)
-      #text(size: 8.2pt)[对比 K8s；ARL-Tangram DeepSearch 单步训练最高加速 #result-number[1.5 倍]。]
+      #text(size: 8.2pt)[对比 K8s 环境服务。]
     ],
     [
       #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[内存降低 #result-number[43.9%]，理论并发密度提升 #result-number[1.78 倍]]
