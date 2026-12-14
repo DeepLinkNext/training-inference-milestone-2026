@@ -417,8 +417,8 @@
       #evidence("LOOP在线分布式诊断架构.png", 140pt, "比对各进程的运行记录，定位最先变慢的进程")
     ],
 
-    [#text(size: 7.4pt)[平均校验开销约 #result-number[2%]（OSDI 2026）；#box[ATTNChecker（PPoPP 2025）[1] 7%（不同实验）]；#box[字节跳动生产集群]动态采样 0.86%，3,500 万 GPU 小时检出 #result-number[18 起]静默错误。]],
-    [#text(size: 7.4pt)[同组 14 例减速案例定位 #result-number[12 例]（#result-number[85.7%]）；#linebreak()业界工具：#box[#link("https://github.com/facebookincubator/dynolog")[Meta Dynolog]（开源）5 例]，#box[Greyhound（ATC 2025）[2] 1 例]，#box[XPUTimer（arXiv 2025）[3] 0 例]。]],
+    [#text(size: 7.4pt)[本项目平均校验开销约 #result-number[2%]（OSDI 2026）；#linebreak()同类 #box[ATTNChecker（PPoPP 2025）[1] 7%（不同实验）]。]],
+    [#text(size: 7.4pt)[同组 14 例减速案例：Greyhound（ATC 2025）[2] 定位 1 例（7.1%），#linebreak()本项目定位 #result-number[12 例]（#result-number[85.7%]），新增 #result-number[11 例]。]],
   )
   #v(4pt)
   #set text(size: 6.2pt, fill: rgb("#465D73"))
@@ -428,8 +428,7 @@
   #v(2pt)
   #set text(size: 6.2pt, fill: rgb("#465D73"))
   #link("https://ppopp25.sigplan.org/details/PPoPP-2025-Main-Conference-1/21/ATTNChecker-Highly-Optimized-Fault-Tolerant-Attention-for-Large-Language-Model-Train")[[1] Yuhang Liang, et al. ATTNChecker: Highly-Optimized Fault Tolerant Attention for Large Language Model Training. PPoPP 2025.] \
-  #link("https://www.usenix.org/conference/atc25/presentation/wu-tianyuan")[[2] Tianyuan Wu, et al. GREYHOUND: Hunting Fail-Slows in Hybrid-Parallel Training at Scale. USENIX ATC 2025.] \
-  #link("https://arxiv.org/abs/2502.05413")[[3] Weihao Cui, et al. XPUTimer: Anomaly Diagnostics for Divergent LLM Training in GPU Clusters of Thousand-Plus Scale. arXiv:2502.05413, 2025.]
+  #link("https://www.usenix.org/conference/atc25/presentation/wu-tianyuan")[[2] Tianyuan Wu, et al. GREYHOUND: Hunting Fail-Slows in Hybrid-Parallel Training at Scale. USENIX ATC 2025.]
 ]
 
 #let reserve-figure(title, file, height, description) = [
