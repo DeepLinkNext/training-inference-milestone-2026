@@ -282,34 +282,36 @@
   #set par(spacing: 4pt)
   #text(size: 12pt, weight: "bold", fill: colors.navy)[书生 A1.5 能将科研问题拆成子任务，调度多个智能体并行调研，再核验结果。]
   #v(3pt)
-  #text(size: 10.8pt)[面向文献调研、科学问答等多步任务，本次用长回答和软件任务轨迹回放测试推理性能。]
+  #text(size: 10.8pt)[针对文献调研、科学问答等应用，测试长回答生成和多轮交互时的输出吞吐。]
   #v(6pt)
-  #text(size: 10pt, fill: colors.navy)[同机对照：vLLM 0.30.0 与 DLEngine，双卡昇腾 910B2，BF16，双卡张量并行。]
-  #v(8pt)
-  #grid(columns: (1fr, 1fr), column-gutter: 13pt,
+  #text(size: 10pt, fill: colors.navy)[两套引擎在同一台双卡昇腾 910B2 服务器上运行，均采用 BF16 精度和双卡张量并行。]
+  #v(14pt)
+  #grid(columns: (1.09fr, 1fr), column-gutter: 16pt,
     [
-      #text(size: 11pt, weight: "bold", fill: colors.navy)[科研问答｜38 道题，并发 4]
-      #v(5pt)
-      #text(size: 9.5pt)[不同回答长度下的输出吞吐（词元/秒）]
-      #v(4pt)
-      #tbl((1.04fr, 1.12fr, 1.04fr), size: 10pt, row-height: (25pt, 25pt, 25pt),
-        ([输出词元], [vLLM 0.30.0], [DLEngine]),
-        ([8,192], [124.58], [#result-number[158.28]]),
-        ([16,384], [117.54], [#result-number[146.84]]))
-      #v(4pt)
-      #text(size: 9pt)[8K 两次对照平均提高 27.08%，16K 首次对照提高 24.92%。]
+      #text(size: 11pt, weight: "bold", fill: colors.navy)[科研问答｜38 道题，4 路并发]
+      #v(6pt)
+      #text(size: 9.45pt)[以业界主流开源推理引擎 #text(weight: "bold",fill: colors.navy)[vLLM 0.30.0] 为基线。]
+      #v(9pt)
+      #set par(leading: 3.8pt)
+      #set text(size: 9.2pt)
+      #table(
+        columns: (0.91fr, 1.15fr, 1fr, 1fr),
+        rows: (34pt, 31pt, 31pt),
+        align: center + horizon, inset: 0.5pt,
+        fill: (x,y) => if y == 0 { colors.navy } else if x == 3 { rgb("#EFF4F9") } else { white },
+        stroke: (x,y) => 0.5pt + rgb("#CAD7E5"),
+        ..([输出长度\ （词元）], [vLLM 0.30.0\ （词元/秒）], [DLEngine\ （词元/秒）], [吞吐提升\ （相对 vLLM）]).map(h => text(size:8.6pt,weight:"bold",fill:white,h)),
+        [8,192], [124.58], [158.28], [#result-number[+27.08%]],
+        [16,384], [117.54], [146.84], [#result-number[+24.92%]],
+      )
+      #v(6pt)
+      #text(size: 8.6pt)[8,192 词元取两轮增幅的平均值，16,384 词元取首轮增幅。]
     ],
     [
       #text(size: 11pt, weight: "bold", fill: colors.navy)[软件任务｜DeepSWE 多轮轨迹回放]
-      #v(4pt)
-      #evidence("DeepSWE-双引擎对照.png", 125pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
+      #v(6pt)
+      #evidence("DeepSWE-双引擎对照.png", 149pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
     ])
-  #v(5pt)
-  #block(width: 100%, height: 33pt, fill: rgb("#EEF4F7"), inset: (x: 9pt, y: 5pt),
-    grid(columns: (1fr, 1.22fr, 1.45fr), column-gutter: 7pt,
-      [#text(size: 8.8pt, fill: colors.navy)[DeepSWE 回放规模] \ #text(size: 10.5pt, weight: "bold")[113 条轨迹 · 并发 8]],
-      [#text(size: 8.8pt, fill: colors.navy)[全部轨迹回放用时（分钟）] \ #text(size: 13pt, weight: "bold")[9.60 → #result-number[4.78]]],
-      [#text(size: 8.8pt, fill: colors.navy)[后续轮次首词时延中位数（毫秒）] \ #text(size: 13pt, weight: "bold")[1,381 → #result-number[475]]]))
 ]
 
 // 课题二汇报第 22、25、26 页及 Sage S2.1 Flash 技术报告图 1、附录 A。
@@ -424,18 +426,14 @@
       (names: ("关闭调度","主动调度"), values: (54.51,47.01), unit: " 分钟"))),
 ), split: 190)
 
-// 机制图参考 BidKV 原稿图 2 及 DiffSpec SC26 作者报告第 6–8 页。两图下方使用课题四国产算力实测数据。
-// 课题四第 17–18 页。两项实验使用不同硬件配置、负载及基线。
-#brief.slide([技术成果（六）：面向国产硬件的极致推理性能优化])[
-  #reserve-summary(
-    [KV 缓存不足时，恢复请求需要重算。长上下文逐词解码需要反复运行目标模型。],
-    [BidKV 按释放空间和中断代价选择请求。DiffSpec 筛选相关 KV，在易拒绝处增加分支。],
-    [BidKV 四卡输出吞吐比原生抢占提高 #result-number[13.83%]。DiffSpec 单卡解码吞吐达到直接解码的 #result-number[4.26 倍]。])
-  #v(4pt)
-  #grid(columns: (1fr, 1fr), column-gutter: 12pt,
-    image("插图/BidKV-四卡输出吞吐.svg", width: 100%, alt: "BidKV 按可释放缓存与中断代价排序，经引擎抢占选中请求并重新入队。BidKV 两轮四卡输出吞吐分别由 35.37 提至 41.42、由 35.97 提至 39.80 词元/秒。"),
-    image("插图/DiffSpec-单卡解码吞吐.svg", width: 100%, alt: "相关 KV 块参与构造草稿，验证器反馈的拒绝深度决定分支位置。DiffSpec 在单张昇腾 910B2 上的解码吞吐为 52.08 词元/秒，直接解码为 12.22 词元/秒。"))
-]
+// 技术成果（六）｜课题四 BidKV。PPTX 保留可编辑的机制图、测试表格和论文链接。
+// 双卡数据见《中兴通讯技术》2026 年第 4 期表 3，四卡数据来自课题四独立测试。
+// https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210
+// https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html
+#nav.shell({
+  nav.put(0, 0, image("佐证/BidKV-缓存回收与国产硬件验证.pdf", width: 960*nav.u))
+  nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
+})
 
 #nav.chapter(3)
 
