@@ -470,9 +470,6 @@
 // scientist-lightweight-vllm ab105ee：ESMFold 接入验收和 1CRN / 1UBQ 公开参考坐标。三款表征模型的同机对照由课题四里程碑汇报第 22 页核对。
 #report-sheet("佐证/生命科学与人才培养.pdf", index: 1, blank-footer: true)
 
-// ProDVa 对照结果与 PDFBench 评测基准。
-#report-sheet("佐证/生命科学与人才培养.pdf", index: 2, blank-footer: true)
-
 // 科学领域应用。采用协作者修订页，保留原表格、实证截图及图注。
 #collaborator-page(3)
 
@@ -488,7 +485,7 @@
 ]
 
 // 执行报告（第 4 版）“人才培养”，复旦超算队材料与课题一第 22 页。
-#report-sheet("佐证/生命科学与人才培养.pdf", index: 3, blank-footer: true)
+#report-sheet("佐证/生命科学与人才培养.pdf", index: 2, blank-footer: true)
 
 #nav.chapter(4)
 
