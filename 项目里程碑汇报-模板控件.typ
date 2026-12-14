@@ -384,15 +384,14 @@
   )
 ]
 
-// ATTNChecker 的开销来自该论文的四模型实验，未与本项目做同条件对测。
-// 左图取自课题一，右图取自课题五第 9 页。两项工具验证与万卡训练实验独立。
+// 左栏为 OSDI 2026 的校验开销对比；右栏为实验室内部关键任务的生产调查（LOOP §6.2）。
 #brief.slide([
   技术成果（一）：国产万卡工程实践 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[训练可靠性保障]
 ])[
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  #text(size: 9.4pt)[国产万卡训练主要困难：#result-number[静默数据损坏]（模型跑飞）、#result-number[慢节点]（训练降速）。]
+  项目已形成低开销#result-number[静默数据损坏检测]与#result-number[慢节点精准诊断]能力，支撑国产万卡级训练；#linebreak()在实验室内部关键科研任务（4,096卡）中完成生产验证。
 
   #v(15pt)
   #set par(leading: 3pt, spacing: 4pt)
@@ -418,17 +417,12 @@
     ],
 
     [#text(size: 7.4pt)[本项目平均校验开销约 #result-number[2%]（OSDI 2026）；#linebreak()同类 #box[ATTNChecker（PPoPP 2025）[1] 7%（不同实验）]。]],
-    [#text(size: 7.4pt)[同组 14 例减速案例：Greyhound（ATC 2025）[2] 定位 1 例（7.1%），#linebreak()本项目定位 #result-number[12 例]（#result-number[85.7%]），新增 #result-number[11 例]。]],
+    [#text(size: 7.4pt)[实验室内部关键任务（4,096卡）：定位间歇降速至 host CPU/运行时交互，调整后训练影响可忽略；常驻开销 #result-number[1.28%–1.46%]。]],
   )
   #v(4pt)
   #set text(size: 6.2pt, fill: rgb("#465D73"))
-  #pdf.attach("diagnosis-cases.png", read("佐证/慢进程诊断案例对照.png", encoding: none),
-    mime-type: "image/png",
-    description: "课题五第 9 页原图。按列统计 D3 和 D4 即可复核定位数，图顶为减速检出数。")
-  #v(2pt)
-  #set text(size: 6.2pt, fill: rgb("#465D73"))
   #link("https://ppopp25.sigplan.org/details/PPoPP-2025-Main-Conference-1/21/ATTNChecker-Highly-Optimized-Fault-Tolerant-Attention-for-Large-Language-Model-Train")[[1] Yuhang Liang, et al. ATTNChecker: Highly-Optimized Fault Tolerant Attention for Large Language Model Training. PPoPP 2025.] \
-  #link("https://www.usenix.org/conference/atc25/presentation/wu-tianyuan")[[2] Tianyuan Wu, et al. GREYHOUND: Hunting Fail-Slows in Hybrid-Parallel Training at Scale. USENIX ATC 2025.]
+  [2] LOOP: Live Fail-Slow Diagnosis for Large-Scale LLM Training. NSDI 2027 submission (under review).
 ]
 
 #let reserve-figure(title, file, height, description) = [
@@ -507,7 +501,7 @@
     ],
     [
       #text(size: 7.4pt)[对比 AgentENV v0.2.0（2026 年 9 月 3 日发布），内存降低 #result-number[43.9%]，\
-      理论并发密度提升 #result-number[1.78 倍]。]
+      同等内存下理论并发密度提升 #result-number[1.78 倍]。]
     ],
   )
 ]
