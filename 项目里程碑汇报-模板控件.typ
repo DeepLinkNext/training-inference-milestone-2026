@@ -445,72 +445,69 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  大规模智能体执行与环境系统是支撑 OpenAI 与 Anthropic 推动科学发现的核心技术。 \
-  项目研发了#result-number[大规模智能体执行系统]，从集群调度与单机运行时两方面优化大规模智能体任务。
+  #text(size: 9.4pt)[
+    大规模智能体执行与环境系统是支撑 OpenAI 与 Anthropic 推动科学发现的核心技术。 \
+    项目研发了#result-number[大规模智能体执行系统]，从集群调度与单机运行时两方面优化大规模智能体任务。
+  ]
 
-  #v(12pt)
+  #v(15pt)
   #set par(leading: 3pt, spacing: 4pt)
   #set block(spacing: 4pt)
-  #set text(size: 9pt, fill: rgb("#18263A"))
+  #set text(size: 7.4pt, fill: rgb("#18263A"))
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 12.5pt,
-    row-gutter: 4pt,
+    row-gutter: 6pt,
 
     [
       #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[集群调度｜仿真环境服务的细粒度资源调度]
-      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
-      #v(4pt)
-      调用工具时分配算力，动作结束后立即归还
     ],
     [
       #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[内核运行时｜降低智能体执行的内存开销]
-      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
-      #v(4pt)
-      等待模型回复时按需卸载内存页，回复到达后恢复
     ],
 
     // 上排为 ARL-Tangram / Paddle 的调度与资源管理示意，下排为轨迹耗时和轨迹放置数据。
-    grid(
-      columns: (1fr, 1fr),
-      column-gutter: 7pt,
-      row-gutter: 3pt,
-      [
-        #set text(size: 7.2pt)
-        #text(size: 7.0pt)[ARL-Tangram · 动作级资源复用]
-        #v(1pt)
-        #evidence("动作级资源复用.png", 48pt, "ARL-Tangram 按动作分配算力的示意图")
-      ],
-      [
-        #set text(size: 7.2pt)
-        #text(size: 7.0pt)[Paddle · 轨迹级调度与资源管理]
-        #v(1pt)
-        #evidence("轨迹级资源管理.png", 48pt, "Paddle 的轨迹级调度与资源管理示意图")
-      ],
-      [
-        #set text(size: 7.2pt)
-        #text(size: 6.5pt)[ARL-Tangram · 轨迹耗时分解（归一化）]
-        #v(1pt)
-        #evidence("轨迹耗时分解.png", 43pt, "AI Coding 等四类任务的轨迹耗时分解")
-      ],
-      [
-        #set text(size: 7.2pt)
-        #text(size: 7.0pt)[Paddle · Qwen3-14B 轨迹放置]
-        #v(1pt)
-        #evidence("轨迹放置吞吐.png", 43pt, "Qwen3-14B 的轨迹放置吞吐")
-      ],
-    ),
-    evidence("pVisor微虚拟机架构.png", 116pt, "等待模型回复时按需卸载内存页，回复到达后恢复"),
-
     [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[交互空泡率从 68% 降至 #result-number[31%]，资源最多节省 #result-number[79%]]
-      #v(3pt)
-      #text(size: 8.2pt)[对比 K8s 环境服务。]
+      #text(size: 7.4pt)[调用工具时分配算力，动作结束后立即归还]
+      #v(2pt)
+      #grid(
+        columns: (1fr, 1fr),
+        column-gutter: 7pt,
+        row-gutter: 3pt,
+        [
+          #text(size: 7.4pt)[ARL-Tangram · 动作级资源复用]
+          #v(1pt)
+          #evidence("动作级资源复用.png", 48pt, "ARL-Tangram 按动作分配算力的示意图")
+        ],
+        [
+          #text(size: 7.4pt)[Paddle · 轨迹级调度与资源管理]
+          #v(1pt)
+          #evidence("轨迹级资源管理.png", 48pt, "Paddle 的轨迹级调度与资源管理示意图")
+        ],
+        [
+          #text(size: 7.4pt)[ARL-Tangram · 轨迹耗时分解]
+          #v(1pt)
+          #evidence("轨迹耗时分解.png", 43pt, "AI Coding 等四类任务的轨迹耗时分解")
+        ],
+        [
+          #text(size: 7.4pt)[Paddle · Qwen3-14B 轨迹放置]
+          #v(1pt)
+          #evidence("轨迹放置吞吐.png", 43pt, "Qwen3-14B 的轨迹放置吞吐")
+        ],
+      )
     ],
     [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[内存降低 #result-number[43.9%]，理论并发密度提升 #result-number[1.78 倍]]
-      #v(3pt)
-      #text(size: 8.2pt)[对比 AgentENV v0.2.0（2026 年 9 月 3 日发布）。]
+      #text(size: 7.4pt)[等待模型回复时按需卸载内存页，回复到达后恢复]
+      #v(2pt)
+      #evidence("pVisor微虚拟机架构.png", 116pt, "等待模型回复时按需卸载内存页，回复到达后恢复")
+    ],
+
+    [
+      #text(size: 7.4pt)[对比 K8s 环境服务，交互空泡率从 68% 降至 #result-number[31%]，资源最多节省 #result-number[79%]。]
+    ],
+    [
+      #text(size: 7.4pt)[对比 AgentENV v0.2.0（2026 年 9 月 3 日发布），内存降低 #result-number[43.9%]，\
+      理论并发密度提升 #result-number[1.78 倍]。]
     ],
   )
 ]
