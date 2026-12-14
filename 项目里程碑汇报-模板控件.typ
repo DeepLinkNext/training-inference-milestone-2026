@@ -516,60 +516,13 @@
   )
 ]
 
-// 课题二第 16–17 页。左图为固定参数扫描，右图为注意力转换。训练和单卡推理分别测量。
-#brief.slide([
-  技术成果（三）：国产芯片的推理采样加速 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[后训练采样加速]
-])[
-  #set text(size: 10.8pt)
-  #set par(leading: 7pt)
-
-  在项目的强化学习实验中，#result-number[采样占训练用时的 70% 以上]。项目按并发量调整投机解码参数。 \
-  昇腾 910C 上，Qwen3-32B 从 GQA 转为 MLA 后，训练 MFU 由约 21% 提高到 #result-number[25%]。 \
-  输入、输出各 8K 时，两端改用 MLA 后，H200 与昇腾 910B 的单卡吞吐比从 5.45∶1 降至 #result-number[3.16∶1]。
-
-  #v(8pt)
-  #set par(leading: 3pt, spacing: 4pt)
-  #set block(spacing: 4pt)
-  #set text(size: 9pt, fill: rgb("#18263A"))
-  #grid(
-    columns: (1fr, 1fr),
-    column-gutter: 12.5pt,
-    row-gutter: 4pt,
-
-    [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[按并发量调整投机解码参数]
-      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
-      #v(4pt)
-      小模型先生成候选词元，大模型一次验证多个词元
-    ],
-    [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[压缩长序列的键值缓存]
-      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
-      #v(4pt)
-      通过逐层蒸馏，将注意力结构从 GQA 转换为 MLA
-    ],
-
-    evidence("Rollout推测解码参数实验.png", 109pt, "小模型先生成候选词元，大模型一次验证多个词元"),
-    evidence("后训练注意力结构转换.png", 109pt, "通过逐层蒸馏，将注意力结构从 GQA 转换为 MLA"),
-
-    [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[32 路并发时，参数选择决定采样能否加速]
-      #v(3pt)
-      与常规解码相比，最右列慢 24.5%，最左列#result-number[快 11.4%]。
-    ],
-    [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[16K 输入与 16K 输出下的吞吐加速比]
-      #v(3pt)
-      相对 GQA，910B 达 #result-number[4.03 倍]，H200 达 2.67 倍。
-    ],
-
-    [#text(size: 6.2pt, fill: rgb("#465D73"))[课题二第 16 页。最右列与最左列的采样加速比分别为 0.755 和 1.114。]],
-    [#text(size: 6.2pt, fill: rgb("#465D73"))[Qwen2.5-7B，BF16，128 路并发。910B 使用占位权重和合成输入。]],
-  )
-  #v(5pt)
-  #set text(size: 6.2pt, fill: rgb("#465D73"))
-  #text(weight: "bold")[实验口径] #h(4pt) 课题二第 17 页为 910C 训练实验。推理对比见 MLAfication（AAAI 2027 录用）表 10、11，按同卡 GQA 吞吐归一化。
-]
+// 课题二第 16–17 页及 MLAfication 表 10、11。PPT 中正文与相对吞吐加速比表均可编辑。
+#nav.shell({
+  nav.put(0, 0, image("佐证/后训练采样加速.pdf", width: 100%))
+  nav.put(41, 516, link("https://www.usenix.org/system/files/nsdi26-gao-wei.pdf#page=4", box(width: 212*nav.u, height: 19*nav.u)))
+  nav.panel(890, 510, 55, 20, white)
+  nav.label(893, 510, 48, 16, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
+})
 
 // 课题四原稿的双栏图表及论文区。双卡时延与四卡吞吐来自独立实验。
 #brief.slide([
