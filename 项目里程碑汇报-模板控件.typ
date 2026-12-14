@@ -173,7 +173,7 @@
     set par(leading:5*u,justify:false)
     table(columns:widths.map(w => w*u), rows:heights.map(h => h*u),
       inset:(x:6*u,y:2*u), stroke:0.7*u+rule,
-      align:(col,row)=>(if col==0 {center} else {left})+horizon,
+      align:(col,row)=>(if col==0 or row==0 {center} else {left})+horizon,
       fill:(col,row)=>if row==0 {navy} else if col==0 {tint} else {white},
       ..data.rows.enumerate().map(((r,row))=>row.enumerate().map(((c,value))=>{
         if value!="" {
@@ -232,11 +232,23 @@
 )
 #progress-page(pretrain-progress, (25,45,53,45), widths: (134,158,233,355), tag: "pretrain")
 
+// 四列表头居中。保留各课题测试原表和截图的列宽。
+#let progress-head(borders) = {
+  for (i, name) in ("成果", "指标", "里程碑要求", "完成情况").enumerate() {
+    let x = borders.at(i)
+    let w = borders.at(i+1) - x
+    nav.panel(x, 97.1, w, 23.4, rgb("#172071"))
+    if i != 0 {nav.panel(x,97.1,0.55,23.4,rgb("#455089"))}
+    nav.put(x,97.1,block(width:w*nav.u,height:23.4*nav.u,align(center+horizon,text(size:12.4*nav.u,weight:"bold",fill:white,name))))
+  }
+}
+
 // 指标 2.1–2.4 采用课题三的版式。表格和文字在 PowerPoint 第 10、11 页可编辑。
 // 佐证取自 STS426342 课题二 12 月 14 日截图补充稿，成本与 MFU 按三次运行统计。
 #for n in (1, 2) {
   nav.shell({
     nav.put(0, 0, image("佐证/强化学习后训练-指标验证.pdf", page: n, width: 100%))
+    progress-head((40.2,165.4,301.4,555.5,920.1))
     nav.panel(882, 509, 42, 19, white)
     nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
   })
@@ -245,6 +257,7 @@
 // 课题三、四的原始 PDF 带有固定页码。保留原稿，用当前页和总页数更新页脚。
 #let collaborator-page(index, file: "佐证/智能体仿真环境与科学应用-三页修订.pdf") = nav.shell({
   nav.put(0, 0, image(file, page: index, width: 960*nav.u))
+  if index == 1 {progress-head((40.2,174,316.5,564.7,920.1))}
   nav.panel(868, 508, 55, 20, white)
   nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
 })
@@ -255,8 +268,11 @@
 // 底图取自课题四原稿，摘要、4.1 完成情况及页码在此排版。
 #nav.shell({
   nav.put(0, 0, image("插图/课题四-指标表与验收记录.pdf", width: 960*nav.u))
-  nav.label(54, 68, 858, 26, 14, [按主责单位建议选用 Qwen3.5-35B-A3B，在两张昇腾 910B2 上测试，DLEngine #result-number[四项指标均达标]。], align-to: left, fill: rgb("#172071"))
-  nav.label(570, 122, 344, 37, 11.4, [DLEngine 每卡有效算力下界为 18.657 TFLOP/s，同工况参考上界为 19.340 TFLOP/s。], align-to: left, fill: rgb("#263443"), bold: false)
+  progress-head((40.2,174,316.5,564.7,920.1))
+  nav.panel(41,282.2,878,19.7,rgb("#E8EDF6"))
+  nav.put(41,282,block(width:878*nav.u,height:20*nav.u,align(center+horizon,text(size:11.5*nav.u,weight:"bold",fill:rgb("#172071"))[第三方验收测试报告及日志截图　｜　B0 为 vLLM 0.18.0，B1 为 DLEngine])))
+  nav.put(54,68,block(width:858*nav.u,height:26*nav.u,align(left+horizon,text(size:14*nav.u,weight:"bold",fill:rgb("#172071"))[按主责单位建议选用 Qwen3.5-35B-A3B，在两张昇腾 910B2 上测试，DLEngine #result-number[四项指标均达标]，同工况效率下界为 #result-number[96.47%]。])))
+  nav.put(570,121,block(width:344*nav.u,height:36*nav.u,align(left+horizon,text(size:10.9*nav.u,fill:rgb("#263443"))[DLEngine 每卡有效算力下界为 18.657 TFLOP/s，同工况参考上界为 19.340 TFLOP/s。按测试大纲计算，效率下界为 #result-number[96.47%]。])))
   nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
 })
 
@@ -347,6 +363,15 @@
   nav.label(893, 510, 48, 16, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
 })
 
+// 沿用技术成果原稿的三个标签，结论与下方两栏左边缘对齐。
+#let badge(y, label) = place(top+left,dy:(y - 132 - 13.8)*0.75*nav.u,
+  rect(width:51*nav.u,height:20.7*nav.u,radius:5.8*nav.u,fill:rgb("#EFEFF6"),
+    stroke:0.65*nav.u+rgb("#6C70A8"),inset:0pt,
+    align(horizon+center,text(size:16.4*nav.u,weight:"bold",fill:rgb("#172071"),label))))
+#let intro(x,y,w,body) = place(top+left,dx:x*0.75*nav.u,dy:(y - 132 - 16)*0.75*nav.u,
+  block(width:w*0.75*nav.u,height:24*nav.u,align(left+horizon,
+    text(size:17.3*nav.u,fill:rgb("#414752"),body))))
+
 // 课题一《课题1-训练部分》第 1 页。八万卡为最大训练规模，性能对比采用 12,288 卡。
 #brief.slide([
   技术成果（一）：国产万卡工程实践 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[MoE 训练性能优化]
@@ -354,34 +379,45 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  #text(size: 9.4pt)[在 12,288 卡上，模型算力利用率（MFU）由 29.8%（业界主流开源训练框架 Megatron 曙光适配版）提升至 #result-number[34.2%]。] \
-  成果发表于 #result-number[SC 2026]，获 #result-number[2026 中国算力大会最佳论文奖]，相关代码已合入 DeepLink Next。
-
-  #v(15pt)
+  #badge(133, [难点])
+  #badge(170.3, [方法])
+  #badge(207.6, [结论])
+  #intro(84, 133, 1088, [MoE 模型各专家的负载随批次变化。固定分配显存，负载轻时会浪费，负载高时又可能溢出。])
+  #intro(84, 170.3, 1088, [BaGuaLu-2 按每批训练的实际需求分配激活值显存。相关代码已合入 DeepLink Next。])
+  #intro(84, 207.6, 511, [12,288 卡训练的 MFU 从 29.8% 升至 #result-number[34.2%]])
+  #intro(600, 207.6, 570, [持续算力达 #result-number[2.012 EFLOPS]])
+  #v(41.72pt)
+  #v(8pt)
   #set par(leading: 3pt, spacing: 4pt)
   #set block(spacing: 4pt)
   #set text(fill: rgb("#173D5A"), weight: "bold")
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 12.5pt,
-    row-gutter: 6pt,
+    row-gutter: 4pt,
 
-    [超稀疏 MoE 模型的多卡训练性能],
-    [曙光 8000 支撑万亿参数 MoE 训练],
+    [超稀疏 MoE 模型的多卡训练性能
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+    ],
+    [曙光 8000 支撑万亿参数 MoE 训练
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+    ],
 
     [
       #text(size: 7.4pt)[128 至 12,288 卡的训练总算力对比（BGL 为本项目）]
       #v(2pt)
-      #evidence("MoE多卡训练性能对比.png", 140pt, "128 至 12,288 卡下三种训练方案的总算力对比")
+      #evidence("MoE多卡训练性能对比.png", 132pt, "128 至 12,288 卡下三种训练方案的总算力对比")
     ],
     [
       #text(size: 7.4pt)[12,288 卡训练万亿参数模型，持续算力达 #result-number[2.012 EFLOPS]]
       #v(2pt)
-      #evidence("曙光8000集群.jpg", 140pt, "曙光 8000 集群")
+      #evidence("曙光8000集群.jpg", 132pt, "曙光 8000 集群")
     ],
     [#text(size: 7.05pt)[平均训练吞吐量比 Megatron-Kuai（ATC'24）#result-number[高 14%]，#linebreak()比 AdaPipe（ASPLOS'24）#result-number[高 13%]。]],
     [#text(size: 7.4pt)[项目完成#result-number[三次独立万卡实验]，最大训练规模达#result-number[八万卡]。]],
   )
+  #v(3pt)
+  #text(size: 6.1pt, weight: "regular", fill: rgb("#465D73"))[12,288 卡的模型算力利用率（MFU）以 Megatron 曙光适配版为基线。成果发表于 SC 2026，获 2026 中国算力大会最佳论文奖。]
 ]
 
 // ATTNChecker 的开销来自该论文的四模型实验，未与本项目做同条件对测。
@@ -392,41 +428,56 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  #text(size: 9.4pt)[国产万卡训练主要困难：#result-number[静默数据损坏]（模型跑飞）、#result-number[慢节点]（训练降速）。]
-
-  #v(15pt)
+  #badge(133, [难点])
+  #badge(170.3, [方法])
+  #badge(207.6, [结论])
+  #intro(84, 133, 1088, [万卡训练中，单卡算错可能没有告警，单个慢节点又会拖慢整个集群。])
+  #intro(84, 170.3, 1088, [比对前向计算与重计算的校验值，检测静默错误。对照各进程的运行记录，定位最先变慢的进程。])
+  #intro(84, 207.6, 511, [静默错误检测的平均开销约为 #result-number[2%]])
+  #intro(600, 207.6, 570, [14 例训练减速案例中定位 #result-number[12 例]])
+  #v(41.72pt)
+  #v(8pt)
   #set par(leading: 3pt, spacing: 4pt)
   #set block(spacing: 4pt)
-  #set text(size: 7.4pt, fill: rgb("#18263A"))
+  #set text(size: 9pt, fill: rgb("#18263A"))
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 12.5pt,
-    row-gutter: 6pt,
-
-    [#text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[静默数据损坏检测]],
-    [#text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[慢节点诊断]],
+    row-gutter: 4pt,
 
     [
-      #text(size: 7.4pt)[复用训练中已有校验点，逐位比对前向与重计算的校验值]
-      #v(2pt)
-      #evidence("静默错误双路径校验.png", 140pt, "逐位比对前向与重计算的校验值")
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[静默数据损坏检测｜复用训练自带校验点]
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+      #v(4pt)
+      逐位比对前向与重计算的校验值
     ],
     [
-      #text(size: 7.4pt)[比对各进程的运行记录，定位最先变慢的进程]
-      #v(2pt)
-      #evidence("LOOP在线分布式诊断架构.png", 140pt, "比对各进程的运行记录，定位最先变慢的进程")
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[慢节点诊断｜区分慢进程与等待进程]
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+      #v(4pt)
+      比对各进程的运行记录，找出最先变慢的进程
     ],
 
-    [#text(size: 7.4pt)[本项目平均校验开销约 #result-number[2%]（OSDI 2026）；#linebreak()同类 #box[ATTNChecker（PPoPP 2025）[1] 7%（不同实验）]。]],
-    [#text(size: 7.4pt)[同组 14 例减速案例：Greyhound（ATC 2025）[2] 定位 1 例（7.1%），#linebreak()本项目定位 #result-number[12 例]（#result-number[85.7%]），新增 #result-number[11 例]。]],
+    evidence("静默错误双路径校验.png", 89pt, "逐位比对前向与重计算的校验值"),
+    evidence("LOOP在线分布式诊断架构.png", 89pt, "比对各进程的运行记录，找出最先变慢的进程"),
+
+    [
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[#link("https://www.usenix.org/system/files/osdi26-lei.pdf#page=11")[静默错误检测开销]]
+      #v(3pt)
+      本项目（OSDI 2026）平均校验开销约 #result-number[2%]。#linebreak()ATTNChecker [1] 平均开销 7%，实验条件不同。
+    ],
+    [
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同组 14 例减速案例的定位结果]
+      #v(3pt)
+      Greyhound（ATC 2025）[2] 定位 1 例（7.1%）。#linebreak()本项目定位 #result-number[12 例（85.7%）]，多定位 #result-number[11 例]。
+    ],
   )
-  #v(4pt)
-  #set text(size: 6.2pt, fill: rgb("#465D73"))
+  #v(3pt)
+  #set par(leading: 3.5pt)
+  #set text(size: 6.1pt, fill: rgb("#465D73"))
   #pdf.attach("diagnosis-cases.png", read("佐证/慢进程诊断案例对照.png", encoding: none),
     mime-type: "image/png",
     description: "课题五第 9 页原图。按列统计 D3 和 D4 即可复核定位数，图顶为减速检出数。")
-  #v(2pt)
-  #set text(size: 6.2pt, fill: rgb("#465D73"))
   #link("https://ppopp25.sigplan.org/details/PPoPP-2025-Main-Conference-1/21/ATTNChecker-Highly-Optimized-Fault-Tolerant-Attention-for-Large-Language-Model-Train")[[1] Yuhang Liang, et al. ATTNChecker: Highly-Optimized Fault Tolerant Attention for Large Language Model Training. PPoPP 2025.] \
   #link("https://www.usenix.org/conference/atc25/presentation/wu-tianyuan")[[2] Tianyuan Wu, et al. GREYHOUND: Hunting Fail-Slows in Hybrid-Parallel Training at Scale. USENIX ATC 2025.]
 ]
@@ -437,18 +488,22 @@
   #evidence(file, height, description)
 ]
 
-// 左侧集群调度的说明与结果按最新 PPT 第 21 页同步（ARL-Tangram / Paddle）。
-// 右栏沿用现有实测内存与理论并发密度口径；AgentENV v0.2.0 发布日期为 2026-09-03。
+// 课题三动作级调度与课题五沙箱实验分别测量。内存受限时，理论密度比按 65.77 / 36.88 估算。
 #brief.slide([
   技术成果（二）：大规模智能体仿真环境服务系统 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[仿真任务并发执行]
 ])[
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  大规模智能体执行与环境系统是支撑 OpenAI 与 Anthropic 推动科学发现的核心技术。 \
-  项目研发了#result-number[大规模智能体执行系统]，从集群调度与单机运行时两方面优化大规模智能体任务。
-
-  #v(12pt)
+  #badge(133, [难点])
+  #badge(170.3, [方法])
+  #badge(207.6, [结论])
+  #intro(84, 133, 1088, [数千个智能体并发执行时，等待模型回复会让算力闲置，沙箱仍持续占用内存。])
+  #intro(84, 170.3, 1088, [按工具调用分配算力，调用结束即释放。等待模型回复时按需卸载内存页，收到回复后再恢复。])
+  #intro(84, 207.6, 511, [相比 K8s，交互空泡率从 68% 降至 #result-number[31%]])
+  #intro(600, 207.6, 570, [平均内存占用比 AgentENV 低 #result-number[43.9%]])
+  #v(41.72pt)
+  #v(8pt)
   #set par(leading: 3pt, spacing: 4pt)
   #set block(spacing: 4pt)
   #set text(size: 9pt, fill: rgb("#18263A"))
@@ -479,40 +534,42 @@
         #set text(size: 7.2pt)
         #text(size: 7.0pt)[ARL-Tangram · 动作级资源复用]
         #v(1pt)
-        #evidence("动作级资源复用.png", 48pt, "ARL-Tangram 按动作分配算力的示意图")
+        #evidence("动作级资源复用.png", 43pt, "ARL-Tangram 按动作分配算力的示意图")
       ],
       [
         #set text(size: 7.2pt)
         #text(size: 7.0pt)[Paddle · 轨迹级调度与资源管理]
         #v(1pt)
-        #evidence("轨迹级资源管理.png", 48pt, "Paddle 的轨迹级调度与资源管理示意图")
+        #evidence("轨迹级资源管理.png", 43pt, "Paddle 的轨迹级调度与资源管理示意图")
       ],
       [
         #set text(size: 7.2pt)
         #text(size: 6.5pt)[ARL-Tangram · 轨迹耗时分解（归一化）]
         #v(1pt)
-        #evidence("轨迹耗时分解.png", 43pt, "AI Coding 等四类任务的轨迹耗时分解")
+        #evidence("轨迹耗时分解.png", 39pt, "AI Coding 等四类任务的轨迹耗时分解")
       ],
       [
         #set text(size: 7.2pt)
         #text(size: 7.0pt)[Paddle · Qwen3-14B 轨迹放置]
         #v(1pt)
-        #evidence("轨迹放置吞吐.png", 43pt, "Qwen3-14B 的轨迹放置吞吐")
+        #evidence("轨迹放置吞吐.png", 39pt, "Qwen3-14B 的轨迹放置吞吐")
       ],
     ),
-    evidence("pVisor微虚拟机架构.png", 116pt, "等待模型回复时按需卸载内存页，回复到达后恢复"),
+    evidence("pVisor微虚拟机架构.png", 110pt, "等待模型回复时按需卸载内存页，回复到达后恢复"),
 
     [
       #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[交互空泡率从 68% 降至 #result-number[31%]，资源最多节省 #result-number[79%]]
       #v(3pt)
-      #text(size: 8.2pt)[对比 K8s；ARL-Tangram DeepSearch 单步训练最高加速 #result-number[1.5 倍]。]
+      #text(size: 8.2pt)[相比 K8s，DeepSearch 单步训练速度最高为其 #result-number[1.5 倍]。]
     ],
     [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[内存降低 #result-number[43.9%]，理论并发密度提升 #result-number[1.78 倍]]
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同等内存下，理论并发密度为原来的 #result-number[1.78 倍]]
       #v(3pt)
       #text(size: 8.2pt)[对比 AgentENV v0.2.0（2026 年 9 月 3 日发布）。]
     ],
   )
+  #v(3pt)
+  #text(size: 6.1pt, weight: "regular", fill: rgb("#465D73"))[同等并发下，平均内存占用从 65.77 GiB 降至 36.88 GiB。理论并发密度按相同内存容量估算。]
 ]
 
 // 课题二第 16–17 页。左图为固定参数扫描，右图为注意力转换。训练和单卡推理分别测量。
@@ -522,10 +579,14 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  在项目的强化学习实验中，#result-number[采样占训练用时的 70% 以上]。项目按并发量调整投机解码参数。 \
-  昇腾 910C 上，Qwen3-32B 从 GQA 转为 MLA 后，训练 MFU 由约 21% 提高到 #result-number[25%]。 \
-  输入、输出各 8K 时，两端改用 MLA 后，H200 与昇腾 910B 的单卡吞吐比从 5.45∶1 降至 #result-number[3.16∶1]。
-
+  #badge(133, [难点])
+  #badge(170.3, [方法])
+  #badge(207.6, [结论])
+  #intro(84, 133, 1088, [项目的强化学习实验中，采样占训练用时的 70% 以上，生成长序列还需反复读取大量键值缓存。])
+  #intro(84, 170.3, 1088, [按并发量调整投机解码参数，通过逐层蒸馏将 Qwen3-32B 的注意力结构从 GQA 转换为 MLA。])
+  #intro(84, 207.6, 511, [昇腾 910C 训练 MFU 从约 21% 升至 #result-number[25%]])
+  #intro(600, 207.6, 570, [H200 与 910B 单卡吞吐比由 5.45∶1 降至 #result-number[3.16∶1]])
+  #v(41.72pt)
   #v(8pt)
   #set par(leading: 3pt, spacing: 4pt)
   #set block(spacing: 4pt)
@@ -567,33 +628,105 @@
   )
   #v(5pt)
   #set text(size: 6.2pt, fill: rgb("#465D73"))
-  #text(weight: "bold")[实验口径] #h(4pt) 课题二第 17 页为 910C 训练实验。推理对比见 MLAfication（AAAI 2027 录用）表 10、11，按同卡 GQA 吞吐归一化。
+  #text(weight: "bold")[实验口径] #h(4pt) 课题二第 17 页为 910C 训练实验。H200 与 910B 单卡吞吐比按 8K 输入、8K 输出测得。MLAfication（AAAI 2027）表 10、11 按同卡 GQA 归一化。
 ]
 
-// 课题四原稿的双栏图表及论文区。双卡时延与四卡吞吐来自独立实验。
+// 课题四。左图据 SC 2026 图 3 及 VI-E，右表据《中兴通讯技术》表 3。
 #brief.slide([
-  技术成果（三）：国产芯片的推理采样加速 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[高并发推理与缓存回收]
+  技术成果（三）：国产芯片的推理采样加速 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[BidKV 高并发推理调度]
 ])[
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  #place(top + left, dx: -41 * nav.u, dy: 81 * nav.u)[
-    #block(width: 960 * nav.u, height: 350 * nav.u, clip: true)[
-      #place(top + left, dy: -177 * nav.u,
-        image("佐证/BidKV-缓存回收与国产硬件验证.pdf", width: 960 * nav.u, height: 540 * nav.u))
-    ]
-  ]
-  // 在原图两条论文信息上保留可点击的链接。
-  #place(top + left, dx: 450 * nav.u, dy: 298 * nav.u,
-    link("https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210",
-      box(width: 428 * nav.u, height: 22 * nav.u)))
-  #place(top + left, dx: 450 * nav.u, dy: 329 * nav.u,
-    link("https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html",
-      box(width: 428 * nav.u, height: 45 * nav.u)))
+  #badge(133, [难点])
+  #badge(170.3, [方法])
+  #badge(207.6, [结论])
+  #intro(84, 133, 1088, [KV 缓存满时，如何用尽量少的重算换取足够的缓存空间？])
+  #intro(84, 170.3, 1088, [BidKV 按可释放的缓存量与暂停代价的比值排序，优先暂停比值最高的请求。])
+  #intro(84, 207.6, 1088, [接入 BidKV 后，vLLM 和 SGLang 在 GPU 上的 P95 首词时延较各自原生策略分别缩短 #result-number[90.7%] 和 #result-number[94.6%]。])
+  #v(41.72pt)
+  #v(8pt)
+  #set par(leading: 3pt, spacing: 4pt)
+  #set block(spacing: 4pt)
+  #set text(size: 9pt, fill: rgb("#18263A"))
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 12.5pt,
+    row-gutter: 4pt,
 
-  缓存不足时，项目提出的 #result-number[BidKV] 优先暂停能释放更多缓存、恢复时重算量更小的请求。 \
-  在 vLLM 上，BidKV 的首词时延 P95 均值为 #result-number[544 毫秒]，低于原生、短作业优先及容量优先策略。 \
-  双卡昇腾上，首词时延 P95 比 PE-SJF #result-number[低 27.4%]，首词达标率比 Largest-First #result-number[高 5.70 个百分点]。
+    [
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[#link("https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210")[vLLM 的缓存回收效率]]
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+      #v(4pt)
+      单卡 RTX A6000，平均每秒 3.8 个请求
+    ],
+    [
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[#link("https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html")[昇腾双卡的推理性能]]
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+      #v(4pt)
+      两张昇腾 910B2，平均每秒 3.8 个请求
+    ],
+
+
+    context {
+      let u = nav.u * 0.75
+      let label(x, y, w, h, s, msg, bold: false, color: "#173D5A") = place(top+left,dx:x*u,dy:y*u,block(width:w*u,height:h*u,
+        align(horizon+center,text(size:s*u,weight:if bold {"bold"} else {"regular"},fill:rgb(color),msg))))
+      block(width:100%,height:129pt)[
+        #for (x,w,txt) in ((0,199,"回收次数 ↓"),(200,158,"调度策略"),(359,212,"每次释放量（词元）↑")) {
+          place(top+left,dx:x*u,dy:5*u,rect(width:w*u,height:39*u,fill:rgb("#E9F1F8"),stroke:none))
+          label(x,5,w,39,17.6,txt,bold:true)
+        }
+        #let metrics = (("PE（默认）",247,794),("PE-SJF",336,1087),("Static-Random",329,269),("Largest-First",296,1100),("BidKV",181,1398))
+        #for (i,row) in metrics.enumerate() {
+          let y = 47 + i*46
+          let color = if i==4 {"#00776F"} else {"#173D5A"}
+          let bar = rgb(if i==4 {"#00776F"} else {"#85A7C1"})
+          let w = 144*row.at(1)/336
+          place(top+left,dx:(195 - w)*u,dy:(y+13)*u,rect(width:w*u,height:18*u,fill:bar,stroke:none))
+          place(top+left,dx:365*u,dy:(y+13)*u,rect(width:144*row.at(2)/1398*u,height:18*u,fill:bar,stroke:none))
+          label(-3,y,50,43,19.5,str(row.at(1)),bold:i==4,color:color)
+          label(200,y,158,43,18.4,row.at(0),bold:i==4,color:color)
+          label(511,y,63,43,19.3,if row.at(2)>=1000 {"1,"+str(row.at(2)).slice(1)} else {str(row.at(2))},bold:i==4,color:color)
+        }
+      ]
+    },
+    context {
+      let u = nav.u * 0.75
+      let rows = (
+        ([调度策略],[首词时延 P95 \ (毫秒)],[首词达标率 \ (≤300 毫秒)],[逐词时延 P95 \ (毫秒)],[吞吐量 \ (请求/秒)]),
+        ("PE（默认）","10,945.3","46.80%","208.4","1.768"),
+        ("PE-SJF","869.7","74.35%","199.4","1.848"),
+        ("Static-Random","2,113.2","64.22%","196.1","1.800"),
+        ("Largest-First","617.2","66.30%","198.5","1.796"),
+        ("BidKV","631.8","72.00%","198.8","1.806"),
+      )
+      block(width:100%,height:129pt)[
+        #set par(leading:1pt)
+        #set text(size: 8pt,fill:rgb("#173D5A"))
+        #place(top+left,dy:5*u,table(
+          columns:(144fr,110fr,114fr,117fr,85fr),
+          rows:(50*u,46*u,46*u,46*u,46*u,46*u),
+          align:(x,y)=> if x==0 {left+horizon} else {center+horizon},
+          fill:(x,y)=> if y==0 {rgb("#E9F1F8")} else if y==5 {rgb("#E5F4F0")} else {white},
+          stroke:0.4pt+rgb("#C9D9E4"),inset:(x:1.5pt,y:0pt),
+          ..rows.enumerate().map(it => {
+            let (y, row) = it
+            row.enumerate().map(cell=>{
+              let (x, v) = cell
+              let strong = y==0 or y==5 or (y==4 and x==1) or (y==2 and x in (2,4)) or (y==3 and x==3)
+              text(size:if y==0 {6.8pt} else if x==0 {7.15pt} else {7.9pt},weight:if strong {"bold"} else {"regular"},
+                  fill:if y==5 {rgb("#00776F")} else {rgb("#173D5A")},v)
+            })
+          }).flatten()
+        ))
+      ]
+    },
+    [#v(3pt)
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[BidKV 回收次数最少，每次释放的缓存最多]],
+    [#v(3pt)
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[仅 BidKV 的首词时延、达标率和吞吐量均居前二]],
+  )
 ]
 
 #nav.chapter(3)
