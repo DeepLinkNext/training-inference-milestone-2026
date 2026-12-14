@@ -431,8 +431,10 @@
     mime-type: "image/png",
     description: "课题五第 9 页原图。按列统计 D3 和 D4 即可复核定位数，图顶为减速检出数。")
   #text(weight: "bold")[相关工作] #h(4pt)
-  #link("https://ppopp25.sigplan.org/details/PPoPP-2025-Main-Conference-1/21/ATTNChecker-Highly-Optimized-Fault-Tolerant-Attention-for-Large-Language-Model-Train")[美国俄勒冈大学、太平洋西北国家实验室与威廉与玛丽学院提出 ATTNChecker（PPoPP 2025）。] #h(5pt)
+  #link("https://ppopp25.sigplan.org/details/PPoPP-2025-Main-Conference-1/21/ATTNChecker-Highly-Optimized-Fault-Tolerant-Attention-for-Large-Language-Model-Train")[美国俄勒冈大学、太平洋西北国家实验室与威廉与玛丽学院提出 ATTNChecker（PPoPP 2025）[1]。] #h(5pt)
   #link("https://arxiv.org/abs/2410.11720")[注意力检错与纠错的平均开销为 7%，与本项目分属不同实验。]
+  #v(2pt)
+  #text(size: 6.2pt, fill: rgb("#465D73"))[[1] Yuhang Liang, et al. ATTNChecker: Highly-Optimized Fault Tolerant Attention for Large Language Model Training. PPoPP 2025.]
 ]
 
 #let reserve-figure(title, file, height, description) = [
