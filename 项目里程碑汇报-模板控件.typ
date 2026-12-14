@@ -290,39 +290,48 @@
 // 科研问答据课题四第 13 页；DeepSWE 轨迹吞吐据课题五第 16 页图 5(a)。
 #brief.slide([集成成果（一）：书生 A1.5 智能体模型推理])[
   #set par(spacing: 4pt)
-  #text(size: 12pt, weight: "bold", fill: colors.navy)[书生 A1.5 能将科研问题拆成子任务，调度多个智能体并行调研，再核验结果。]
-  #v(3pt)
-  #text(size: 10.8pt)[针对文献调研、科学问答等应用，测试长回答生成和多轮交互时的输出吞吐。]
-  #v(3pt)
-  #text(size: 9.2pt, fill: colors.navy)[两套引擎在同一台双卡昇腾 910B2 服务器上运行，均采用 BF16 精度和双卡张量并行。]
-  #v(2pt)
-  #text(size: 9.0pt)[两组测试均以开源推理引擎 #text(weight: "bold", fill: colors.navy)[vLLM 0.30.0]（#link("https://github.com/vllm-project/vllm/releases/tag/v0.30.0")[#text(weight: "bold", fill: colors.navy)[2026 年 9 月 22 日]]发布）和 #text(weight: "bold", fill: colors.navy)[vLLM-Ascend 0.30.0]（#link("https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0")[#text(weight: "bold", fill: colors.navy)[10 月 29 日]]发布）为基线。]
-  #v(2pt)
-  #text(size: 9.0pt)[截至 #text(weight: "bold", fill: colors.navy)[2026 年 11 月 20 日]，两组测试已完成，距两个版本发布均#text(weight: "bold", fill: colors.navy)[不足三个月]。]
-  #v(9pt)
+  #text(size: 11.65pt, weight: "bold", fill: colors.navy)[书生 A1.5 能把科研问题拆成子任务，让多个智能体并行查阅文献、核验答案。]
+  #v(6pt)
+  #block(width: 100%, fill: rgb("#EDF3F9"), inset: 0pt)[
+    #set text(size: 8.65pt, fill: rgb("#374553"))
+    #let heading(t) = text(size: 8.95pt, weight: "bold", fill: colors.navy, t)
+    #let divider = 0.6pt + rgb("#C4D3E3")
+    #grid(
+      columns: (31.1%, 22.8%, 19%, 27.1%),
+      rows: (18pt, 14.6pt, 18pt),
+      align: (x, y) => (if x == 3 {center} else {left}) + horizon,
+      inset: (x, y) => (left: if x == 3 {0pt} else if x == 2 {3.5pt} else {9pt}, top: if y == 0 {2pt} else {0pt}, bottom: if y == 2 {3pt} else {0pt}),
+      grid.vline(x: 1, stroke: divider), grid.vline(x: 3, stroke: divider),
+      heading[测试环境], heading[开源基线], heading[发布日期], heading[对比测试距基线发布],
+      [同一台双卡昇腾 910B2 服务器], [vLLM 0.30.0], link("https://github.com/vllm-project/vllm/releases/tag/v0.30.0")[2026 年 9 月 22 日],
+      grid.cell(rowspan: 2, inset: (bottom: 4pt))[#text(weight: "bold", size: 13pt, fill: rgb("#BE2226"))[均不足 3 个月]],
+      [BF16 精度，双卡张量并行], [vLLM-Ascend 0.30.0], link("https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0")[2026 年 10 月 29 日],
+    )
+  ]
+  #v(6pt)
   #grid(columns: (1.09fr, 1fr), column-gutter: 16pt,
     [
-      #text(size: 11pt, weight: "bold", fill: colors.navy)[科研问答｜38 道题，4 路并发]
+      #text(size: 10.45pt, weight: "bold", fill: colors.navy)[科研问答｜4 路并发吞吐提升 #result-number[24.92%–27.08%]]
       #v(6pt)
       #set par(leading: 3.8pt)
-      #set text(size: 9.2pt)
+      #set text(size: 11pt)
       #table(
         columns: (0.91fr, 1.15fr, 1fr, 1fr),
-        rows: (34pt, 31pt, 31pt),
+        rows: (37pt, 41.5pt, 41.5pt),
         align: center + horizon, inset: 0.5pt,
         fill: (x,y) => if y == 0 { colors.navy } else if x == 3 { rgb("#EFF4F9") } else { white },
         stroke: (x,y) => 0.5pt + rgb("#CAD7E5"),
-        ..([输出长度\ （词元）], [vLLM\ （词元/秒）], [DLEngine\ （词元/秒）], [吞吐提升\ （相对 vLLM）]).map(h => text(size:8.6pt,weight:"bold",fill:white,h)),
+        ..([输出长度\ （词元）], [vLLM 0.30.0\ （词元/秒）], [DLEngine\ （词元/秒）], [吞吐提升\ （相对 vLLM）]).map(h => text(size:8.85pt,weight:"bold",fill:white,h)),
         [8,192], [124.58], [158.28], [#result-number[+27.08%]],
         [16,384], [117.54], [146.84], [#result-number[+24.92%]],
       )
       #v(6pt)
-      #text(size: 8.6pt)[8,192 词元取两轮增幅的平均值，16,384 词元取首轮增幅。]
+      #text(size: 7.95pt)[共 38 道题。8,192 词元取两轮增幅的平均值，16,384 词元取首轮增幅。]
     ],
     [
-      #text(size: 11pt, weight: "bold", fill: colors.navy)[软件任务｜DeepSWE 多轮轨迹回放]
+      #text(size: 10.45pt, weight: "bold", fill: colors.navy)[DeepSWE 回放｜8 路并发吞吐提升 #result-number[100.3%]]
       #v(6pt)
-      #evidence("DeepSWE-双引擎对照.png", 139pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
+      #evidence("DeepSWE-双引擎对照.png", 142pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
     ])
 ]
 
@@ -574,10 +583,10 @@
     ]
   ]
   // 在原图两条论文信息上保留可点击的链接。
-  #place(top + left, dx: 450 * nav.u, dy: 317 * nav.u,
+  #place(top + left, dx: 450 * nav.u, dy: 298 * nav.u,
     link("https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210",
       box(width: 428 * nav.u, height: 22 * nav.u)))
-  #place(top + left, dx: 450 * nav.u, dy: 341 * nav.u,
+  #place(top + left, dx: 450 * nav.u, dy: 329 * nav.u,
     link("https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html",
       box(width: 428 * nav.u, height: 45 * nav.u)))
 
