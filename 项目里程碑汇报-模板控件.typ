@@ -515,60 +515,13 @@
   )
 ]
 
-// 课题二第 16–17 页。左图为固定参数扫描，右图为注意力转换。训练和单卡推理分别测量。
-#brief.slide([
-  技术成果（三）：国产芯片的推理采样加速 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[后训练采样加速]
-])[
-  #set text(size: 10.8pt)
-  #set par(leading: 7pt)
-
-  在项目的强化学习实验中，#result-number[采样占训练用时的 70% 以上]。项目按并发量调整投机解码参数。 \
-  昇腾 910C 上，Qwen3-32B 从 GQA 转为 MLA 后，训练 MFU 由约 21% 提高到 #result-number[25%]。 \
-  输入、输出各 8K 时，两端改用 MLA 后，H200 与昇腾 910B 的单卡吞吐比从 5.45∶1 降至 #result-number[3.16∶1]。
-
-  #v(8pt)
-  #set par(leading: 3pt, spacing: 4pt)
-  #set block(spacing: 4pt)
-  #set text(size: 9pt, fill: rgb("#18263A"))
-  #grid(
-    columns: (1fr, 1fr),
-    column-gutter: 12.5pt,
-    row-gutter: 4pt,
-
-    [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[按并发量调整投机解码参数]
-      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
-      #v(4pt)
-      小模型先生成候选词元，大模型一次验证多个词元
-    ],
-    [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[压缩长序列的键值缓存]
-      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
-      #v(4pt)
-      通过逐层蒸馏，将注意力结构从 GQA 转换为 MLA
-    ],
-
-    evidence("Rollout推测解码参数实验.png", 109pt, "小模型先生成候选词元，大模型一次验证多个词元"),
-    evidence("后训练注意力结构转换.png", 109pt, "通过逐层蒸馏，将注意力结构从 GQA 转换为 MLA"),
-
-    [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[32 路并发时，参数选择决定采样能否加速]
-      #v(3pt)
-      与常规解码相比，最右列慢 24.5%，最左列#result-number[快 11.4%]。
-    ],
-    [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[16K 输入与 16K 输出下的吞吐加速比]
-      #v(3pt)
-      相对 GQA，910B 达 #result-number[4.03 倍]，H200 达 2.67 倍。
-    ],
-
-    [#text(size: 6.2pt, fill: rgb("#465D73"))[课题二第 16 页。最右列与最左列的采样加速比分别为 0.755 和 1.114。]],
-    [#text(size: 6.2pt, fill: rgb("#465D73"))[Qwen2.5-7B，BF16，128 路并发。910B 使用占位权重和合成输入。]],
-  )
-  #v(5pt)
-  #set text(size: 6.2pt, fill: rgb("#465D73"))
-  #text(weight: "bold")[实验口径] #h(4pt) 课题二第 17 页为 910C 训练实验。推理对比见 MLAfication（AAAI 2027 录用）表 10、11，按同卡 GQA 吞吐归一化。
-]
+// 课题二第 16–17 页及 MLAfication 表 10、11。PPT 中正文与相对吞吐加速比表均可编辑。
+#nav.shell({
+  nav.put(0, 0, image("佐证/后训练采样加速.pdf", width: 100%))
+  nav.put(41, 516, link("https://www.usenix.org/system/files/nsdi26-gao-wei.pdf#page=4", box(width: 212*nav.u, height: 19*nav.u)))
+  nav.panel(890, 510, 55, 20, white)
+  nav.label(893, 510, 48, 16, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
+})
 
 // 课题四原稿的双栏图表及论文区。双卡时延与四卡吞吐来自独立实验。
 #brief.slide([
@@ -610,54 +563,6 @@
 ]
 
 
-
-// 原图取自课题组的生命科学计算页。红框对应 AMix-2 表 1 和 Trion-1 表 4 中的 ProDVa 行。
-#let protein-fig(name, width: 100%, height: auto) = image(
-  "佐证/蛋白质模型评测/" + name + ".png", width: width, height: height, fit: "contain", alt: name)
-#brief.slide([科学领域应用｜蛋白质生成模型与评测基准])[
-  #set par(leading: 4pt, spacing: 0pt)
-  #set block(spacing: 0pt)
-  #text(size: 10.3pt, weight: "bold", fill: rgb("#181F6D"))[浦江国家实验室的 #result-number[AMix-2] 和 #result-number[Trion-1] 均以 ProDVa 为对照模型，并采用 PDFBench 的评测方法。]
-  #v(9pt, weak: false)
-  #set text(size: 9.3pt, fill: rgb("#29374A"))
-  #let caption(t) = align(center, text(size: 8.6pt, weight: "bold", fill: rgb("#181F6D"), t))
-  #let paper(name, data, offset, mark-height) = grid(
-    rows: (auto, auto, auto), row-gutter: 1pt,
-    protein-fig(name + "论文"),
-    protein-fig(data + "表头"),
-    block(width: 100%, height: if name == "AMix-2" { 40.4pt } else { 41.9pt })[
-      #protein-fig(data + "数据")
-      #place(top + center, dy: offset, rect(width: 99%, height: mark-height, stroke: 0.8pt + rgb("#E1181E")))
-    ],
-  )
-  #grid(
-    columns: (181pt, 1fr, 1fr), column-gutter: 12pt, align: horizon,
-    grid(columns: (1fr,), row-gutter: 8pt,
-      [#text(size: 10pt, weight: "bold", fill: rgb("#174995"))[#result-number[PDFBench]　评测基准（ICML 2026）]],
-      [ProteinBench 覆盖多类任务，PDFBench 聚焦功能引导的蛋白质设计。],
-      [团队用 16 项指标评测 8 个模型。AMix-2 借鉴其任务和指标，Trion-1 用其代码评估序列可折叠性。],
-    ),
-    [#protein-fig("关键词引导", height: 88pt)
-     #v(3pt, weak: false)
-     #caption[关键词引导]],
-    [#protein-fig("功能描述引导", height: 88pt)
-     #v(3pt, weak: false)
-     #caption[功能描述引导]],
-  )
-  #v(6pt, weak: false)
-  #line(length: 100%, stroke: 0.55pt + rgb("#B8C8DC"))
-  #v(6pt, weak: false)
-  #grid(
-    columns: (181pt, 1fr, 1fr), column-gutter: 12pt, align: horizon,
-    grid(columns: (1fr,), row-gutter: 8pt,
-      [#text(size: 10pt, weight: "bold", fill: rgb("#174995"))[#result-number[ProDVa]　生成模型（NeurIPS 2025）]],
-      [项目团队提出动态蛋白质词表，让模型根据功能描述生成候选蛋白质序列。],
-      [同类模型包括 ProteinDT 和 Pinal。右图红框标出两项研究中 ProDVa 的序列重复率。],
-    ),
-    paper("AMix-2", "AMix-2表1", 18.4pt, 8.9pt),
-    paper("Trion-1", "Trion-1表4", 26.6pt, 6.4pt),
-  )
-]
 
 // 1CRN 和 1UBQ 为公开参考结构。材料实验保留协作者提供的界面和指标。
 #brief.slide([科学领域应用｜生命科学与材料科学])[
