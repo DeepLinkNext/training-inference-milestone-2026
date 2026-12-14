@@ -280,16 +280,25 @@
 // 科研问答据课题四第 13 页；DeepSWE 轨迹吞吐据课题五第 16 页图 5(a)。
 #brief.slide([集成成果（一）：书生 A1.5 智能体模型推理])[
   #set par(spacing: 4pt)
-  #text(size: 12pt, weight: "bold", fill: colors.navy)[书生 A1.5 能将科研问题拆成子任务，调度多个智能体并行调研，再核验结果。]
-  #v(3pt)
-  #text(size: 10.8pt)[针对文献调研、科学问答等应用，测试长回答生成和多轮交互时的输出吞吐。]
-  #v(3pt)
-  #text(size: 9.2pt, fill: colors.navy)[两套引擎在同一台双卡昇腾 910B2 服务器上运行，均采用 BF16 精度和双卡张量并行。]
-  #v(2pt)
-  #text(size: 9.0pt)[两组测试均以开源推理引擎 #text(weight: "bold", fill: colors.navy)[vLLM 0.30.0]（#link("https://github.com/vllm-project/vllm/releases/tag/v0.30.0")[#text(weight: "bold", fill: colors.navy)[2026 年 9 月 22 日]]发布）和 #text(weight: "bold", fill: colors.navy)[vLLM-Ascend 0.30.0]（#link("https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0")[#text(weight: "bold", fill: colors.navy)[10 月 29 日]]发布）为基线。]
-  #v(2pt)
-  #text(size: 9.0pt)[截至 #text(weight: "bold", fill: colors.navy)[2026 年 11 月 20 日]，两组测试已完成，距两个版本发布均#text(weight: "bold", fill: colors.navy)[不足三个月]。]
-  #v(9pt)
+  #text(size: 11.65pt, weight: "bold", fill: colors.navy)[书生 A1.5 能把科研问题拆成子任务，让多个智能体并行查阅文献、核验答案。]
+  #v(6pt)
+  #block(width: 100%, fill: rgb("#EDF3F9"), inset: 0pt)[
+    #set text(size: 8.65pt, fill: rgb("#374553"))
+    #let heading(t) = text(size: 8.95pt, weight: "bold", fill: colors.navy, t)
+    #let divider = 0.6pt + rgb("#C4D3E3")
+    #grid(
+      columns: (31.1%, 22.8%, 19%, 27.1%),
+      rows: (18pt, 14.6pt, 18pt),
+      align: (x, y) => (if x == 3 {center} else {left}) + horizon,
+      inset: (x, y) => (left: if x == 3 {0pt} else if x == 2 {3.5pt} else {9pt}, top: if y == 0 {2pt} else {0pt}, bottom: if y == 2 {3pt} else {0pt}),
+      grid.vline(x: 1, stroke: divider), grid.vline(x: 3, stroke: divider),
+      heading[测试环境], heading[开源基线], heading[发布日期], heading[从基线发布到测试完成],
+      [同一台双卡昇腾 910B2 服务器], [vLLM 0.30.0], link("https://github.com/vllm-project/vllm/releases/tag/v0.30.0")[2026 年 9 月 22 日],
+      grid.cell(rowspan: 2, inset: (bottom: 4pt))[#text(weight: "bold", size: 13pt, fill: rgb("#BE2226"))[均不足 3 个月]],
+      [BF16 精度，双卡张量并行], [vLLM-Ascend 0.30.0], link("https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0")[2026 年 10 月 29 日],
+    )
+  ]
+  #v(6pt)
   #grid(columns: (1.09fr, 1fr), column-gutter: 16pt,
     [
       #text(size: 11pt, weight: "bold", fill: colors.navy)[科研问答｜38 道题，4 路并发]
