@@ -379,9 +379,7 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  国产万卡训练还面临两类可靠性挑战。单卡算错可能#result-number[没有告警]，单个慢节点就能#result-number[拖慢整组训练]。 \
-  项目复用前向计算和反向重计算的结果检测静默错误，平均校验开销#result-number[约为 2%]（OSDI 2026）。 \
-  同组 14 个减速案例中，项目通过跨进程比对定位了 #result-number[12 例]，Meta Dynolog 定位了 5 例。
+  国产卡的两类难关：#result-number[静默数据损坏]（算错不报错）、#result-number[慢节点]（拖慢全局），直接影响万卡训练稳定性。
 
   #v(8pt)
   #set par(leading: 3pt, spacing: 4pt)
@@ -393,46 +391,39 @@
     row-gutter: 4pt,
 
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[静默错误检测｜复用训练中的校验点]
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[静默数据损坏检测｜复用训练自带校验点]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
-      逐位比对前向计算与反向重计算的校验值
+      逐位比对前向与重计算的校验值
     ],
     [
       #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[慢节点诊断｜区分慢进程与等待进程]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
-      提高可疑进程的采样频率，找出最先变慢的进程
+      比对各进程的运行记录，找出最先变慢的进程
     ],
 
-    evidence("静默错误双路径校验.png", 105pt, "逐位比对前向计算与反向重计算的校验值"),
-    evidence("LOOP在线分布式诊断架构.png", 105pt, "提高可疑进程的采样频率，找出最先变慢的进程"),
+    evidence("静默错误双路径校验.png", 105pt, "逐位比对前向与重计算的校验值"),
+    evidence("LOOP在线分布式诊断架构.png", 105pt, "比对各进程的运行记录，找出最先变慢的进程"),
 
     [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[字节跳动生产集群动态采样开销为 0.86%]
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[平均校验开销约 2%（OSDI 2026）]
       #v(3pt)
-      监测 3,500 万 GPU 小时，检出 #result-number[18 起]静默错误。
+      字节跳动生产集群：动态采样 0.86%；#linebreak()3,500 万 GPU 小时检出 #result-number[18 起]静默错误。
     ],
     [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同组案例中，定位到进程或主机的比例]
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同组 14 例减速案例定位 #result-number[12 例]]
       #v(3pt)
-      本项目 #result-number[85.7%]，Meta Dynolog 为 35.7%。
+      本项目 #result-number[85.7%]，Meta Dynolog 35.7%。
     ],
-
-    [
-      #set text(size: 6.2pt, fill: rgb("#465D73"))
-      #link("https://www.usenix.org/system/files/osdi26-lei.pdf#page=11")[70B 和 268B 模型的行校验、行列联合校验平均开销分别低于 1.61% 和 2.35%。]
-    ],
-    [#text(size: 6.2pt, fill: rgb("#465D73"))[课题五第 9 页，同组 14 例自测。以定位到进程或主机（D3 及以上）为准。]],
   )
   #v(4pt)
   #set text(size: 6.2pt, fill: rgb("#465D73"))
   #pdf.attach("diagnosis-cases.png", read("佐证/慢进程诊断案例对照.png", encoding: none),
     mime-type: "image/png",
     description: "课题五第 9 页原图。按列统计 D3 和 D4 即可复核定位数，图顶为减速检出数。")
-  #text(weight: "bold")[相关工作] #h(4pt)
-  #link("https://ppopp25.sigplan.org/details/PPoPP-2025-Main-Conference-1/21/ATTNChecker-Highly-Optimized-Fault-Tolerant-Attention-for-Large-Language-Model-Train")[美国俄勒冈大学、太平洋西北国家实验室与威廉与玛丽学院提出 ATTNChecker（PPoPP 2025）[1]。] #h(5pt)
-  #link("https://arxiv.org/abs/2410.11720")[注意力检错与纠错的平均开销为 7%，与本项目分属不同实验。]
+  #text(weight: "bold")[同类工作] #h(4pt)
+  #link("https://ppopp25.sigplan.org/details/PPoPP-2025-Main-Conference-1/21/ATTNChecker-Highly-Optimized-Fault-Tolerant-Attention-for-Large-Language-Model-Train")[ATTNChecker（PPoPP 2025）[1]，平均开销 7%（不同实验）。]
   #v(2pt)
   #text(size: 6.2pt, fill: rgb("#465D73"))[[1] Yuhang Liang, et al. ATTNChecker: Highly-Optimized Fault Tolerant Attention for Large Language Model Training. PPoPP 2025.]
 ]
