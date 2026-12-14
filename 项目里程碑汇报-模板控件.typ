@@ -4,7 +4,6 @@
 #import "theme/lib.typ" as brief
 #import "theme/课题一/导航页.typ" as nav
 #import "插图/项目研究方案与课题设置.typ" as scheme
-#import "插图/技术成果布局.typ" as tech
 
 #let colors = brief.color-scheme("pvisor")
 #let config = brief.preset(colors: "pvisor", style: "pvisor", control-shape: "rounded", takeaway-position: "inline")
@@ -33,7 +32,7 @@
 #nav.chapter(1)
 
 // 左图取自用户所给参考页的《人民日报》头版剪报，按报纸原版核对报道日期和版次。
-#brief.slide([项目背景｜高端芯片与基础软件需要协同攻关])[
+#brief.slide([项目背景｜国产芯片与基础软件需要协同攻关])[
   #grid(columns: (0.88fr, 1.25fr), gutter: 11pt, align: horizon,
     [
       #evidence("人民日报20250427头版报道节选.png", 166pt, "2025 年 4 月 27 日《人民日报》头版剪报，含报头、日期及关于中央政治局第二十次集体学习的报道。")
@@ -71,10 +70,10 @@
     fig("OpenAI-Navier-Stokes原图.png", "OpenAI 原图：涡旋向内盘旋并沿轴向拉伸。"),
     fig("OpenAI-标准模型格点原图.png", "OpenAI 原图：三种格距下的费米子相位变化及其修正。"),
     fig("书生S2-Ghys猜想人机协同推演原图.png", "上海人工智能实验室原图，展示多轮人机交互及各轮递归求解结构。"),
-    caption([涡旋向内盘旋并沿轴向拉伸]), caption([三种格距下的费米子相位修正]), caption([书生 S2 的多轮推演与问题分解]),
+    caption([涡旋向内盘旋并沿轴向拉伸]), caption([三种格距下的费米子相位修正]), caption([#result-number[书生 S2] 的多轮推演与问题分解]),
     [OpenAI 内部模型证明，在特定光滑外力作用下，三维不可压缩流体可从静止演化到局部速度无界。],
     [物理学家 Nathaniel Craig 与 GPT-6 Astra 合作，为有限格距上的手征费米子构造了规范不变的测度。连续时空极限仍待研究。],
-    [上海 AI 实验室的书生 Intern-S2 分解命题，大湾区大学许地生教授与张洁松筛选思路并反馈，解决了悬而未决 #result-number[30 余年] 的数学难题。],
+    [上海 AI 实验室的#result-number[书生 Intern-S2] 分解命题，大湾区大学许地生教授与张洁松筛选思路并反馈，解决了悬而未决 #result-number[30 余年] 的数学难题。],
     date([26年 9 月公开 Lean 证明]), date([26年 11 月公开人机协作的推导过程。]), date([2026 年 10 月公布，已形式化验证。]))
 ]
 
@@ -124,7 +123,7 @@
 
 
 
-// 实施方案第 14 页，按项目汇报要求重绘。六类应用为规划方向。
+// 实施方案第 14 页，按项目汇报要求重绘。示范应用方向与国产算力按汇报口径简示。
 
 #brief.slide([课题拆解])[
   #opening[四个研发课题提供预训练、后训练、仿真环境和推理能力，由课题五集成。]
@@ -148,88 +147,9 @@
     ])
 ]
 
-// “成果”列沿用项目任务书的成果名称。同页相邻指标共享成果单元格。
-#let test-extract(conclusion, first-label, second-label, first, second) = {
-  v(6pt)
-  grid(columns: (1.04fr, 2fr), column-gutter: 13pt, align: left + horizon,
-    grid(columns: (1fr,), row-gutter: 4pt, align: left + top,
-      text(size: 10pt, weight: "semibold", fill: colors.navy)[第三方测试结果],
-      text(size: 9.2pt, conclusion)),
-    grid(columns: (1fr, 1fr), column-gutter: 10pt, row-gutter: 3pt, align: center + horizon,
-      first, second,
-      ..(first-label, second-label).map(label => text(size: 8.5pt, fill: rgb("#41536B"), label))))
-}
-#let milestone-table(row-padding, body-size: 9.5pt, widths: (1.07fr, 0.99fr, 1.76fr, 2.05fr), ..cells) = {
-  set text(size: body-size)
-  set par(leading: 0.36em)
-  block(width: 100%, radius: 5pt, clip: true, stroke: 0.4pt + colors.border, table(columns: widths,
-    align: left + horizon, inset: (x: 4pt, y: row-padding),
-    stroke: 0.4pt + colors.border,
-    fill: (x,y) => if y == 0 { colors.navy } else if x == 0 { colors.pale },
-    table.header(..([成果], [指标], [里程碑要求], [完成情况]).map(it =>
-      table.cell(inset: (x: 4pt, y: 3pt), text(fill: white, weight: "bold", it)))),
-    ..cells.pos()))
-}
-#let outcome(n, name) = table.cell(rowspan: n, text(weight: "medium", fill: colors.navy, name))
-#let pretrain = [面向国产算力的大模型预训练系统]
-#let rl = [面向国产算力的大模型强化学习后训练框架]
-#let env = [面向多模态与智能体的大模型后训练仿真环境服务系统]
-#let inference = [面向国产硬件极致性能优化的推理引擎]
-
-// 依据：项目任务书正文第 6–10 页，课题一第 8、12–15 页。
-#brief.slide([项目进展｜大模型预训练])[
-  #text(size: 11.4pt, weight: "bold", fill: colors.navy)[国产算力支持千亿参数 Intern S2 预训练，万卡 MoE 训练持续超过 2 EFLOPS。]
-  #v(8pt)
-  #milestone-table(7pt,
-    outcome(3, pretrain), [1.1 模型支持能力], [在国产算力上支持 #result-number[1 款千亿参数]大语言模型预训练。], [曙光 8000 已支持#result-number[千亿参数] Intern S2 系列预训练。],
-    [1.2 集群规模与算力效率], [完成 MoE 模型关键技术验证。], [万亿参数 MoE 在 #result-number[12,288] 张国产卡上持续超过 #result-number[2 EFLOPS]，模型算力利用率（MFU）为 #result-number[35%]。],
-    [1.3 稳定性与可靠性], [完成快速检查点关键技术研究。], [128 卡千亿参数试验中，检查点写出时间缩短 #result-number[30.89%]。],
-  )
-  #test-extract([128 张海光卡上，Intern S2-173B 连续训练 500 步无跳步。188B 模型检查点写入耗时缩短 #result-number[30.89%]。],
-    [Intern S2-173B 训练损失曲线], [检查点写入 · 32.434 秒 → 22.416 秒],
-    evidence("测试记录-预训练损失.png", 49pt, "Intern S2-173B 连续训练 500 步的损失曲线"),
-    evidence("测试记录-检查点写入.png", 49pt, "检查点平均写入耗时由 32.434 秒降至 22.416 秒"))
-]
-
-// 指标 2.1–2.4 采用课题三的版式。表格和文字在 PowerPoint 第 10、11 页可编辑。
-// 佐证取自 STS426342 课题二 12 月 14 日截图补充稿，成本与 MFU 按三次运行统计。
-#nav.shell(image("佐证/强化学习后训练-指标验证.pdf", page: 1, width: 100%))
-#nav.shell(image("佐证/强化学习后训练-指标验证.pdf", page: 2, width: 100%))
-
-// 课题三、四的原始 PDF 带有固定页码。保留原稿，用当前页和总页数更新页脚。
-#let collaborator-page(index, file: "佐证/智能体仿真环境与科学应用-三页修订.pdf") = nav.shell({
-  nav.put(0, 0, image(file, page: index, width: 960*nav.u))
-  nav.panel(868, 508, 55, 20, white)
-  nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
-})
-
-// 项目进展｜智能体仿真环境。采用协作者修订页，保留原表格、实证截图及图注。
-#collaborator-page(1)
-
-// 项目进展｜国产硬件推理引擎。演示稿保留可编辑表格。
-#collaborator-page(1, file: "佐证/课题四-推理引擎里程碑指标.pdf")
-
-// 课题五第 5、18 页。两组截图分别摘自第三方验收测试表 4.1.2.5.1-1、4.1.2.5.1-2。
-// 指标 5.2 以使用单位的应用证明为依据。
-#let platform-progress = (
-  title: "项目进展｜统一训推平台",
-  summary: "统一训推平台的 |3 个核心模块|均通过 Alpha 内测并在内部开源，已出具 |1 份应用证明|。",
-  rows: (
-    ("成果", "指标", "里程碑要求", "完成情况"),
-    ("面向国产芯片环境的统一训推平台设计", "5.1 开源与生态建设",
-      "核心模块完成 Alpha 内测并在内部开源。",
-      "通信、存储、调试 |3 个模块|均通过安装和功能测试。\n|3 个仓库|的源码、版本标签和许可证均通过核验。"),
-    ("", "5.2 行业落地示范", "启动 |1 个|典型场景的试点验证。", "已出具 |1 份|应用证明。"),
-  ),
-  modules: (
-    ("Pulsing", "通信", "双向请求与响应测试|通过|"),
-    ("Persisting", "存储", "训练轨迹与工具调用查询测试|通过|"),
-    ("probing", "调试", "外部表操作与启动自检|通过|"),
-  ),
-)
-#nav.shell({
-  let data = platform-progress
-  [#metadata(data) <platform-progress>]
+// 预训练和统一训推平台共用结论栏、四列指标表和三栏测试记录。
+#let progress-page(data, heights, widths: (134,143,248,355), tag: "platform") = nav.shell({
+  if tag == "pretrain" { [#metadata(data) <pretrain-progress>] } else { [#metadata(data) <platform-progress>] }
   let u = nav.u
   let navy = rgb("#172071")
   let ink = rgb("#263443")
@@ -247,13 +167,13 @@
   label(53,68,856,26,15,rich(data.summary))
   nav.put(40,98,{
     set par(leading:5*u,justify:false)
-    table(columns:(134*u,143*u,248*u,355*u), rows:(25*u,81*u,62*u),
+    table(columns:widths.map(w => w*u), rows:heights.map(h => h*u),
       inset:(x:6*u,y:2*u), stroke:0.7*u+rule,
       align:(col,row)=>(if col==0 {center} else {left})+horizon,
       fill:(col,row)=>if row==0 {navy} else if col==0 {tint} else {white},
       ..data.rows.enumerate().map(((r,row))=>row.enumerate().map(((c,value))=>{
         if value!="" {
-          table.cell(rowspan:if (r,c)==(1,0) {2} else {1},
+          table.cell(rowspan:if (r,c)==(1,0) {data.rows.len() - 1} else {1},
             text(size:(if r==0 or c < 2 {12.5} else {12})*u,
               fill:if r==0 {white} else if c < 2 {navy} else {ink},
               weight:if r==0 or c < 2 {"bold"} else {"regular"},value.split("\n").map(rich).join(linebreak())))
@@ -261,18 +181,108 @@
       })).flatten().filter(it=>it!=none))
   })
   nav.put(40,274,rect(width:880*u,height:231*u,radius:3*u,fill:rgb("#F7F9FC"),stroke:0.8*u+rgb("#B7C6E3")))
-  label(40,274,880,23,11.5,[指标 5.1｜第三方测试结果（上为 Alpha 内测，下为内部开源核验）],centered:true,bg:rgb("#E8EDF6"))
-  for (i,(name,role,caption)) in data.modules.enumerate() {
+  label(40,274,880,23,11.5,data.evidence-title,centered:true,bg:rgb("#E8EDF6"))
+  for (i,(heading,figures,caption)) in data.tests.enumerate() {
     let x = 47+291*i
-    label(x,302,284,21,11.5,role+"模块｜"+name,centered:true,bg:navy,fg:white)
-    for (part,y,h) in (("内测",327,77),("开源",407,65)) {
-      nav.put(x+3,y,image("佐证/平台"+part+"-"+name+".png",width:278*u,height:h*u,fit:"contain",alt:name+part+"测试记录"))
+    label(x,302,284,21,11.5,heading,centered:true,bg:navy,fg:white)
+    if type(figures) == str {
+      nav.panel(x,323,284,176,white)
+      nav.put(x+16,323,block(width:252*u,height:176*u,align(left+horizon,{
+        set text(size:14*u,fill:ink)
+        set par(leading:7*u)
+        figures.split("\n").map(rich).join(v(12*u))
+      })))
+    } else {
+      for (file,description,y,h) in figures {
+        nav.put(x+3,y,image("佐证/"+file,width:278*u,height:h*u,fit:"contain",alt:description))
+      }
+      label(x,476,284,23,11,rich(caption),centered:true,bg:tint,fg:ink,bold:false)
     }
-    label(x,476,284,23,11,rich(caption),centered:true,bg:tint,fg:ink,bold:false)
   }
   nav.put(831,514,block(width:89*u,align(right,text(size:11.5*u,fill:rgb("#586A87"),
     context [#counter(page).display() / #counter(page).final().first()]))))
 })
+
+// 项目任务书正文第 6–10 页，课题一第 8、12–15 页。保留原页的两张测试记录。
+#let pretrain-progress = (
+  title: "项目进展｜大模型预训练",
+  summary: "128 卡千亿参数实验中，超稀疏 MoE 模型训练吞吐提升 |26.10%|。",
+  rows: (
+    ("成果", "指标", "里程碑要求", "完成情况"),
+    ("面向国产算力的\n大模型预训练系统", "1.1 模型支持能力",
+      "在国产算力上支持 |1 款千亿参数|大语言模型预训练。",
+      "曙光 8000 已支持|千亿参数| Intern S2 系列预训练。"),
+    ("", "1.2 集群规模与算力效率",
+      "完成 MoE 模型关键技术验证。",
+      "万亿参数 MoE 在 |12,288| 张国产卡上\n持续超过 |2 EFLOPS|，模型算力利用率（MFU）为 |35%|。"),
+    ("", "1.3 稳定性与可靠性",
+      "完成快速检查点关键技术研究。",
+      "128 卡千亿参数试验中，检查点写出时间缩短 |30.89%|。"),
+  ),
+  evidence-title: "第三方测试结果",
+  tests: (
+    ("测试概况", "128 张海光卡上，Intern S2-173B 连续训练 |500 步|无跳步。\n188B 模型检查点写入耗时缩短 |30.89%|。", ""),
+    ("Intern S2-173B 训练损失曲线", (("测试记录-预训练损失.png", "Intern S2-173B 连续训练 500 步的损失曲线", 327, 145),), "连续训练 |500 步|无跳步"),
+    ("188B 模型检查点写入", (("测试记录-检查点写入.png", "检查点平均写入耗时由 32.434 秒降至 22.416 秒", 327, 145),), "检查点写入耗时 |32.434 秒 → 22.416 秒|"),
+  ),
+)
+#progress-page(pretrain-progress, (25,45,53,45), widths: (134,158,233,355), tag: "pretrain")
+
+// 指标 2.1–2.4 采用课题三的版式。表格和文字在 PowerPoint 第 10、11 页可编辑。
+// 佐证取自 STS426342 课题二 12 月 14 日截图补充稿，成本与 MFU 按三次运行统计。
+#for n in (1, 2) {
+  nav.shell({
+    nav.put(0, 0, image("佐证/强化学习后训练-指标验证.pdf", page: n, width: 100%))
+    nav.panel(882, 509, 42, 19, white)
+    nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
+  })
+}
+
+// 课题三、四的原始 PDF 带有固定页码。保留原稿，用当前页和总页数更新页脚。
+#let collaborator-page(index, file: "佐证/智能体仿真环境与科学应用-三页修订.pdf") = nav.shell({
+  nav.put(0, 0, image(file, page: index, width: 960*nav.u))
+  nav.panel(868, 508, 55, 20, white)
+  nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
+})
+
+// 项目进展｜智能体仿真环境。采用协作者修订页，保留原表格、实证截图及图注。
+#collaborator-page(1)
+
+// 底图取自课题四原稿，摘要、4.1 完成情况及页码在此排版。
+#nav.shell({
+  nav.put(0, 0, image("插图/课题四-指标表与验收记录.pdf", width: 960*nav.u))
+  nav.label(54, 68, 858, 26, 14, [按主责单位建议选用 Qwen3.5-35B-A3B，在两张昇腾 910B2 上测试，DLEngine #result-number[四项指标均达标]。], align-to: left, fill: rgb("#172071"))
+  nav.label(570, 122, 344, 37, 11.4, [DLEngine 每卡有效算力下界为 18.657 TFLOP/s，同工况参考上界为 19.340 TFLOP/s。], align-to: left, fill: rgb("#263443"), bold: false)
+  nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
+})
+
+// 课题五第 5、18 页。两组截图分别摘自第三方验收测试表 4.1.2.5.1-1、4.1.2.5.1-2。
+// 指标 5.2 以使用单位的应用证明为依据。
+#let platform-progress = (
+  title: "项目进展｜统一训推平台",
+  summary: "统一训推平台的 |3 个核心模块|均通过 Alpha 内测并在内部开源，已出具 |1 份应用证明|。",
+  rows: (
+    ("成果", "指标", "里程碑要求", "完成情况"),
+    ("面向国产芯片环境的统一训推平台设计", "5.1 开源与生态建设",
+      "核心模块完成 Alpha 内测并在内部开源。",
+      "通信、存储、调试 |3 个模块|均通过安装和功能测试。\n|3 个仓库|的源码、版本标签和许可证均通过核验。"),
+    ("", "5.2 行业落地示范", "启动 |1 个|典型场景的试点验证。", "已出具 |1 份|应用证明。"),
+  ),
+  evidence-title: "指标 5.1｜第三方测试结果（上为 Alpha 内测，下为内部开源核验）",
+  modules: (
+    ("Pulsing", "通信", "双向请求与响应测试|通过|"),
+    ("Persisting", "存储", "训练轨迹与工具调用查询测试|通过|"),
+    ("probing", "调试", "外部表操作与启动自检|通过|"),
+  ),
+)
+#progress-page(platform-progress + (
+  tests: platform-progress.modules.map(((name,role,caption)) => (
+    role+"模块｜"+name,
+    (("平台内测-"+name+".png",name+"内测测试记录",327,77),
+     ("平台开源-"+name+".png",name+"开源测试记录",407,65)),
+    caption,
+  )),
+), (25,81,62))
 
 #nav.chapter(2)
 
@@ -302,7 +312,7 @@
         align: center + horizon, inset: 0.5pt,
         fill: (x,y) => if y == 0 { colors.navy } else if x == 3 { rgb("#EFF4F9") } else { white },
         stroke: (x,y) => 0.5pt + rgb("#CAD7E5"),
-        ..([输出长度\ （词元）], [vLLM 0.30.0\ （词元/秒）], [DLEngine\ （词元/秒）], [吞吐提升\ （相对 vLLM）]).map(h => text(size:8.6pt,weight:"bold",fill:white,h)),
+        ..([输出长度\ （词元）], [vLLM\ （词元/秒）], [DLEngine\ （词元/秒）], [吞吐提升\ （相对 vLLM）]).map(h => text(size:8.6pt,weight:"bold",fill:white,h)),
         [8,192], [124.58], [158.28], [#result-number[+27.08%]],
         [16,384], [117.54], [146.84], [#result-number[+24.92%]],
       )
@@ -318,16 +328,112 @@
 
 // 课题二汇报第 22、25、26 页及 Sage S2.1 Flash 技术报告图 1、附录 A。
 // PowerPoint 中的头像、署名节选、评测图及框架贡献表可分别编辑。
-#nav.shell(image("佐证/书生S2.1-研发与端砚集成.pdf", width: 100%))
+#nav.shell({
+  nav.put(0, 0, image("佐证/书生S2.1-研发与端砚集成.pdf", width: 100%))
+  nav.panel(895, 510, 50, 22, white)
+  nav.label(893, 510, 48, 16, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
+})
 
-#let reserve-summary(problem, method, finding) = {
-  let tag(label) = brief.chip(label, accent: colors.navy, size: 9.5pt)
-  set text(size: 10.8pt)
-  grid(columns: (auto, 1fr), column-gutter: 7pt, row-gutter: 2pt, align: left + horizon,
-    tag([难点]), problem, tag([方法]), method,
-    grid.cell(align: left + top, tag([结论])), finding)
-  v(5pt)
-}
+// 课题一《课题1-训练部分》第 1 页。八万卡为最大训练规模，性能对比采用 12,288 卡。
+#brief.slide([
+  技术成果（一）：国产万卡工程实践 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[MoE 训练性能优化]
+])[
+  #set text(size: 10.8pt)
+  #set par(leading: 7pt)
+
+  #text(size: 9.4pt)[在 12,288 卡上，模型算力利用率（MFU）由 29.8%（业界主流开源训练框架 Megatron 曙光适配版）提升至 #result-number[34.2%]。] \
+  成果发表于 #result-number[SC 2026]，获 #result-number[2026 中国算力大会最佳论文奖]，相关代码已合入 DeepLink Next。
+
+  #v(15pt)
+  #set par(leading: 3pt, spacing: 4pt)
+  #set block(spacing: 4pt)
+  #set text(fill: rgb("#173D5A"), weight: "bold")
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 12.5pt,
+    row-gutter: 6pt,
+
+    [超稀疏 MoE 模型的多卡训练性能],
+    [曙光 8000 支撑万亿参数 MoE 训练],
+
+    [
+      #text(size: 7.4pt)[128 至 12,288 卡的训练总算力对比（BGL 为本项目）]
+      #v(2pt)
+      #evidence("MoE多卡训练性能对比.png", 140pt, "128 至 12,288 卡下三种训练方案的总算力对比")
+    ],
+    [
+      #text(size: 7.4pt)[12,288 卡训练万亿参数模型，持续算力达 #result-number[2.012 EFLOPS]]
+      #v(2pt)
+      #evidence("曙光8000集群.jpg", 140pt, "曙光 8000 集群")
+    ],
+    [#text(size: 7.05pt)[平均训练吞吐量比 Megatron-Kuai #result-number[高 14%]，比 AdaPipe #result-number[高 13%]。]],
+    [#text(size: 7.4pt)[项目完成#result-number[三次独立万卡实验]，最大训练规模达#result-number[八万卡]。]],
+  )
+]
+
+// ATTNChecker 的开销来自该论文的四模型实验，未与本项目做同条件对测。
+// 左图取自课题一，右图取自课题五第 9 页。两项工具验证与万卡训练实验独立。
+#brief.slide([
+  技术成果（一）：国产万卡工程实践 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[训练可靠性保障]
+])[
+  #set text(size: 10.8pt)
+  #set par(leading: 7pt)
+
+  国产万卡训练还面临两类可靠性挑战。单卡算错可能#result-number[没有告警]，单个慢节点就能#result-number[拖慢整组训练]。 \
+  项目复用前向计算和反向重计算的结果检测静默错误，平均校验开销#result-number[约为 2%]（OSDI 2026）。 \
+  同组 14 个减速案例中，项目通过跨进程比对定位了 #result-number[12 例]，Meta Dynolog 定位了 5 例。
+
+  #v(8pt)
+  #set par(leading: 3pt, spacing: 4pt)
+  #set block(spacing: 4pt)
+  #set text(size: 9pt, fill: rgb("#18263A"))
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 12.5pt,
+    row-gutter: 4pt,
+
+    [
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[静默错误检测｜复用训练中的校验点]
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+      #v(4pt)
+      逐位比对前向计算与反向重计算的校验值
+    ],
+    [
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[慢节点诊断｜区分慢进程与等待进程]
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+      #v(4pt)
+      提高可疑进程的采样频率，找出最先变慢的进程
+    ],
+
+    evidence("静默错误双路径校验.png", 105pt, "逐位比对前向计算与反向重计算的校验值"),
+    evidence("LOOP在线分布式诊断架构.png", 105pt, "提高可疑进程的采样频率，找出最先变慢的进程"),
+
+    [
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[字节跳动生产集群动态采样开销为 0.86%]
+      #v(3pt)
+      监测 3,500 万 GPU 小时，检出 #result-number[18 起]静默错误。
+    ],
+    [
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同组案例中，定位到进程或主机的比例]
+      #v(3pt)
+      本项目 #result-number[85.7%]，Meta Dynolog 为 35.7%。
+    ],
+
+    [
+      #set text(size: 6.2pt, fill: rgb("#465D73"))
+      #link("https://www.usenix.org/system/files/osdi26-lei.pdf#page=11")[70B 和 268B 模型的行校验、行列联合校验平均开销分别低于 1.61% 和 2.35%。]
+    ],
+    [#text(size: 6.2pt, fill: rgb("#465D73"))[课题五第 9 页，同组 14 例自测。以定位到进程或主机（D3 及以上）为准。]],
+  )
+  #v(4pt)
+  #set text(size: 6.2pt, fill: rgb("#465D73"))
+  #pdf.attach("diagnosis-cases.png", read("佐证/慢进程诊断案例对照.png", encoding: none),
+    mime-type: "image/png",
+    description: "课题五第 9 页原图。按列统计 D3 和 D4 即可复核定位数，图顶为减速检出数。")
+  #text(weight: "bold")[相关工作] #h(4pt)
+  #link("https://ppopp25.sigplan.org/details/PPoPP-2025-Main-Conference-1/21/ATTNChecker-Highly-Optimized-Fault-Tolerant-Attention-for-Large-Language-Model-Train")[美国俄勒冈大学、太平洋西北国家实验室与威廉与玛丽学院提出 ATTNChecker（PPoPP 2025）。] #h(5pt)
+  #link("https://arxiv.org/abs/2410.11720")[注意力检错与纠错的平均开销为 7%，与本项目分属不同实验。]
+]
 
 #let reserve-figure(title, file, height, description) = [
   #align(center, brief.key-term(text(size: 10.3pt, title)))
@@ -335,107 +441,157 @@
   #evidence(file, height, description)
 ]
 
-#let technical-result(title, summary, columns, split:145) = {
-  let highlight(line) = line.split("|").enumerate().map(((i,t)) =>
-    if calc.odd(i) { result-number(t) } else { t }).join()
-  brief.slide(title)[
-    #reserve-summary(..summary.map(highlight))
-    #v(4pt)
-    #tech.panels(title, summary, columns, split:split)
+// 课题三动作级调度与课题五沙箱实验分别测量。内存受限时，理论密度比按 65.77 / 36.88 估算。
+#brief.slide([
+  技术成果（二）：大规模智能体仿真环境服务系统 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[仿真任务并发执行]
+])[
+  #set text(size: 10.8pt)
+  #set par(leading: 7pt)
+
+  OpenAI 用#result-number[数千个智能体]并行分析科研数据，Claude Science 让多个智能体协作研读数千篇论文。 \
+  项目研发了#result-number[大规模智能体执行系统]。Kimi K3 采用的 AgentENV v0.2.0（2026 年 9 月 3 日发布）。 \
+  项目的平均内存占用比 AgentENV #result-number[低 43.9%]，同等内存下的理论并发密度为其 #result-number[1.78 倍]。
+
+  #v(12pt)
+  #set par(leading: 3pt, spacing: 4pt)
+  #set block(spacing: 4pt)
+  #set text(size: 9pt, fill: rgb("#18263A"))
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 12.5pt,
+    row-gutter: 4pt,
+
+    [
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[集群级调度｜按动作分配算力，减少空转]
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+      #v(4pt)
+      工具调用结束后，立即将算力分配给其他任务
+    ],
+    [
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[内核级优化｜降低智能体执行的内存开销]
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+      #v(4pt)
+      等待模型回复时按需卸载内存页，回复到达后恢复
+    ],
+
+    // 图 1 为动作级调度原图。图 7 仅保留以 K8s 为基线的 AI Coding 组。
+    grid(
+      columns: 1, rows: (73pt, 39pt), row-gutter: 4pt,
+      grid(
+        columns: (1fr, 68pt), column-gutter: 7pt, align: center + horizon,
+        evidence("动作级资源复用.png", 73pt, "按工具调用分配算力，调用结束后供其他任务使用"),
+        block(width: 44pt, height: 73pt, clip: true)[
+          #place(top + left, dx: -23.5pt, dy: -4.6pt, image("佐证/轨迹耗时分解.png",
+            width: 184pt, alt: "AI Coding 任务耗时分解。Base 为基于 K8s 的环境服务，ARLT 为本项目。"))
+        ],
+      ),
+      [
+        #set text(size: 7.6pt)
+        #table(
+          columns: (0.92fr, 1fr, 1fr, 1fr, 1.2fr), align: center + horizon,
+          rows: 13pt, inset: 0pt, stroke: none,
+          fill: (_, y) => if y == 0 { rgb("#E3EBF3") } else if y == 2 { rgb("#F0F3F8") },
+          [*方案*], [*模型生成*], [*工具调用*], [*奖励计算*], [*交互空泡率*],
+          [K8s], [100 秒], [108 秒], [103 秒], [*68%*],
+          [本项目], [110 秒], [12 秒], [37 秒], [#result-number[31%]],
+        )
+      ],
+    ),
+    evidence("pVisor微虚拟机架构.png", 116pt, "等待模型回复时按需卸载内存页，回复到达后恢复"),
+
+    [
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[AI Coding｜与 Kubernetes 按轨迹调度相比]
+      #v(3pt)
+      交互空泡率从 68% 降至 #result-number[31%]，单步训练速度为其 #result-number[1.4 倍]。
+    ],
+    [
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同等并发下，两套沙箱的平均内存占用]
+      #v(3pt)
+      平均内存占用从 65.77 GiB 降至 #result-number[36.88 GiB]。
+    ],
+  )
+]
+
+// 课题二第 16–17 页。左图为固定参数扫描，右图为注意力转换。训练和单卡推理分别测量。
+#brief.slide([
+  技术成果（三）：国产芯片的推理采样加速 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[后训练采样加速]
+])[
+  #set text(size: 10.8pt)
+  #set par(leading: 7pt)
+
+  在项目的强化学习实验中，#result-number[采样占训练用时的 70% 以上]。项目按并发量调整投机解码参数。 \
+  昇腾 910C 上，Qwen3-32B 从 GQA 转为 MLA 后，训练 MFU 由约 21% 提高到 #result-number[25%]。 \
+  输入、输出各 8K 时，两端改用 MLA 后，H200 与昇腾 910B 的单卡吞吐比从 5.45∶1 降至 #result-number[3.16∶1]。
+
+  #v(8pt)
+  #set par(leading: 3pt, spacing: 4pt)
+  #set block(spacing: 4pt)
+  #set text(size: 9pt, fill: rgb("#18263A"))
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 12.5pt,
+    row-gutter: 4pt,
+
+    [
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[按并发量调整投机解码参数]
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+      #v(4pt)
+      小模型先生成候选词元，大模型一次验证多个词元
+    ],
+    [
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[压缩长序列的键值缓存]
+      #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
+      #v(4pt)
+      通过逐层蒸馏，将注意力结构从 GQA 转换为 MLA
+    ],
+
+    evidence("Rollout推测解码参数实验.png", 109pt, "小模型先生成候选词元，大模型一次验证多个词元"),
+    evidence("后训练注意力结构转换.png", 109pt, "通过逐层蒸馏，将注意力结构从 GQA 转换为 MLA"),
+
+    [
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[32 路并发时，参数选择决定采样能否加速]
+      #v(3pt)
+      与常规解码相比，最右列慢 24.5%，最左列#result-number[快 11.4%]。
+    ],
+    [
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[16K 输入与 16K 输出下的吞吐加速比]
+      #v(3pt)
+      相对 GQA，910B 达 #result-number[4.03 倍]，H200 达 2.67 倍。
+    ],
+
+    [#text(size: 6.2pt, fill: rgb("#465D73"))[课题二第 16 页。最右列与最左列的采样加速比分别为 0.755 和 1.114。]],
+    [#text(size: 6.2pt, fill: rgb("#465D73"))[Qwen2.5-7B，BF16，128 路并发。910B 使用占位权重和合成输入。]],
+  )
+  #v(5pt)
+  #set text(size: 6.2pt, fill: rgb("#465D73"))
+  #text(weight: "bold")[实验口径] #h(4pt) 课题二第 17 页为 910C 训练实验。推理对比见 MLAfication（AAAI 2027 录用）表 10、11，按同卡 GQA 吞吐归一化。
+]
+
+// 课题四原稿的双栏图表及论文区。双卡时延与四卡吞吐来自独立实验。
+#brief.slide([
+  技术成果（三）：国产芯片的推理采样加速 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[高并发推理与缓存回收]
+])[
+  #set text(size: 10.8pt)
+  #set par(leading: 7pt)
+
+  #place(top + left, dx: -41 * nav.u, dy: 81 * nav.u)[
+    #block(width: 960 * nav.u, height: 350 * nav.u, clip: true)[
+      #place(top + left, dy: -177 * nav.u,
+        image("佐证/BidKV-缓存回收与国产硬件验证.pdf", width: 960 * nav.u, height: 540 * nav.u))
+    ]
   ]
-}
+  // 在原图两条论文信息上保留可点击的链接。
+  #place(top + left, dx: 450 * nav.u, dy: 317 * nav.u,
+    link("https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210",
+      box(width: 428 * nav.u, height: 22 * nav.u)))
+  #place(top + left, dx: 450 * nav.u, dy: 341 * nav.u,
+    link("https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html",
+      box(width: 428 * nav.u, height: 45 * nav.u)))
 
-// 两次独立验证。课题一第 8、12–14 页，课题五第 8 页。
-#technical-result("技术成果（一）：国产万卡MoE模型性能优化", (
-  "万卡训练中，专家负载波动推高显存峰值，慢卡延长同步等待。",
-  "按专家负载动态重算或卸载激活值，按设备拓扑调度万卡作业并诊断慢卡。",
-  "两次独立验证：12,288 卡 MoE 训练持续超过 |2 EFLOPS|，万卡训练场通过稳定性验收。",
-), (
-  ("曙光 8000 · 万亿参数 MoE 训练",
-    ("效果","12,288 卡实测 · 模型算力利用率 |35%|",
-      ("../佐证/万卡MoE训练效率曲线.png","不同专家负载下的 MoE 训练效率曲线"))),
-  ("万卡训练场 · 稳定性验收",
-    ("效果","线性加速比 |92%|，有效训练时长占比 |100%|",
-      ("../佐证/万卡训练场验收指标.png","万卡训练场三项稳定性验收指标"))),
-))
-
-// 课题一第 16–18 页为生产部署及模型开销实测。课题五第 9 页为独立的慢进程实验。
-// 按《慢进程诊断案例对照.png》逐列统计达到 D1、D3、D4 的案例数，各行阈值递进。
-#technical-result("技术成果（二）：国产万卡训练可靠性保障", (
-  "静默错误可能引发梯度异常，甚至导致训练失败。一个慢进程就能拖慢万卡训练。",
-  "复用重计算检测静默错误，跨进程比对运行记录，定位引发同步等待的慢进程。",
-  "生产监测 |3,500 万 GPU 小时|，检出 |18 起|静默错误。对照测试中 |14 例|减速全部检出。",
-), (
-  ("静默错误检测｜保障训练正确性",
-    ("方法","70B 和 268B MoE 模型的平均校验开销为 |2.35%|",
-      ("../佐证/静默错误双路径校验.png","前向与重计算路径分别记录校验值并逐位对比")),
-    ("效果","定位 |13 张|故障 GPU，移除故障节点后新增错误减少",
-      ("../佐证/静默数据损坏生产检测曲线.png","生产运行中的累计静默错误检出曲线"))),
-  ("慢进程诊断｜找出拖慢训练的源头",
-    ("方法","16 至 1,024 卡稀疏常驻采集开销为 |1.28%–1.46%|",
-      ("../佐证/LOOP在线分布式诊断架构.png","训练进程记录、采集与查询的系统架构")),
-    ("效果","|12 例|定位到进程或主机，对照工具中最多定位 |4 例|",
-      (widths:(129,61,88,78,72), rows: (
-        ("诊断深度（例）", "本项目", "Greyhound", "XPUTimer", "Dynolog"),
-        ("检出训练减速", "14", "10", "3", "9"),
-        ("定位到进程或主机", "12", "1", "0", "4"),
-        ("查明具体故障来源", "7", "0", "0", "1"),
-      )))),
-), split: 126)
-
-// 课题二汇报第 18、19 页及 MLAfication 表 10、11。
-#nav.shell(image("佐证/Rollout加速与训练优化.pdf", width: 100%))
-
-// 沿用协作者修订稿第 2 页的六张原图及各组实验口径。
-#technical-result("技术成果（四）：大规模智能体仿真环境服务系统", (
-  "新任务的仿真环境开发效率低，智能体多轮调用工具时交互效率低。",
-  "复用数据、工具和评分组件构造任务，按轨迹长度安排推理，按动作需求分配算力。",
-  "构建环境的代码工作量节省约 |88%|，训练步最高加速 |1.5 倍|。",
-), (
-  ("仿真环境的组件化模型与自动构造",
-    ("方法","基于逆向工程自动构造仿真环境",("../佐证/仿真环境逆向构造.png","基于逆向工程自动构造仿真环境")),
-    ("效果","环境版本化拆解管理使代码工作量节省约 |88%|",("../佐证/仿真环境构造工作量.png","不同环境构造方式的代码工作量对照"))),
-  ("仿真环境服务的细粒度资源调度",
-    ("方法","动作级弹性分配与轨迹级调度",(pairs:(
-      ("../佐证/动作级资源复用.png","ARL-Tangram · 动作级资源复用"),
-      ("../佐证/轨迹级资源管理.png","Paddle · 轨迹级调度与资源管理")))),
-    ("效果","训练步最高加速 |1.5 倍|，放置吞吐达 |1.2–1.5 倍|",(pairs:(
-      ("../佐证/轨迹耗时分解.png","ARL-Tangram · 轨迹耗时分解"),
-      ("../佐证/轨迹放置吞吐.png","Paddle · Qwen3-14B 轨迹放置"))))),
-), split:135)
-
-// 课题五第 10–11 页。80 条轨迹、192 条轨迹、60 个任务为三组独立实验。
-// RoostVM 手稿表 1 含冷启动，两组最终均完成 192 条。20 分钟时 (84-47)/47 ≈ 79%。
-#technical-result("技术成果（五）：大规模智能体仿真任务的并发执行", (
-  "仿真任务并发执行时，等待模型回复的沙箱仍占用内存，后续任务可能因内存不足而排队。",
-  "每条轨迹在独立沙箱中运行，等待时按需将内存页卸载到 SSD，收到回复后恢复执行。",
-  "在相同的 128 GB 内存下，前 20 分钟完成的轨迹从 |47 条|增至 |84 条|，增加约 |79%|。",
-), (
-  ("沙箱隔离｜独立保存每条轨迹的执行状态",
-    ("方法","80 条轨迹并发回放，平均内存占用降低 |43.9%|",
-      ("../佐证/pVisor微虚拟机架构.png","pVisor（论文名 RoostVM）完整架构图"))),
-  ("并发执行｜相同内存下更快获得仿真结果",
-    ("进度","128 GB 内存下累计完成的轨迹数（条），两组最终均完成 192 条",
-      (widths:(128,150,150), rows: (
-        ("启动后", "本系统", "AgentENV（fork）"),
-        ("10 分钟", "52", "0"),
-        ("15 分钟", "69", "2"),
-        ("20 分钟", "84", "47"),
-        ("30 分钟", "133", "109"),
-        ("45 分钟", "179", "175"),
-      ))),
-    ("吞吐","32 GiB 内存下，60 个任务全部通过校验，吞吐提高 |16.0%|",
-      (names: ("关闭调度","主动调度"), values: (54.51,47.01), unit: " 分钟"))),
-), split: 190)
-
-// 技术成果（六）｜课题四 BidKV。PPTX 保留可编辑的机制图、测试表格和论文链接。
-// 双卡数据见《中兴通讯技术》2026 年第 4 期表 3，四卡数据来自课题四独立测试。
-// https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210
-// https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html
-#nav.shell({
-  nav.put(0, 0, image("佐证/BidKV-缓存回收与国产硬件验证.pdf", width: 960*nav.u))
-  nav.label(868, 508, 51, 20, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
-})
+  缓存不足时，项目提出的 #result-number[BidKV] 优先暂停能释放更多缓存、恢复时重算量更小的请求。 \
+  在 vLLM 上，BidKV 的首词时延 P95 均值为 #result-number[544 毫秒]，低于原生、短作业优先及容量优先策略。 \
+  双卡昇腾上，首词时延 P95 比 PE-SJF #result-number[低 27.4%]，首词达标率比 Largest-First #result-number[高 5.70 个百分点]。
+]
 
 #nav.chapter(3)
 
@@ -451,25 +607,102 @@
 ]
 
 
-// scientist-lightweight-vllm ab105ee：ESMFold 接入验收和 1CRN / 1UBQ 公开参考坐标。三款表征模型的同机对照由课题四里程碑汇报第 22 页核对。
-#nav.shell(image("佐证/生命科学与人才培养.pdf", page: 1, width: 100%))
 
-// 科学领域应用。采用协作者修订页，保留原表格、实证截图及图注。
-#collaborator-page(3)
-
-// 执行报告（第 4 版）“与小米合作、字节跳动开展合作”，报告图及课题一生产检测曲线。
-#brief.slide([企业落地与应用])[
-  #opening[长序列优化用于小米模型预训练，静默错误检测用于字节跳动生产训练。]
-  #v(6pt)
-  #brief.columns((1fr, 1fr), gap: 13pt,
-    [#reserve-figure([小米 · MiMo-V2-Flash 长序列训练], "小米MiMo技术报告与署名.png", 125pt, "小米模型技术报告与署名页，截自项目执行报告原图。")
-     #text(size: 11pt)[项目成员参与长序列训练优化，使 MiMo-V2-Flash 的预训练能够使用更长的语料序列，并在模型技术报告中署名。]],
-    [#reserve-figure([字节跳动 · 生产训练静默错误检测], "静默数据损坏生产检测曲线.png", 125pt, "生产训练中累积检出的静默错误事件。")
-     #text(size: 11pt)[生产运行中检出 #result-number[18 次]静默错误，定位 #result-number[13 张]故障 GPU，平均检测开销为 #result-number[0.86%]。]])
+// 原图取自课题组的生命科学计算页。红框对应 AMix-2 表 1 和 Trion-1 表 4 中的 ProDVa 行。
+#let protein-fig(name, width: 100%, height: auto) = image(
+  "佐证/蛋白质模型评测/" + name + ".png", width: width, height: height, fit: "contain", alt: name)
+#brief.slide([科学领域应用｜蛋白质生成模型与评测基准])[
+  #set par(leading: 4pt, spacing: 0pt)
+  #set block(spacing: 0pt)
+  #text(size: 10.3pt, weight: "bold", fill: rgb("#181F6D"))[浦江国家实验室的 #result-number[AMix-2] 和 #result-number[Trion-1] 均以 ProDVa 为对照模型，并采用 PDFBench 的评测方法。]
+  #v(9pt, weak: false)
+  #set text(size: 9.3pt, fill: rgb("#29374A"))
+  #let caption(t) = align(center, text(size: 8.6pt, weight: "bold", fill: rgb("#181F6D"), t))
+  #let paper(name, data, offset, mark-height) = grid(
+    rows: (auto, auto, auto), row-gutter: 1pt,
+    protein-fig(name + "论文"),
+    protein-fig(data + "表头"),
+    block(width: 100%, height: if name == "AMix-2" { 40.4pt } else { 41.9pt })[
+      #protein-fig(data + "数据")
+      #place(top + center, dy: offset, rect(width: 99%, height: mark-height, stroke: 0.8pt + rgb("#E1181E")))
+    ],
+  )
+  #grid(
+    columns: (181pt, 1fr, 1fr), column-gutter: 12pt, align: horizon,
+    grid(columns: (1fr,), row-gutter: 8pt,
+      [#text(size: 10pt, weight: "bold", fill: rgb("#174995"))[#result-number[PDFBench]　评测基准（ICML 2026）]],
+      [ProteinBench 覆盖多类任务，PDFBench 聚焦功能引导的蛋白质设计。],
+      [团队用 16 项指标评测 8 个模型。AMix-2 借鉴其任务和指标，Trion-1 用其代码评估序列可折叠性。],
+    ),
+    [#protein-fig("关键词引导", height: 88pt)
+     #v(3pt, weak: false)
+     #caption[关键词引导]],
+    [#protein-fig("功能描述引导", height: 88pt)
+     #v(3pt, weak: false)
+     #caption[功能描述引导]],
+  )
+  #v(6pt, weak: false)
+  #line(length: 100%, stroke: 0.55pt + rgb("#B8C8DC"))
+  #v(6pt, weak: false)
+  #grid(
+    columns: (181pt, 1fr, 1fr), column-gutter: 12pt, align: horizon,
+    grid(columns: (1fr,), row-gutter: 8pt,
+      [#text(size: 10pt, weight: "bold", fill: rgb("#174995"))[#result-number[ProDVa]　生成模型（NeurIPS 2025）]],
+      [项目团队提出动态蛋白质词表，让模型根据功能描述生成候选蛋白质序列。],
+      [同类模型包括 ProteinDT 和 Pinal。右图红框标出两项研究中 ProDVa 的序列重复率。],
+    ),
+    paper("AMix-2", "AMix-2表1", 18.4pt, 8.9pt),
+    paper("Trion-1", "Trion-1表4", 26.6pt, 6.4pt),
+  )
 ]
 
+// 1CRN 和 1UBQ 为公开参考结构。材料实验保留协作者提供的界面和指标。
+#brief.slide([科学领域应用｜生命科学与材料科学])[
+  #set par(leading: 3pt, spacing: 0pt)
+  #set block(spacing: 0pt)
+  #set text(size: 8.5pt, fill: rgb("#29374A"))
+  #let heading(body) = align(center, text(size: 11.5pt, weight: "bold", fill: rgb("#174995"), body))
+  // 保留原稿左栏的同卡与跨平台两组实测，右栏沿用本地材料实验。
+  #place(top + left, dx: -2 * nav.u, dy: -8 * nav.u)[
+    #block(width: 430 * nav.u, height: 397 * nav.u, clip: true)[
+      #place(top + left, dx: -39 * nav.u, dy: -129 * nav.u,
+        image("佐证/生命科学与人才培养.pdf", page: 1, width: 960 * nav.u, height: 540 * nav.u))
+    ]
+  ]
+  #grid(
+    columns: (1fr, 1fr), column-gutter: 14pt, row-gutter: 8pt,
+    [], heading[高能电池材料实验],
+    [], [项目组与 #text(weight: "bold")[防化研究院] 合作，开展高通量闭环物性数据生成。],
+    [],
+    [
+      #image("佐证/高能电池材料智能实验界面.png", width: 100%, alt: "高能电池材料智能实验界面")
+      #v(9pt)
+      #grid(columns: (1fr, 1fr), align: center, row-gutter: 5pt,
+        [环境创建效率], [预热命中率],
+        [#text(size: 13pt)[#result-number[≥1,000 实例/s]]],
+        [#text(size: 13pt)[#result-number[>90%]]],
+      )
+    ],
+  )
+]
+
+// // 执行报告（第 4 版）“与小米合作、字节跳动开展合作”，报告图及课题一生产检测曲线。
+// #brief.slide([企业落地与应用])[
+//   #opening[长序列优化用于小米模型预训练，静默错误检测用于字节跳动生产训练。]
+//   #v(6pt)
+//   #brief.columns((1fr, 1fr), gap: 13pt,
+//     [#reserve-figure([小米 · MiMo-V2-Flash 长序列训练], "小米MiMo技术报告与署名.png", 125pt, "小米模型技术报告与署名页，截自项目执行报告原图。")
+//      #text(size: 11pt)[项目成员参与长序列训练优化，使 MiMo-V2-Flash 的预训练能够使用更长的语料序列，并在模型技术报告中署名。]],
+//     [#reserve-figure([字节跳动 · 生产训练静默错误检测], "静默数据损坏生产检测曲线.png", 125pt, "生产训练中累积检出的静默错误事件。")
+//      #text(size: 11pt)[生产运行中检出 #result-number[18 次]静默错误，定位 #result-number[13 张]故障 GPU，平均检测开销为 #result-number[0.86%]。]])
+// ]
+
 // 执行报告（第 4 版）“人才培养”，复旦超算队材料与课题一第 22 页。
-#nav.shell(image("佐证/生命科学与人才培养.pdf", page: 2, width: 100%))
+#nav.shell({
+  nav.put(0, 0, image("佐证/生命科学与人才培养.pdf", page: 2, width: 100%))
+  nav.panel(895, 510, 50, 22, white)
+  nav.label(893, 510, 48, 16, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
+})
 
 #nav.chapter(4)
 
@@ -487,7 +720,7 @@
     ([合计], [261], [#result-number[1,705]], [17], [10], [234]))
 ]
 
-// 预算与自筹构成按用户提供的五课题预算表，到款与转拨取执行报告第 4 版。
+// 课题一、三、四、五的到位金额按各课题提供的数据，课题二到位金额取执行报告第 4 版。
 #brief.slide([项目预算与到位情况])[
   #opening[五个课题总预算 #result-number[52,880 万元]，其中中央财政 9,880 万元，其他来源 43,000 万元。]
   #v(5pt)
@@ -502,14 +735,14 @@
         inset: 2pt, stroke: 0.4pt + white,
         fill: (x,y) => if y == 0 { colors.navy } else if calc.odd(y) { colors.pale } else { white },
         table.header(..([中央财政预算], [中央财政到位], [其他来源预算], [其他来源到位], [总预算], [总到位]).map(it => text(size: 10pt, weight: "bold", fill: white, it))),
-        [1,896], [1,477.65], [16,000], [—], [17,896], [—],
-        [1,724], [1,343.60], [5,000], [—], [6,724], [—],
-        [2,020], [—], [6,000], [—], [8,020], [—],
-        [2,120], [—], [8,000], [—], [10,120], [—],
-        [2,120], [—], [8,000], [—], [10,120], [—])))
+        [1,896], [1,477.65], [16,000], [3,484.31], [17,896], [4,961.96],
+        [1,724], [1,343.60], [5,000], [1,928.42], [6,724], [3,272.02],
+        [2,020], [1,574.29], [6,000], [1,323.09], [8,020], [2,897.38],
+        [2,120], [1,652.23], [8,000], [3,047.80], [10,120], [4,700.03],
+        [2,120], [872.88], [8,000], [532.62], [10,120], [1,405.50])))
 ]
 
-// 同报告第三章第2节项目预算和支出汇总表。表列执行率取整合版口径。
+// 项目累计支出沿用执行报告第 4 版第三章第 2 节。课题一国拨支出单独说明，不再加计。
 #brief.slide([项目预算执行情况])[
   #opening[项目总预算 52,880 万元，其中中央财政 9,880 万元，其他来源 43,000 万元。]
   #v(8pt)
@@ -519,6 +752,7 @@
     ([其他来源], [43,000.00], [9,034.93]),
     ([合计], [52,880.00], [#result-number[10,844.75]]))
   #v(8pt)
+  #text(size: 11pt)[课题一中央财政资金已到账 1,477.65 万元，累计支出 #result-number[426 万元]。]
 ]
 
 #nav.chapter(5)
