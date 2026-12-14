@@ -656,13 +656,17 @@
   )
 ]
 
-// 1CRN 和 1UBQ 为公开参考结构。材料实验保留协作者提供的界面和指标。
-#brief.slide([科学领域应用｜生命科学与材料科学])[
+// 1CRN 和 1UBQ 为公开参考结构。右栏按最新 PPT 第 27 页的左半页同步：
+// DLEnv 环境开发工时与 MD-Code-4B 的 LAMMPS-CodeGenEval 评测。
+#brief.slide([科学领域应用｜生命科学与分子动力学])[
   #set par(leading: 3pt, spacing: 0pt)
   #set block(spacing: 0pt)
   #set text(size: 8.5pt, fill: rgb("#29374A"))
   #let heading(body) = align(center, text(size: 11.5pt, weight: "bold", fill: rgb("#174995"), body))
-  // 保留原稿左栏的同卡与跨平台两组实测，右栏沿用本地材料实验。
+  #let subhead(body) = text(size: 9.2pt, weight: "bold", fill: rgb("#174995"), body)
+  #let th(body) = text(size: 5.8pt, fill: white, weight: "bold", body)
+  #let td(body) = text(size: 6.7pt, body)
+  // 左栏保留原稿的同卡与跨平台两组实测。
   #place(top + left, dx: -2 * nav.u, dy: -8 * nav.u)[
     #block(width: 430 * nav.u, height: 397 * nav.u, clip: true)[
       #place(top + left, dx: -39 * nav.u, dy: -129 * nav.u,
@@ -670,18 +674,74 @@
     ]
   ]
   #grid(
-    columns: (1fr, 1fr), column-gutter: 14pt, row-gutter: 8pt,
-    [], heading[高能电池材料实验],
-    [], [项目组与 #text(weight: "bold")[防化研究院] 合作，开展高通量闭环物性数据生成。],
+    columns: (1fr, 1fr), column-gutter: 14pt,
     [],
     [
-      #image("佐证/高能电池材料智能实验界面.png", width: 100%, alt: "高能电池材料智能实验界面")
-      #v(9pt)
-      #grid(columns: (1fr, 1fr), align: center, row-gutter: 5pt,
-        [环境创建效率], [预热命中率],
-        [#text(size: 13pt)[#result-number[≥1,000 实例/s]]],
-        [#text(size: 13pt)[#result-number[>90%]]],
+      #heading[分子动力学计算]
+      #v(1pt)
+      #text(size: 6.9pt)[与 #text(weight: "bold")[防化研究院] 合作，研发分子动力学代码生成与仿真求解大模型 #box[#text(weight: "bold")[MD-Code-4B]]。]
+
+      #v(6pt)
+      #subhead[使用 DLEnv 后，环境开发工时减少约60%]
+      #v(2pt)
+      #table(
+        columns: (0.95fr, 2.25fr, 0.55fr, 0.55fr),
+        inset: (x: 1.6pt, y: 3.8pt),
+        stroke: 0.3pt + rgb("#C5D2E3"),
+        align: (col, row) => if col <= 1 { left + horizon } else { center + horizon },
+        fill: (_, row) => if row < 2 { rgb("#174995") } else if row == 4 { rgb("#EEF4FB") } else { white },
+        table.cell(rowspan: 2)[#th[开发任务]],
+        table.cell(rowspan: 2)[#th[使用 DLEnv 前后的开发方式]],
+        table.cell(colspan: 2)[#th[工时（人日）]],
+        [#th[使用前]],
+        [#th[使用后]],
+        [#td[RL 轨迹#linebreak()清洗转 SFT]],
+        [#td[手写脚本解析日志、校验轨迹完整性 → 批量校验并导出轨迹]],
+        [#td[5]],
+        [#td[2]],
+        [#td[RL 题目#linebreak()筛选与扩增]],
+        [#td[手写脚本调度仿真、汇总每题得分 → 调用批量评测接口]],
+        [#td[3]],
+        [#td[1]],
+        [#td[合计]],
+        [#td[工时减少 约60%]],
+        [#td[8]],
+        [#td[3]],
       )
+
+      #v(10pt)
+      #subhead[MD-Code-4B 代码生成与多轮仿真求解]
+      #v(1pt)
+      #text(size: 6.9pt)[
+        与 Qwen3.5-4B 相比，单轮和多轮正确率分别提高 6.96 和 10.35 个百分点。\
+        MD-Code-4B 的单轮正确率和执行率均居首位，超过 Qwen3.5-9B。
+      ]
+
+      #v(2pt)
+      #text(size: 6.8pt)[LAMMPS-CodeGenEval 仿真评测（100 个任务，每题尝试 3 次）]
+      #v(1pt)
+      #table(
+        columns: (1.25fr, 1fr, 0.82fr, 0.82fr, 1fr, 0.82fr, 0.82fr),
+        inset: (x: 1.2pt, y: 2.5pt),
+        stroke: 0.3pt + rgb("#C5D2E3"),
+        align: (col, row) => if col == 0 { left + horizon } else { center + horizon },
+        fill: (_, row) => if row < 2 { rgb("#174995") } else if row == 5 { rgb("#EEF4FB") } else { white },
+        table.cell(rowspan: 2)[#th[模型]],
+        table.cell(colspan: 3)[#th[单轮生成（w/o harness）]],
+        table.cell(colspan: 3)[#th[多轮求解（with harness）]],
+        [#th[正确率]], [#th[Exec\@3]], [#th[Succ\@3]],
+        [#th[正确率]], [#th[Exec\@3]], [#th[Succ\@3]],
+        [#td[Qwen3.8-27B]], [#td[27.26%]], [#td[1%]], [#td[1%]], [#td[37.26%]], [#td[27%]], [#td[24%]],
+        [#td[Qwen3.5-9B]], [#td[25.54%]], [#td[2%]], [#td[2%]], [#td[24.61%]], [#td[12%]], [#td[11%]],
+        [#td[Qwen3.5-4B]], [#td[22.82%]], [#td[3%]], [#td[3%]], [#td[17.85%]], [#td[6%]], [#td[6%]],
+        [#td[MD-Code-4B (Ours)]], [#td[29.78%]], [#td[13%]], [#td[13%]], [#td[28.20%]], [#td[17%]], [#td[16%]],
+      )
+
+      #v(2pt)
+      #text(size: 5.4pt)[
+        Exec\@3 为 3 次尝试中至少 1 次正常退出的任务占比。#linebreak()
+        Succ\@3 为 3 次尝试中至少 1 次达到 RuntimeScore = 1 的任务占比。
+      ]
     ],
   )
 ]
