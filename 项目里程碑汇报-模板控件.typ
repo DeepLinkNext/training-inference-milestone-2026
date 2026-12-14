@@ -127,7 +127,7 @@
 // 实施方案第 14 页，按项目汇报要求重绘。六类应用为规划方向。
 
 #brief.slide([课题拆解])[
-  #opening[四个研发课题提供预训练、后训练、仿真和推理能力，由课题五集成。]
+  #opening[四个研发课题提供预训练、后训练、仿真环境和推理能力，由课题五集成。]
   #v(6pt)
   #scheme.diagram()
 ]
@@ -175,7 +175,6 @@
 #let rl = [面向国产算力的大模型强化学习后训练框架]
 #let env = [面向多模态与智能体的大模型后训练仿真环境服务系统]
 #let inference = [面向国产硬件极致性能优化的推理引擎]
-#let platform = [面向国产芯片环境的统一训推平台设计]
 
 // 依据：项目任务书正文第 6–10 页，课题一第 8、12–15 页。
 #brief.slide([项目进展｜大模型预训练])[
@@ -210,19 +209,70 @@
 // 项目进展｜国产硬件推理引擎。演示稿保留可编辑表格。
 #collaborator-page(1, file: "佐证/课题四-推理引擎里程碑指标.pdf")
 
-// 依据：项目任务书正文第 14–17 页，课题五第 5、18 页。
-#brief.slide([项目进展｜统一训推平台])[
-  #text(size: 11.4pt, weight: "bold", fill: colors.navy)[平台 3 个核心模块已通过 Alpha 内测并在内部开源，已出具 1 份应用证明。]
-  #v(8pt)
-  #milestone-table(12pt,
-    outcome(2, platform), [5.1 开源与生态建设], [核心模块完成 Alpha 版本内测，并在内部开源。], [#result-number[3 个]核心模块通过 Alpha 内测及内部开源核验。],
-    [5.2 行业落地示范], [启动 #result-number[1 个]典型场景的试点验证。], [已出具\ #result-number[1 份]应用证明。],
-  )
-  #test-extract([Pulsing、Persisting 和 probing 均成功安装，并通过 Alpha 功能测试。],
-    [通过安装测试的核心模块], [三个模块的安装与 Alpha 功能测试记录],
-    text(size: 13pt)[#result-number[3/3] 个模块],
-    evidence("测试记录-平台内测.png", 45pt, "三个模块的安装与功能测试结果均为 PASS"))
-]
+// 课题五第 5、18 页。两组截图分别摘自第三方验收测试表 4.1.2.5.1-1、4.1.2.5.1-2。
+// 指标 5.2 以使用单位的应用证明为依据。
+#let platform-progress = (
+  title: "项目进展｜统一训推平台",
+  summary: "统一训推平台的 |3 个核心模块|均通过 Alpha 内测并在内部开源，已出具 |1 份应用证明|。",
+  rows: (
+    ("成果", "指标", "里程碑要求", "完成情况"),
+    ("面向国产芯片环境的统一训推平台设计", "5.1 开源与生态建设",
+      "核心模块完成 Alpha 内测并在内部开源。",
+      "通信、存储、调试 |3 个模块|均通过安装和功能测试。\n|3 个仓库|的源码、版本标签和许可证均通过核验。"),
+    ("", "5.2 行业落地示范", "启动 |1 个|典型场景的试点验证。", "已出具 |1 份|应用证明。"),
+  ),
+  modules: (
+    ("Pulsing", "通信", "双向请求与响应测试|通过|"),
+    ("Persisting", "存储", "训练轨迹与工具调用查询测试|通过|"),
+    ("probing", "调试", "外部表操作与启动自检|通过|"),
+  ),
+)
+#nav.shell({
+  let data = platform-progress
+  [#metadata(data) <platform-progress>]
+  let u = nav.u
+  let navy = rgb("#172071")
+  let ink = rgb("#263443")
+  let tint = rgb("#F0F3F8")
+  let rule = rgb("#D4DCE7")
+  let rich(s) = s.split("|").enumerate().map(((i, part)) =>
+    if calc.odd(i) { text(fill: rgb("#BC2027"), weight:"bold", part) } else { part }).join()
+  let label(x,y,w,h,size,body,centered:false,bg:none,fg:navy,bold:true) = nav.put(x,y,
+    block(width:w*u, height:h*u, fill:bg, align((if centered {center} else {left})+horizon,
+      text(size:size*u, fill:fg, weight:if bold {"bold"} else {"regular"},body))))
+  label(40,17,880,40,28,data.title)
+  nav.panel(40,62,880,1.4,rgb("#063893"))
+  nav.panel(40,68,880,26,tint)
+  nav.panel(40,68,5,26,navy)
+  label(53,68,856,26,15,rich(data.summary))
+  nav.put(40,98,{
+    set par(leading:5*u,justify:false)
+    table(columns:(134*u,143*u,248*u,355*u), rows:(25*u,81*u,62*u),
+      inset:(x:6*u,y:2*u), stroke:0.7*u+rule,
+      align:(col,row)=>(if col==0 {center} else {left})+horizon,
+      fill:(col,row)=>if row==0 {navy} else if col==0 {tint} else {white},
+      ..data.rows.enumerate().map(((r,row))=>row.enumerate().map(((c,value))=>{
+        if value!="" {
+          table.cell(rowspan:if (r,c)==(1,0) {2} else {1},
+            text(size:(if r==0 or c < 2 {12.5} else {12})*u,
+              fill:if r==0 {white} else if c < 2 {navy} else {ink},
+              weight:if r==0 or c < 2 {"bold"} else {"regular"},value.split("\n").map(rich).join(linebreak())))
+        }
+      })).flatten().filter(it=>it!=none))
+  })
+  nav.put(40,274,rect(width:880*u,height:231*u,radius:3*u,fill:rgb("#F7F9FC"),stroke:0.8*u+rgb("#B7C6E3")))
+  label(40,274,880,23,11.5,[指标 5.1｜第三方测试结果（上为 Alpha 内测，下为内部开源核验）],centered:true,bg:rgb("#E8EDF6"))
+  for (i,(name,role,caption)) in data.modules.enumerate() {
+    let x = 47+291*i
+    label(x,302,284,21,11.5,role+"模块｜"+name,centered:true,bg:navy,fg:white)
+    for (part,y,h) in (("内测",327,77),("开源",407,65)) {
+      nav.put(x+3,y,image("佐证/平台"+part+"-"+name+".png",width:278*u,height:h*u,fit:"contain",alt:name+part+"测试记录"))
+    }
+    label(x,476,284,23,11,rich(caption),centered:true,bg:tint,fg:ink,bold:false)
+  }
+  nav.put(831,514,block(width:89*u,align(right,text(size:11.5*u,fill:rgb("#586A87"),
+    context [#counter(page).display() / #counter(page).final().first()]))))
+})
 
 #nav.chapter(2)
 
@@ -305,22 +355,28 @@
       ("../佐证/万卡训练场验收指标.png","万卡训练场三项稳定性验收指标"))),
 ))
 
-// SDC 架构及检测曲线取自课题一第 17–18 页，LOOP 取自课题五第 9 页。
-#technical-result("技术成果（二）：国产万卡静默错误与慢节点诊断", (
-  "万卡训练中，计算出错可能没有告警，一个慢进程就能拖慢整组训练。",
-  "比对前向计算与重计算的校验值发现静默错误，跨进程查询运行记录定位慢节点。",
-  "70B、268B MoE 平均校验开销 |2.35%|；|14/14| 例减速均检出，|12 例|定位到进程或主机。",
+// 课题一第 16–18 页为生产部署及模型开销实测。课题五第 9 页为独立的慢进程实验。
+// 按《慢进程诊断案例对照.png》逐列统计达到 D1、D3、D4 的案例数，各行阈值递进。
+#technical-result("技术成果（二）：国产万卡训练可靠性保障", (
+  "静默错误可能引发梯度异常，甚至导致训练失败。一个慢进程就能拖慢万卡训练。",
+  "复用重计算检测静默错误，跨进程比对运行记录，定位引发同步等待的慢进程。",
+  "生产监测 |3,500 万 GPU 小时|，检出 |18 起|静默错误。对照测试中 |14 例|减速全部检出。",
 ), (
-  ("静默数据损坏检测",
-    ("方法","前向计算与激活重计算双路径校验",
+  ("静默错误检测｜保障训练正确性",
+    ("方法","70B 和 268B MoE 模型的平均校验开销为 |2.35%|",
       ("../佐证/静默错误双路径校验.png","前向与重计算路径分别记录校验值并逐位对比")),
-    ("效果","生产运行中累计检出的静默错误",
+    ("效果","定位 |13 张|故障 GPU，移除故障节点后新增错误减少",
       ("../佐证/静默数据损坏生产检测曲线.png","生产运行中的累计静默错误检出曲线"))),
-  ("慢进程诊断",
-    ("方法","分布式采集运行记录，跨进程查询",
+  ("慢进程诊断｜找出拖慢训练的源头",
+    ("方法","16 至 1,024 卡稀疏常驻采集开销为 |1.28%–1.46%|",
       ("../佐证/LOOP在线分布式诊断架构.png","训练进程记录、采集与查询的系统架构")),
-    ("效果","14 例减速案例的诊断深度对照",
-      ("../佐证/慢进程诊断案例对照.png","课题五原图：每个案例定位到的诊断层级"))),
+    ("效果","|12 例|定位到进程或主机，对照工具中最多定位 |4 例|",
+      (widths:(129,61,88,78,72), rows: (
+        ("诊断深度（例）", "本项目", "Greyhound", "XPUTimer", "Dynolog"),
+        ("检出训练减速", "14", "10", "3", "9"),
+        ("定位到进程或主机", "12", "1", "0", "4"),
+        ("查明具体故障来源", "7", "0", "0", "1"),
+      )))),
 ), split: 126)
 
 // 课题二汇报第 18、19 页及 MLAfication 表 10、11。
@@ -344,20 +400,28 @@
       ("../佐证/轨迹放置吞吐.png","Paddle · Qwen3-14B 轨迹放置"))))),
 ), split:135)
 
-// 课题五第 10–11 页：两组不同负载的独立回放。架构原图沿用论文名 RoostVM。
-#technical-result("技术成果（五）：智能体沙箱内存优化技术", (
-  "智能体等待模型回复时，沙箱仍占用内存，限制单机可并发执行的任务数。",
-  "宿主机代收模型回复，内存紧张时卸载空闲沙箱，回复到达后恢复执行。",
-  "80 条轨迹并发回放时平均内存降低 |43.9%|；另在 32 GiB 下回放 60 个任务，吞吐提高 |16.0%|。",
+// 课题五第 10–11 页。80 条轨迹、192 条轨迹、60 个任务为三组独立实验。
+// RoostVM 手稿表 1 含冷启动，两组最终均完成 192 条。20 分钟时 (84-47)/47 ≈ 79%。
+#technical-result("技术成果（五）：大规模智能体仿真任务的并发执行", (
+  "仿真任务并发执行时，等待模型回复的沙箱仍占用内存，后续任务可能因内存不足而排队。",
+  "每条轨迹在独立沙箱中运行，等待时按需将内存页卸载到 SSD，收到回复后恢复执行。",
+  "在相同的 128 GB 内存下，前 20 分钟完成的轨迹从 |47 条|增至 |84 条|，增加约 |79%|。",
 ), (
-  ("pVisor · 沙箱卸载与恢复",
-    ("方法","宿主机代理 I/O，协调虚拟机暂停与恢复",
+  ("沙箱隔离｜独立保存每条轨迹的执行状态",
+    ("方法","80 条轨迹并发回放，平均内存占用降低 |43.9%|",
       ("../佐证/pVisor微虚拟机架构.png","pVisor（论文名 RoostVM）完整架构图"))),
-  ("并发沙箱 · 内存与吞吐实测",
-    ("内存","独立实验：96–128 个并发沙箱的内存占用",
-      ("../佐证/pVisor并发内存实验.png","多个并发规模下的内存用量与 128 个沙箱的内存变化曲线")),
-    ("吞吐","32 GiB · 60 个任务全部通过校验",
-      (names: ("基线耗时","主动调度"), values: (54.51,47.01), unit: " 分钟"))),
+  ("并发执行｜相同内存下更快获得仿真结果",
+    ("进度","128 GB 内存下累计完成的轨迹数（条），两组最终均完成 192 条",
+      (widths:(128,150,150), rows: (
+        ("启动后", "本系统", "AgentENV（fork）"),
+        ("10 分钟", "52", "0"),
+        ("15 分钟", "69", "2"),
+        ("20 分钟", "84", "47"),
+        ("30 分钟", "133", "109"),
+        ("45 分钟", "179", "175"),
+      ))),
+    ("吞吐","32 GiB 内存下，60 个任务全部通过校验，吞吐提高 |16.0%|",
+      (names: ("关闭调度","主动调度"), values: (54.51,47.01), unit: " 分钟"))),
 ), split: 190)
 
 // 机制图参考 BidKV 原稿图 2 及 DiffSpec SC26 作者报告第 6–8 页。两图下方使用课题四国产算力实测数据。

@@ -21,6 +21,20 @@
     block(width:item.w*u, height:item.h*u,
       align((if item.center { center } else { left }) + horizon,
         text(font: "Source Han Sans SC", size:item.size*u,body)))
+  } else if item.kind == "table" {
+    set text(font:"Source Han Sans SC", size:12*u)
+    table(
+      columns: item.widths.map(width => width*u),
+      rows: item.h*u/item.rows.len(),
+      align: (c,r) => (if c==0 {left} else {center}) + horizon,
+      stroke: 0.55*u + rgb("#C9D7E1"),
+      inset: (x:4*u,y:1*u),
+      fill: (c,r) => if r==0 {rgb("#E7EFF5")} else if c==1 {rgb("#EFF7F6")} else {white},
+      ..item.rows.enumerate().map(((r,row)) => row.enumerate().map(((c,value)) =>
+        text(fill:rgb(if c==1 and r > 0 {"#086D68"} else {heading-color}),
+          weight:if r==0 or c==1 {"bold"} else {"regular"},value)
+      )).flatten()
+    )
   } else if item.crop {
     let mechanism = read(item.file).replace(
       "height=\"351\" viewBox=\"0 0 500 351\"", "height=\"207\" viewBox=\"0 28 500 207\"")
@@ -36,7 +50,10 @@
   let items = (words(x,y,w,19,caption,13,bold:true,color:heading-color),)
   let top = y+22
   let height = h - 25
-  if type(body) == dictionary and "pairs" in body {
+  if type(body) == dictionary and "rows" in body {
+    items.push((kind:"table", x:x, y:top+3, w:w, h:height - 6,
+      widths:body.widths, rows:body.rows))
+  } else if type(body) == dictionary and "pairs" in body {
     let half = (w - 10)/2
     for (i,(file,caption)) in body.pairs.enumerate() {
       let left = x + i*(half+10)
