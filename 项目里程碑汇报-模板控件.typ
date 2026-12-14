@@ -304,14 +304,14 @@
       #text(size: 10.45pt, weight: "bold", fill: colors.navy)[科研问答｜4 路并发吞吐提升 #result-number[24.92%–27.08%]]
       #v(6pt)
       #set par(leading: 3.8pt)
-      #set text(size: 9.2pt)
+      #set text(size: 11pt)
       #table(
         columns: (0.91fr, 1.15fr, 1fr, 1fr),
-        rows: (34pt, 31pt, 31pt),
+        rows: (37pt, 41.5pt, 41.5pt),
         align: center + horizon, inset: 0.5pt,
         fill: (x,y) => if y == 0 { colors.navy } else if x == 3 { rgb("#EFF4F9") } else { white },
         stroke: (x,y) => 0.5pt + rgb("#CAD7E5"),
-        ..([输出长度\ （词元）], [vLLM 0.30.0\ （词元/秒）], [DLEngine\ （词元/秒）], [吞吐提升\ （相对 vLLM）]).map(h => text(size:8.6pt,weight:"bold",fill:white,h)),
+        ..([输出长度\ （词元）], [vLLM 0.30.0\ （词元/秒）], [DLEngine\ （词元/秒）], [吞吐提升\ （相对 vLLM）]).map(h => text(size:8.85pt,weight:"bold",fill:white,h)),
         [8,192], [124.58], [158.28], [#result-number[+27.08%]],
         [16,384], [117.54], [146.84], [#result-number[+24.92%]],
       )
@@ -321,7 +321,7 @@
     [
       #text(size: 10.45pt, weight: "bold", fill: colors.navy)[DeepSWE 回放｜8 路并发吞吐提升 #result-number[100.3%]]
       #v(6pt)
-      #evidence("DeepSWE-双引擎对照.png", 139pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
+      #evidence("DeepSWE-双引擎对照.png", 142pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
     ])
 ]
 
