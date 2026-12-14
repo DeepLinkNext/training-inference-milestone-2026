@@ -283,16 +283,16 @@
   #text(size: 12pt, weight: "bold", fill: colors.navy)[书生 A1.5 能将科研问题拆成子任务，调度多个智能体并行调研，再核验结果。]
   #v(3pt)
   #text(size: 10.8pt)[针对文献调研、科学问答等应用，测试长回答生成和多轮交互时的输出吞吐。]
-  #v(6pt)
-  #text(size: 10pt, fill: colors.navy)[两套引擎在同一台双卡昇腾 910B2 服务器上运行，均采用 BF16 精度和双卡张量并行。]
-  #v(14pt)
+  #v(3pt)
+  #text(size: 9.2pt, fill: colors.navy)[两套引擎在同一台双卡昇腾 910B2 服务器上运行，均采用 BF16 精度和双卡张量并行。]
+  #v(2pt)
+  #text(size: 9.0pt)[两组测试均以开源推理引擎 #text(weight: "bold", fill: colors.navy)[vLLM 0.30.0]（#link("https://github.com/vllm-project/vllm/releases/tag/v0.30.0")[#text(weight: "bold", fill: colors.navy)[2026 年 9 月 22 日]]发布）和 #text(weight: "bold", fill: colors.navy)[vLLM-Ascend 0.30.0]（#link("https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0")[#text(weight: "bold", fill: colors.navy)[10 月 29 日]]发布）为基线。]
+  #v(2pt)
+  #text(size: 9.0pt)[截至 #text(weight: "bold", fill: colors.navy)[2026 年 11 月 20 日]，两组测试已完成，距两个版本发布均#text(weight: "bold", fill: colors.navy)[不足三个月]。]
+  #v(9pt)
   #grid(columns: (1.09fr, 1fr), column-gutter: 16pt,
     [
       #text(size: 11pt, weight: "bold", fill: colors.navy)[科研问答｜38 道题，4 路并发]
-      #v(6pt)
-      #text(size: 8.4pt)[以开源推理引擎 #text(weight: "bold", fill: colors.navy)[vLLM 0.30.0]、#text(weight: "bold", fill: colors.navy)[vLLM-Ascend 0.30.0] 为基线，]
-      #v(2pt)
-      #text(size: 7.85pt)[分别于 #link("https://github.com/vllm-project/vllm/releases/tag/v0.30.0")[#text(weight: "bold", fill: colors.navy)[2026 年 9 月 22 日]]和 #link("https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0")[#text(weight: "bold", fill: colors.navy)[10 月 29 日]]发布，距测试均#text(weight: "bold", fill: colors.navy)[不足三个月]。]
       #v(6pt)
       #set par(leading: 3.8pt)
       #set text(size: 9.2pt)
@@ -312,7 +312,7 @@
     [
       #text(size: 11pt, weight: "bold", fill: colors.navy)[软件任务｜DeepSWE 多轮轨迹回放]
       #v(6pt)
-      #evidence("DeepSWE-双引擎对照.png", 149pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
+      #evidence("DeepSWE-双引擎对照.png", 139pt, "vLLM 0.30.0 与 DLEngine 在 1、2、4、8 路并发下的输出吞吐，取两轮配对均值。")
     ])
 ]
 
