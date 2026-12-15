@@ -413,14 +413,12 @@
   nav.label(893, 510, 48, 16, 11.5, context [#counter(page).display() / #counter(page).final().first()], align-to: right, fill: rgb("#586A87"), bold: false)
 })
 
-// 沿用技术成果原稿的三个标签，结论与下方两栏左边缘对齐。
-#let badge(y, label) = place(top+left,dy:(y - 132 - 13.8)*0.75*nav.u,
-  rect(width:51*nav.u,height:20.7*nav.u,radius:5.8*nav.u,fill:rgb("#EFEFF6"),
-    stroke:0.65*nav.u+rgb("#6C70A8"),inset:0pt,
-    align(horizon+center,text(size:16.4*nav.u,weight:"bold",fill:rgb("#172071"),label))))
-#let intro(x,y,w,body) = place(top+left,dx:x*0.75*nav.u,dy:(y - 132 - 16)*0.75*nav.u,
-  block(width:w*0.75*nav.u,height:24*nav.u,align(left+horizon,
-    text(size:17.3*nav.u,fill:rgb("#414752"),body))))
+// 沿用本地汇报稿的正文开场，保留下方各课题的图表和实测数据。
+#let result-lead(body) = nav.put(-1, -12, block(width: 880*u, {
+  set text(size: lead-size, fill: ink)
+  set par(leading: 5.7pt, justify: false)
+  body
+}))
 
 // 课题一《课题1-训练部分》第 1 页。八万卡为最大训练规模，性能对比采用 12,288 卡。
 #brief.slide([
@@ -429,15 +427,11 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  #badge(133, [难点])
-  #badge(170.3, [方法])
-  #badge(207.6, [结论])
-  #intro(84, 133, 1088, [MoE 模型各专家的负载随批次变化。固定分配显存，负载轻时会浪费，负载高时又可能溢出。])
-  #intro(84, 170.3, 1088, [BaGuaLu-2 按每批训练的实际需求分配激活值显存。相关代码已合入 DeepLink Next。])
-  #intro(84, 207.6, 511, [12,288 卡训练的 MFU 从 29.8% 升至 #result-number[34.2%]])
-  #intro(600, 207.6, 570, [持续算力达 #result-number[2.012 EFLOPS]])
-  #v(41.72pt)
-  #v(8pt)
+  #result-lead[
+    #text(size: lead-size)[在 12,288 卡上，模型算力利用率（MFU）由 29.8%（业界主流开源训练框架 Megatron 曙光适配版）提升至 #result-number[34.2%]。] \
+    成果发表于 #result-number[SC 2026]，获 #result-number[2026 中国算力大会最佳论文奖]，相关代码已合入 DeepLink Next。
+  ]
+  #v(29pt)
   #set par(leading: 3pt, spacing: 4pt)
   #set block(spacing: 4pt)
   #set text(fill: rgb("#173D5A"), weight: "bold")
@@ -466,8 +460,6 @@
     [#text(size: 7.05pt)[平均训练吞吐量比 Megatron-Kuai（ATC'24）#result-number[高 14%]，#linebreak()比 AdaPipe（ASPLOS'24）#result-number[高 13%]。]],
     [#text(size: 7.4pt)[项目完成#result-number[三次独立万卡实验]，最大训练规模达#result-number[八万卡]。]],
   )
-  #v(3pt)
-  #text(size: 6.1pt, weight: "regular", fill: rgb("#465D73"))[12,288 卡的模型算力利用率（MFU）以 Megatron 曙光适配版为基线。成果发表于 SC 2026，获 2026 中国算力大会最佳论文奖。]
 ]
 
 // ATTNChecker 的开销来自该论文的四模型实验，未与本项目做同条件对测。
@@ -478,15 +470,11 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  #badge(133, [难点])
-  #badge(170.3, [方法])
-  #badge(207.6, [结论])
-  #intro(84, 133, 1088, [针对国产万卡训练面临#result-number[静默数据损坏]（模型跑飞）、#result-number[慢节点]（训练降速）两大可靠性挑战，])
-  #intro(84, 170.3, 1088, [项目研发了低开销静默错误检测和慢节点精准诊断技术。])
-  #intro(84, 207.6, 511, [静默错误检测的平均开销约为 #result-number[2%]])
-  #intro(600, 207.6, 570, [14 例训练减速案例中定位 #result-number[12 例]])
-  #v(41.72pt)
-  #v(8pt)
+  #result-lead[
+    国产万卡训练面临#result-number[静默数据损坏]（模型跑飞）、#result-number[慢节点]（训练降速）两大可靠性挑战。 \
+    项目研发了低开销静默错误检测和慢节点精准诊断技术。
+  ]
+  #v(29pt)
   #set par(leading: 3pt, spacing: 4pt)
   #set block(spacing: 4pt)
   #set text(size: 9pt, fill: rgb("#18263A"))
@@ -545,15 +533,13 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  #badge(133, [难点])
-  #badge(170.3, [方法])
-  #badge(207.6, [结论])
-  #intro(84, 133, 1088, [数千个智能体并发执行时，等待模型回复会让算力闲置，沙箱仍持续占用内存。])
-  #intro(84, 170.3, 1088, [按工具调用分配算力，调用结束即释放。等待模型回复时按需卸载内存页，收到回复后再恢复。])
-  #intro(84, 207.6, 511, [相比 K8s，交互空泡率从 68% 降至 #result-number[31%]])
-  #intro(600, 207.6, 570, [平均内存占用比 AgentENV 低 #result-number[43.9%]])
-  #v(41.72pt)
-  #v(8pt)
+  #result-lead[
+    #text(size: lead-size)[
+    大规模智能体执行与环境系统是支撑 OpenAI 与 Anthropic 推动科学发现的核心技术。 \
+    项目研发了#result-number[大规模智能体执行系统]，从集群调度与单机运行时两方面优化大规模智能体任务。
+    ]
+  ]
+  #v(29pt)
   #set par(leading: 3pt, spacing: 4pt)
   #set block(spacing: 4pt)
   #set text(size: 9pt, fill: rgb("#18263A"))
@@ -613,7 +599,7 @@
       #text(size: 8.2pt)[AI Coding 中，工具调用和奖励计算从 211 秒缩短至 49 秒。]
     ],
     [
-      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[同等内存下，理论并发密度为原来的 #result-number[1.78 倍]]
+      #text(size: 10.2pt, weight: "bold", fill: rgb("#173D5A"))[内存占用降低 #result-number[43.9%]，理论并发密度达 #result-number[1.78 倍]]
       #v(3pt)
       #text(size: 8.2pt)[对比 AgentENV v0.2.0（2026 年 9 月 3 日发布）。]
     ],
@@ -626,10 +612,15 @@
 #brief.slide([
   技术成果（三）：国产芯片的推理采样加速 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[后训练采样加速]
 ])[
-  #nav.put(-41,-22,block(width:960*nav.u,height:463*nav.u,clip:true)[
-    #nav.put(0,-77,image("佐证/后训练采样加速.pdf",width:960*nav.u,height:540*nav.u))
-    #nav.panel(892,437,65,24,white)
-    #nav.put(41,439,link("https://www.usenix.org/system/files/nsdi26-gao-wei.pdf#page=4",
+  #result-lead[
+    在部分强化学习任务中，#result-number[采样占训练用时的 70% 以上]#super[\[1\]]。项目按并发量调整投机解码参数。 \
+    昇腾 910C 上，Qwen3-32B 从 GQA 转为 MLA 后，训练 MFU 由约 21% 提高到 #result-number[25%]。 \
+    输入、输出各 8K 时，两端改用 MLA 后，H200 与昇腾 910B 的单卡吞吐比从 5.45∶1 降至 #result-number[3.16∶1]。
+  ]
+  #nav.put(-41,62,block(width:960*nav.u,height:379*nav.u,clip:true)[
+    #nav.put(0,-161,image("佐证/后训练采样加速.pdf",width:960*nav.u,height:540*nav.u))
+    #nav.panel(892,353,65,24,white)
+    #nav.put(41,355,link("https://www.usenix.org/system/files/nsdi26-gao-wei.pdf#page=4",
       box(width:212*nav.u,height:19*nav.u)))
   ])
 ]
@@ -641,14 +632,12 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  #badge(133, [难点])
-  #badge(170.3, [方法])
-  #badge(207.6, [结论])
-  #intro(84, 133, 1088, [KV 缓存满时，如何用尽量少的重算换取足够的缓存空间？])
-  #intro(84, 170.3, 1088, [BidKV 按可释放的缓存量与暂停代价的比值排序，优先暂停比值最高的请求。])
-  #intro(84, 207.6, 1088, [GPU 实测中，vLLM 和 SGLang 的 P95 首词时延较各自原生策略分别缩短 #result-number[90.7%] 和 #result-number[94.6%]。])
-  #v(41.72pt)
-  #v(8pt)
+  #result-lead[
+    缓存不足时，项目提出的 #result-number[BidKV] 优先暂停能释放更多缓存、恢复时重算量更小的请求。 \
+    在 vLLM 不同请求到达率下，BidKV 的首词时延 P95 均值为 #result-number[544 毫秒]，在所测策略中最低。 \
+    双卡昇腾上，首词时延 P95 比 PE-SJF #result-number[低 27.4%]，首词达标率比 Largest-First #result-number[高 5.70 个百分点]。
+  ]
+  #v(47pt)
   #set par(leading: 3pt, spacing: 4pt)
   #set block(spacing: 4pt)
   #set text(size: 9pt, fill: rgb("#18263A"))
