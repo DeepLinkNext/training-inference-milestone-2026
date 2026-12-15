@@ -625,6 +625,14 @@
   ])
 ]
 
+#let badge(y, label) = place(top+left,dy:(y - 132 - 13.8)*0.75*nav.u,
+  rect(width:51*nav.u,height:20.7*nav.u,radius:5.8*nav.u,fill:rgb("#EFEFF6"),
+    stroke:0.65*nav.u+rgb("#6C70A8"),inset:0pt,
+    align(horizon+center,text(size:16.4*nav.u,weight:"bold",fill:rgb("#172071"),label))))
+#let intro(x,y,w,body) = place(top+left,dx:x*0.75*nav.u,dy:(y - 132 - 16)*0.75*nav.u,
+  block(width:w*0.75*nav.u,height:24*nav.u,align(left+horizon,
+    text(size:17.3*nav.u,fill:rgb("#414752"),body))))
+
 // 课题四。左图据 SC 2026 图 3 及 VI-E，右表据《中兴通讯技术》表 3。
 #brief.slide([
   技术成果（三）：国产芯片的推理采样加速 #h(1fr) #text(size: 10.8pt, fill: rgb("#173D5A"))[高并发推理与缓存回收]
@@ -632,12 +640,14 @@
   #set text(size: 10.8pt)
   #set par(leading: 7pt)
 
-  #result-lead[
-    缓存不足时，项目提出的 #result-number[BidKV] 优先暂停能释放更多缓存、恢复时重算量更小的请求。 \
-    在 vLLM 不同请求到达率下，BidKV 的首词时延 P95 均值为 #result-number[544 毫秒]，在所测策略中最低。 \
-    双卡昇腾上，首词时延 P95 比 PE-SJF #result-number[低 27.4%]，首词达标率比 Largest-First #result-number[高 5.70 个百分点]。
-  ]
-  #v(47pt)
+  #badge(133, [难点])
+  #badge(170.3, [方法])
+  #badge(207.6, [结论])
+  #intro(84, 133, 1088, [vLLM 默认先暂停最后调入的请求，SGLang 默认回收最久未用的缓存，都可能引发大量重算。])
+  #intro(84, 170.3, 1088, [BidKV 计算每个请求的“可释放缓存量 ÷ 暂停代价”，优先暂停比值最高的请求。])
+  #intro(84, 207.6, 1088, [接入 BidKV 后，vLLM 和 SGLang 在 GPU 上的 P95 首词时延较各自默认策略分别缩短 #result-number[90.7%] 和 #result-number[94.6%]。])
+  #v(41.72pt)
+  #v(8pt)
   #set par(leading: 3pt, spacing: 4pt)
   #set block(spacing: 4pt)
   #set text(size: 9pt, fill: rgb("#18263A"))
@@ -647,16 +657,16 @@
     row-gutter: 4pt,
 
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[#link("https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210")[vLLM 的缓存回收效率]]
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[#link("https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210")[vLLM 缓存回收｜单卡 RTX A6000，3.8 请求/秒]]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
-      单卡 RTX A6000，平均每秒 3.8 个请求
+      通过三组对照，检验调整排队或回收顺序能否减少抢占。
     ],
     [
-      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[#link("https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html")[昇腾双卡的推理性能]]
+      #text(size: 10.8pt, weight: "bold", fill: rgb("#173D5A"))[#link("https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html")[vLLM 推理性能｜双卡昇腾 910B2，3.8 请求/秒]]
       #line(length: 100%, stroke: 0.5pt + rgb("#9AAEBB"))
       #v(4pt)
-      两张昇腾 910B2，平均每秒 3.8 个请求
+      容量优先的首词时延最低，短作业优先的达标率最高。
     ],
 
 
@@ -666,17 +676,17 @@
         align(horizon+center,text(size:s*u,weight:if bold {"bold"} else {"regular"},fill:rgb(color),msg))))
       block(width:100%,height:129pt)[
         #for (x,w,txt) in ((0,199,"回收次数 ↓"),(200,158,"调度策略"),(359,212,"每次释放量（词元）↑")) {
-          place(top+left,dx:x*u,dy:5*u,rect(width:w*u,height:39*u,fill:rgb("#E9F1F8"),stroke:none))
-          label(x,5,w,39,17.6,txt,bold:true)
+          place(top+left,dx:x*u,dy:5*u,rect(width:w*u,height:50*u,fill:rgb("#E9F1F8"),stroke:none))
+          label(x,5,w,50,17.6,txt,bold:true)
         }
-        #let metrics = (("PE（默认）",247,794),("PE-SJF",336,1087),("Static-Random",329,269),("Largest-First",296,1100),("BidKV",181,1398))
+        #let metrics = (("vLLM 默认",247,794),("短作业优先",336,1087),("随机回收",329,269),("容量优先",296,1100),("BidKV（本项目）",181,1398))
         #for (i,row) in metrics.enumerate() {
-          let y = 47 + i*46
+          let y = 56.5 + i*46
           let color = if i==4 {"#00776F"} else {"#173D5A"}
           let bar = rgb(if i==4 {"#00776F"} else {"#85A7C1"})
           let w = 144*row.at(1)/336
-          place(top+left,dx:(195 - w)*u,dy:(y+13)*u,rect(width:w*u,height:18*u,fill:bar,stroke:none))
-          place(top+left,dx:365*u,dy:(y+13)*u,rect(width:144*row.at(2)/1398*u,height:18*u,fill:bar,stroke:none))
+          place(top+left,dx:(195 - w)*u,dy:(y+12.5)*u,rect(width:w*u,height:18*u,fill:bar,stroke:none))
+          place(top+left,dx:365*u,dy:(y+12.5)*u,rect(width:144*row.at(2)/1398*u,height:18*u,fill:bar,stroke:none))
           label(-3,y,50,43,19.5,str(row.at(1)),bold:i==4,color:color)
           label(200,y,158,43,18.4,row.at(0),bold:i==4,color:color)
           label(511,y,63,43,19.3,if row.at(2)>=1000 {"1,"+str(row.at(2)).slice(1)} else {str(row.at(2))},bold:i==4,color:color)
@@ -687,11 +697,11 @@
       let u = nav.u * 0.75
       let rows = (
         ([调度策略],[首词时延 P95 \ (毫秒)],[首词达标率 \ (≤300 毫秒)],[逐词时延 P95 \ (毫秒)],[吞吐量 \ (请求/秒)]),
-        ("PE（默认）","10,945.3","46.80%","208.4","1.768"),
-        ("PE-SJF","869.7","74.35%","199.4","1.848"),
-        ("Static-Random","2,113.2","64.22%","196.1","1.800"),
-        ("Largest-First","617.2","66.30%","198.5","1.796"),
-        ("BidKV","631.8","72.00%","198.8","1.806"),
+        ("vLLM 默认","10,945.3","46.80%","208.4","1.768"),
+        ("短作业优先","869.7","74.35%","199.4","1.848"),
+        ("随机回收","2,113.2","64.22%","196.1","1.800"),
+        ("容量优先","617.2","66.30%","198.5","1.796"),
+        ("BidKV（本项目）","631.8","72.00%","198.8","1.806"),
       )
       block(width:100%,height:129pt)[
         #set par(leading:1pt)
